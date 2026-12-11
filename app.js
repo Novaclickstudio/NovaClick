@@ -186,22 +186,28 @@ function renderDemos(filter = "all") {
 /* --- Motor Inteligente de Prueba Social (Notificaciones en Vivo ES / VE) --- */
 const SOCIAL_PROOF_DATA = {
   ES: [
-    { name: "Andrea Carrasco", city: "Madrid", action: "solicitó su Demo Gratuita en 48h", niche: "Clínica Dental", time: "Hace 2 min" },
-    { name: "Javier Morales", city: "Barcelona", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Restaurante", time: "Hace 5 min" },
-    { name: "Lucía Fernández", city: "Valencia", action: "reservó propuesta con NOVA IA", niche: "Centro Estético", time: "Hace 8 min" },
-    { name: "Carlos Mendoza", city: "Sevilla", action: "adquirió el Pack Automatización IA", niche: "Taller Automotriz", time: "Hace 12 min" },
-    { name: "Marta Navarro", city: "Málaga", action: "solicitó su Demo Gratuita en 48h", niche: "Inmobiliaria", time: "Hace 15 min" },
-    { name: "Diego Ortega", city: "Bilbao", action: "activó el Plan Web Express", niche: "Barbería & Club", time: "Hace 19 min" },
-    { name: "Elena Domínguez", city: "Zaragoza", action: "solicitó tienda 0% comisiones", niche: "Tienda 3D", time: "Hace 24 min" }
+    { name: "Andrea Carrasco", city: "Madrid", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Clínica Dental", time: "Hace 1 min" },
+    { name: "Javier Morales", city: "Barcelona", action: "adquirió el Pack Automatización IA", niche: "Restaurante", time: "Hace 3 min" },
+    { name: "Lucía Fernández", city: "Valencia", action: "solicitó su Demo Gratuita en 48h", niche: "Centro Estético", time: "Hace 5 min" },
+    { name: "Carlos Mendoza", city: "Sevilla", action: "adquirió el Pack Automatización IA", niche: "Taller Automotriz", time: "Hace 7 min" },
+    { name: "Marta Navarro", city: "Málaga", action: "adquirió el Plan Web Express", niche: "Inmobiliaria", time: "Hace 9 min" },
+    { name: "Diego Ortega", city: "Bilbao", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Barbería & Club", time: "Hace 12 min" },
+    { name: "Elena Domínguez", city: "Zaragoza", action: "adquirió el Plan Web Express", niche: "Tienda 3D", time: "Hace 15 min" },
+    { name: "Pablo Serrano", city: "Alicante", action: "adquirió el Pack Automatización IA", niche: "Reformas & Clima", time: "Hace 18 min" },
+    { name: "Sofía Ruiz", city: "Murcia", action: "solicitó su Demo Gratuita en 48h", niche: "Veterinaria", time: "Hace 21 min" },
+    { name: "Alejandro Gil", city: "Granada", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Cafetería", time: "Hace 25 min" }
   ],
   VE: [
-    { name: "José Benítez", city: "Caracas", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Bodegón & Grill", time: "Hace 2 min" },
-    { name: "Andrés Kraft", city: "Valencia", action: "adquirió el Pack Automatización IA", niche: "AutoTech & Repuestos", time: "Hace 4 min" },
-    { name: "Gabriela Rojas", city: "Maracay", action: "solicitó su Demo Gratuita en 48h", niche: "Odontología", time: "Hace 7 min" },
-    { name: "Luisana Pérez", city: "Maracaibo", action: "activó el Plan Web Express", niche: "Estética & Spa", time: "Hace 11 min" },
-    { name: "Ricardo Zambrano", city: "Lechería", action: "reservó propuesta con NOVA IA", niche: "Bienes Raíces", time: "Hace 14 min" },
-    { name: "Mariana Villalobos", city: "Barquisimeto", action: "solicitó catálogo sin comisiones", niche: "Pet Shop & Vet", time: "Hace 18 min" },
-    { name: "Alejandro Silva", city: "Mérida", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Reformas & Clima", time: "Hace 22 min" }
+    { name: "José Benítez", city: "Caracas", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Bodegón & Grill", time: "Hace 1 min" },
+    { name: "Andrés Kraft", city: "Valencia", action: "adquirió el Pack Automatización IA", niche: "AutoTech & Repuestos", time: "Hace 3 min" },
+    { name: "Gabriela Rojas", city: "Maracay", action: "adquirió el Plan Web Express", niche: "Odontología", time: "Hace 5 min" },
+    { name: "Luisana Pérez", city: "Maracaibo", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Estética & Spa", time: "Hace 7 min" },
+    { name: "Ricardo Zambrano", city: "Lechería", action: "adquirió el Pack Automatización IA", niche: "Bienes Raíces", time: "Hace 10 min" },
+    { name: "Mariana Villalobos", city: "Barquisimeto", action: "solicitó su Demo Gratuita en 48h", niche: "Pet Shop & Vet", time: "Hace 13 min" },
+    { name: "Alejandro Silva", city: "Mérida", action: "adquirió el Plan Web Express", niche: "Reformas & Clima", time: "Hace 16 min" },
+    { name: "Valentina Quintero", city: "San Cristóbal", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Boutique", time: "Hace 19 min" },
+    { name: "Daniela Acosta", city: "Puerto Ordaz", action: "adquirió el Pack Automatización IA", niche: "Clínica Estética", time: "Hace 22 min" },
+    { name: "Fernando Méndez", city: "Caracas", action: "adquirió el Plan Web + Catálogo WhatsApp", niche: "Tienda 3D", time: "Hace 26 min" }
   ]
 };
 
@@ -337,18 +343,18 @@ function initSocialProofEngine() {
 
     toast.classList.add("visible");
 
-    // Se oculta suavemente tras 5.5 segundos
+    // Se oculta suavemente tras 4.8 segundos
     setTimeout(() => {
       toast.classList.remove("visible");
-    }, 5500);
+    }, 4800);
 
-    // Próxima notificación aleatoria entre 18 y 28 segundos para naturalidad
-    const nextDelay = Math.floor(Math.random() * 10000) + 18000;
+    // Próxima notificación aleatoria entre 9 y 14 segundos (permite ver 3 a 5 clientes en ~1 min)
+    const nextDelay = Math.floor(Math.random() * 5000) + 9000;
     setTimeout(showNextSocialNotification, nextDelay);
   }
 
-  // Primera aparición a los 6 segundos de entrar a la web
-  setTimeout(showNextSocialNotification, 6000);
+  // Primera aparición a los 3.5 segundos de entrar a la web
+  setTimeout(showNextSocialNotification, 3500);
 }
 
 function openDemoModal(demoId) {
