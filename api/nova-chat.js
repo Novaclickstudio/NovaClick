@@ -77,7 +77,7 @@ Reglas:
       ? `${instrucciones}\n\nConversación previa:\n${historialTexto}\n\nCliente: ${message}\nNOVA:`
       : `${instrucciones}\n\nCliente: ${message}\nNOVA:`;
 
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const aiRes = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
         apiKey
