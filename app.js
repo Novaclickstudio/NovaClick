@@ -1,206 +1,15 @@
-// Configuración central de NovaClick Studio
-const AGENCY_CONFIG = {
-  brandName: "NovaClick Studio",
-  whatsapp: {
-    ES: "34691854823", // Número real de España configurado
-    VE: "584120000000" // Reemplazar con tu número real de Venezuela cuando lo indiques
-  },
-  novaApiEndpoint: "/api/nova-chat",
-  pricing: {
-    VE: {
-      symbol: "$",
-      plans: [
-        { market: "Mercado VE: $150 – $250", price: "$79", note: "Pago único · Entrega en 48h" },
-        { market: "Mercado VE: $300 – $450", price: "$139", note: "Pago único · 0% comisiones por venta" },
-        { market: "Mercado VE: $450 – $650", price: "$219", note: "Setup + $29/mes soporte y flujos" }
-      ]
-    },
-    ES: {
-      symbol: "€",
-      plans: [
-        { market: "Mercado ES: 350 € – 600 €", price: "190 €", note: "Pago único · Entrega en 48h" },
-        { market: "Mercado ES: 650 € – 950 €", price: "290 €", note: "Pago único · 0% comisiones por venta" },
-        { market: "Mercado ES: 900 € – 2.000 €", price: "440 €", note: "Setup + 49 €/mes soporte e IA" }
-      ]
-    }
-  }
-};
-
-// Catálogo centralizado de demos
-const DEMOS_CATALOG = [
-  {
-    id: "clinica",
-    category: "salud",
-    label: "Salud & Estética",
-    title: "Clínica Dental Sonrisa Vital",
-    desc: "Landing de alta confianza con tratamientos y formulario de cita directo a WhatsApp.",
-    url: "demos/clinica-dental.html",
-    thumbClass: ""
-  },
-  {
-    id: "catalogo",
-    category: "catalogo",
-    label: "Comida & Tiendas",
-    title: "Bodegón & Grill Express",
-    desc: "Catálogo interactivo con carrito que envía el pedido calculado directo a WhatsApp.",
-    url: "demos/catalogo-whatsapp.html",
-    thumbClass: "alt"
-  },
-  {
-    id: "servicios",
-    category: "servicios",
-    label: "Servicios & Alto Ticket",
-    title: "AutoTech Pro · Taller & Repuestos",
-    desc: "Cotizador rápido que filtra modelo, falla y urgencia antes de pasar a tu WhatsApp.",
-    url: "demos/taller-servicios.html",
-    thumbClass: "tech"
-  }
-];
-
-let currentRegion = "VE";
-const novaHistory = [];
-
-function buildWhatsAppUrl(region, message) {
-  const phone = AGENCY_CONFIG.whatsapp[region] || AGENCY_CONFIG.whatsapp.ES;
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-}
-
-function setRegion(region) {
-  currentRegion = region;
-  document.querySelectorAll(".region-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.region === region);
-  });
-
-  const data = AGENCY_CONFIG.pricing[region];
-  const marketEls = document.querySelectorAll("[data-plan-market]");
-  const priceEls = document.querySelectorAll("[data-plan-price]");
-  const noteEls = document.querySelectorAll("[data-plan-note]");
-
-  data.plans.forEach((plan, i) => {
-    if (marketEls[i]) marketEls[i].textContent = plan.market;
-    if (priceEls[i]) priceEls[i].textContent = plan.price;
-    if (noteEls[i]) noteEls[i].textContent = plan.note;
-  });
-
-  const regionSelect = document.getElementById("lead-region");
-  if (regionSelect) regionSelect.value = region;
-
-  const defaultMsg = `Hola equipo de ${AGENCY_CONFIG.brandName} (${region}), quiero solicitar mi demo gratuita.`;
-  document.querySelectorAll("[data-wa-direct]").forEach((el) => {
-    el.setAttribute("href", buildWhatsAppUrl(region, defaultMsg));
-  });
-
-  updateROI();
-}
-
-function renderDemos(filter = "all") {
-  const grid = document.getElementById("demos-grid");
-  if (!grid) return;
-
-  const items = filter === "all" ? DEMOS_CATALOG : DEMOS_CATALOG.filter((d) => d.category === filter);
-  grid.innerHTML = items.map((demo) => `
-    <article class="card demo-card">
-      <div>
-        <div class="demo-thumb ${demo.thumbClass}">
-          <span class="demo-label">${demo.label}</span>
-          <h4>${demo.title}</h4>
-        </div>
-        <p>${demo.desc}</p>
-      </div>
-      <div class="demo-actions">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openDemoModal('${demo.id}')">Vista Previa</button>
-        <a href="${demo.url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Abrir Aparte</a>
-      </div>
-    </article>
-  `).join("");
-}
-
-function openDemoModal(demoId) {
-  const demo = DEMOS_CATALOG.find((d) => d.id === demoId);
-  if (!demo) return;
-
-  document.getElementById("modal-demo-title").textContent = `Vista Previa: ${demo.title}`;
-  document.getElementById("demo-iframe").src = demo.url;
-  document.getElementById("modal-newtab").href = demo.url;
-  document.getElementById("modal-want-btn").href = buildWhatsAppUrl(
-    currentRegion,
-    `Hola, vi la demo "${demo.title}" en NovaClick Studio y quiero una web así para mi negocio.`
-  );
-  document.getElementById("modal-frame-wrap").classList.remove("mobile-view");
-  document.getElementById("demo-modal").classList.add("open");
-}
-
-function updateROI() {
-  const leadsEl = document.getElementById("roi-leads");
-  const ticketEl = document.getElementById("roi-ticket");
-  if (!leadsEl || !ticketEl) return;
-
-  const leads = Number(leadsEl.value);
-  const ticket = Number(ticketEl.value);
-  const sym = AGENCY_CONFIG.pricing[currentRegion].symbol;
-  const gain = Math.round(leads * 0.15 * ticket);
-
-  document.getElementById("roi-leads-val").textContent = leads;
-  document.getElementById("roi-ticket-val").textContent = sym === "€" ? `${ticket} €` : `$${ticket}`;
-  document.getElementById("roi-output").textContent = sym === "€" ? `+${gain} € / mes` : `+$${gain} / mes`;
-}
-
-/* --- NOVA AI Chat Engine --- */
-function getNovaSessionId() {
-  let sid = localStorage.getItem("nova_session_id");
-  if (!sid) {
-    sid = "ses_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 8);
-    localStorage.setItem("nova_session_id", sid);
-  }
-  return sid;
-}
-
-function appendNovaMsg(text, role, includeWhatsAppBtn = false) {
-  const container = document.getElementById("nova-messages");
-  if (!container) return;
-  const div = document.createElement("div");
-  div.className = `msg ${role}`;
-  div.textContent = text;
-
-  if (includeWhatsAppBtn) {
-    const waLink = document.createElement("a");
-    waLink.href = buildWhatsAppUrl(
-      currentRegion,
-      `Hola, hablé con NOVA IA en su web y quiero avanzar con mi propuesta (${currentRegion}).`
-    );
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-    waLink.className = "btn btn-primary btn-sm";
-    waLink.style.marginTop = "8px";
-    waLink.style.width = "100%";
-    waLink.textContent = "Continuar en WhatsApp →";
-    div.appendChild(document.createElement("br"));
-    div.appendChild(waLink);
-  }
-
-  container.appendChild(div);
-  container.scrollTop = container.scrollHeight;
-}
-
-function localNovaFallback(userText) {
-  const q = userText.toLowerCase();
-  const isES = currentRegion === "ES";
-
-  if (q.includes("precio") || q.includes("cuesta") || q.includes("vale") || q.includes("tiempo")) {
-    return isES
-      ? "En España tenemos Web Express en 190 € (mercado: 350-600 €), Web + Catálogo WhatsApp en 290 € y Pack Automatización IA en 440 €. Entregamos la primera versión en 48h y primero ves tu demo gratis. ¿De qué sector es tu negocio?"
-      : "En Venezuela arrancamos en $79 la Web Express (frente a $150-$250), $139 con Catálogo WhatsApp (0% comisiones) y $219 el Pack IA. Entregamos en 48h y primero ves tu demo sin compromiso. ¿Qué vendes actualmente?";
-  }
-  if (q.includes("catalogo") || q.includes("tienda") || q.includes("restaurante") || q.includes("comida")) {
-    return "Un Catálogo Interactivo a WhatsApp te quita el dolor de mandar PDFs pesados o responder precios uno por uno: el cliente arma su carrito y te llega el pedido listo para cobrar. ¿Quieres que te preparemos una demo con 4 de tus productos hoy?";
-  }
-  if (q.includes("web") || q.includes("pagina") || q.includes("clinica") || q.includes("taller")) {
-    return "Perfecto. Con una Web Express diseñada para celular conviertes visitas de Instagram y Google Maps en citas o cotizaciones reales en menos de 30 segundos. Dime el nombre de tu negocio y te paso el enlace por WhatsApp.";
-  }
-  return "¡Excelente idea! Cuéntame en una frase qué vende tu negocio y en qué ciudad estás, y te recomiendo exactamente si te conviene Web Express, Catálogo WhatsApp o Automatización con IA (y te mostramos una demo primero).";
-}
+let novaBusy = false;
 
 async function askNovaAI(userText) {
+  if (novaBusy) return;
+  novaBusy = true;
+
+  const submitBtn = document.querySelector("#nova-form button[type='submit']");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "...";
+  }
+
   appendNovaMsg(userText, "user");
   novaHistory.push({ role: "user", text: userText });
 
@@ -214,6 +23,9 @@ async function askNovaAI(userText) {
   }
 
   let replyText = "";
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+
   try {
     if (window.location.protocol === "file:") {
       throw new Error("Local file mode");
@@ -221,6 +33,7 @@ async function askNovaAI(userText) {
     const res = await fetch(AGENCY_CONFIG.novaApiEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
       body: JSON.stringify({
         message: userText,
         sessionId: getNovaSessionId(),
@@ -236,104 +49,16 @@ async function askNovaAI(userText) {
   } catch (err) {
     console.warn("NOVA usó respaldo local:", err.message);
     replyText = localNovaFallback(userText);
+  } finally {
+    clearTimeout(timeoutId);
+    typing.remove();
+    novaBusy = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar";
+    }
   }
 
-  typing.remove();
   novaHistory.push({ role: "model", text: replyText });
   appendNovaMsg(replyText, "bot", true);
 }
-
-function openNovaWithContext(prefill) {
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-  if (chatBox) chatBox.classList.add("open");
-  if (nudge) nudge.style.display = "none";
-  if (prefill) askNovaAI(prefill);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".region-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setRegion(btn.dataset.region));
-  });
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderDemos(btn.dataset.filter);
-    });
-  });
-
-  document.getElementById("roi-leads")?.addEventListener("input", updateROI);
-  document.getElementById("roi-ticket")?.addEventListener("input", updateROI);
-
-  document.getElementById("quick-demo-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const business = document.getElementById("lead-business").value.trim();
-    const niche = document.getElementById("lead-niche").value;
-    const service = document.getElementById("lead-service").value;
-    const region = document.getElementById("lead-region").value;
-    const msg = `Hola NovaClick Studio, soy de "${business}" (${niche}). Quiero solicitar una demo gratuita de: ${service}.`;
-    window.open(buildWhatsAppUrl(region, msg), "_blank", "noopener,noreferrer");
-  });
-
-  document.querySelectorAll("[data-plan-cta]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const plan = btn.dataset.planCta;
-      const msg = `Hola NovaClick Studio, quiero activar el plan "${plan}" (${currentRegion}).`;
-      window.open(buildWhatsAppUrl(currentRegion, msg), "_blank", "noopener,noreferrer");
-    });
-  });
-
-  // Modal controls
-  document.getElementById("close-modal")?.addEventListener("click", () => {
-    document.getElementById("demo-modal").classList.remove("open");
-    document.getElementById("demo-iframe").src = "about:blank";
-  });
-  document.getElementById("view-desktop")?.addEventListener("click", () => {
-    document.getElementById("modal-frame-wrap").classList.remove("mobile-view");
-  });
-  document.getElementById("view-mobile")?.addEventListener("click", () => {
-    document.getElementById("modal-frame-wrap").classList.add("mobile-view");
-  });
-
-  // NOVA Chat controls
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-
-  document.getElementById("nova-toggle-btn")?.addEventListener("click", () => {
-    chatBox?.classList.toggle("open");
-    if (nudge) nudge.style.display = "none";
-  });
-  nudge?.addEventListener("click", (e) => {
-    if (e.target.id === "close-nudge") {
-      nudge.style.display = "none";
-      return;
-    }
-    chatBox?.classList.add("open");
-    nudge.style.display = "none";
-  });
-  document.getElementById("nova-close-chat")?.addEventListener("click", () => {
-    chatBox?.classList.remove("open");
-  });
-  document.querySelectorAll("[data-chip]").forEach((chip) => {
-    chip.addEventListener("click", () => askNovaAI(chip.dataset.chip));
-  });
-  document.getElementById("nova-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("nova-input");
-    const val = input.value.trim();
-    if (!val) return;
-    input.value = "";
-    askNovaAI(val);
-  });
-
-  appendNovaMsg(
-    "¡Hola! Soy NOVA, el bot inteligente en vivo de NovaClick Studio. Cuéntame qué proyecto o negocio tienes en mente y te doy recomendaciones reales al instante. ¿Qué quieres construir hoy?",
-    "bot"
-  );
-
-  renderDemos("all");
-  setRegion("ES");
-});
