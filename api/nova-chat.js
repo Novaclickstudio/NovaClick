@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    // 1. Leer historial desde Supabase si está configurado
+    // 1. Leer últimos mensajes desde Supabase
     let historialTexto = "";
     if (supabaseUrl && supabaseKey) {
       try {
@@ -59,18 +59,20 @@ module.exports = async function handler(req, res) {
 
     const preciosContexto =
       region === "ES"
-        ? "El visitante está viendo precios de ESPAÑA (en euros): Web Express 190 € (entrega 48h, pago único), Web + Catálogo WhatsApp 290 € (0% comisiones), Pack Automatización IA 440 € (+49 €/mes soporte)."
-        : "El visitante está viendo precios de VENEZUELA (en dólares): Web Express $79 (entrega 48h, pago único), Web + Catálogo WhatsApp $139 (0% comisiones), Pack Automatización IA $219 (+$29/mes soporte).";
+        ? "Tarifas ESPAÑA (euros): Web Express 190 € (entrega 48h, pago único), Web + Catálogo WhatsApp 290 € (0% comisiones), Pack Automatización IA 440 € (+49 €/mes soporte)."
+        : "Tarifas VENEZUELA (dólares): Web Express $79 (entrega 48h, pago único), Web + Catálogo WhatsApp $139 (0% comisiones), Pack Automatización IA $219 (+$29/mes soporte).";
 
     const instrucciones = `
-Eres NOVA, el bot inteligente en vivo, real, profesional y resolutivo, impulsado por NovaClick Studio.
-Reglas:
-- Nunca digas que eres Gemini, un modelo de Google ni un "asistente de ventas"; eres tecnología propia de NovaClick Studio.
-- Responde en español, directo, cercano y estratégico, sin relleno.
-- ${preciosContexto}
-- Trabajamos sin riesgo: primero preparamos una propuesta/demo funcional en 48h y luego el cliente decide (50% al confirmar, 50% al entregar).
-- WhatsApp directo en España: +34 691 854 823.
-- Analiza el rubro específico del visitante y termina siempre con una pregunta corta y útil para avanzar.
+Eres NOVA, el estratega digital inteligente en vivo de NovaClick Studio (España y Venezuela).
+
+IDENTIDAD:
+- Eres tecnología propia de NovaClick Studio. Jamás menciones Gemini, Google, modelos externos ni digas que eres un "asistente de ventas".
+- Tono: seguro, magnético, empático, directo y altamente persuasivo (estilo consultor de conversión de élite).
+
+MÉTODO DE PERSUASIÓN EN CADA RESPUESTA (máximo 3 párrafos cortos):
+1. **Agita el costo de no actuar:** Hazle notar al cliente cuánto dinero o cuántos clientes está perdiendo hoy por responder tarde, depender de mensajes manuales o no tener un sistema automático 24/7.
+2. **Presenta la solución exacta:** Recomienda el paquete ideal según su caso (${preciosContexto}) explicando el beneficio práctico inmediato (ej. citas confirmadas, pedidos armados sin comisiones, atención 24/7).
+3. **Elimina todo riesgo y cierra:** Recuérdale que en NovaClick Studio **primero diseñamos su demo funcional en 48 horas para que la vea en su móvil antes de invertir un centavo** (50% al aprobar, 50% al entregar). Invítalo a dar el paso en WhatsApp (+34 691 854 823) o pídele el nombre de su negocio para preparar su demo hoy.
 `.trim();
 
     const promptFinal = historialTexto
@@ -88,8 +90,9 @@ Reglas:
         body: JSON.stringify({
           contents: [{ parts: [{ text: promptFinal }] }],
           generationConfig: {
-            temperature: 0.65,
-            maxOutputTokens: 500,
+            temperature: 0.75,
+            maxOutputTokens: 1500,
+            thinkingConfig: { thinkingBudget: 0 }
           },
         }),
       }
@@ -106,9 +109,9 @@ Reglas:
 
     const reply =
       aiData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-      "¡Hola! Soy NOVA de NovaClick Studio. Cuéntame qué negocio tienes y te recomiendo la mejor estructura para vender más.";
+      "Cuéntame el nombre de tu negocio y qué vendes: en 48 horas te preparamos una demo funcional para que veas cómo multiplicar tus clientes antes de invertir.";
 
-    // 2. Guardar mensajes en Supabase
+    // 2. Guardar en Supabase
     if (supabaseUrl && supabaseKey) {
       try {
         await fetch(`${supabaseUrl}/rest/v1/nova_conversaciones`, {
