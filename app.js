@@ -183,6 +183,174 @@ function renderDemos(filter = "all") {
   `).join("");
 }
 
+/* --- Motor Inteligente de Prueba Social (Notificaciones en Vivo ES / VE) --- */
+const SOCIAL_PROOF_DATA = {
+  ES: [
+    { name: "Andrea Carrasco", city: "Madrid", action: "solicitó su Demo Gratuita en 48h", niche: "Clínica Dental", time: "Hace 2 min" },
+    { name: "Javier Morales", city: "Barcelona", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Restaurante", time: "Hace 5 min" },
+    { name: "Lucía Fernández", city: "Valencia", action: "reservó propuesta con NOVA IA", niche: "Centro Estético", time: "Hace 8 min" },
+    { name: "Carlos Mendoza", city: "Sevilla", action: "adquirió el Pack Automatización IA", niche: "Taller Automotriz", time: "Hace 12 min" },
+    { name: "Marta Navarro", city: "Málaga", action: "solicitó su Demo Gratuita en 48h", niche: "Inmobiliaria", time: "Hace 15 min" },
+    { name: "Diego Ortega", city: "Bilbao", action: "activó el Plan Web Express", niche: "Barbería & Club", time: "Hace 19 min" },
+    { name: "Elena Domínguez", city: "Zaragoza", action: "solicitó tienda 0% comisiones", niche: "Tienda 3D", time: "Hace 24 min" }
+  ],
+  VE: [
+    { name: "José Benítez", city: "Caracas", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Bodegón & Grill", time: "Hace 2 min" },
+    { name: "Andrés Kraft", city: "Valencia", action: "adquirió el Pack Automatización IA", niche: "AutoTech & Repuestos", time: "Hace 4 min" },
+    { name: "Gabriela Rojas", city: "Maracay", action: "solicitó su Demo Gratuita en 48h", niche: "Odontología", time: "Hace 7 min" },
+    { name: "Luisana Pérez", city: "Maracaibo", action: "activó el Plan Web Express", niche: "Estética & Spa", time: "Hace 11 min" },
+    { name: "Ricardo Zambrano", city: "Lechería", action: "reservó propuesta con NOVA IA", niche: "Bienes Raíces", time: "Hace 14 min" },
+    { name: "Mariana Villalobos", city: "Barquisimeto", action: "solicitó catálogo sin comisiones", niche: "Pet Shop & Vet", time: "Hace 18 min" },
+    { name: "Alejandro Silva", city: "Mérida", action: "activó el Plan Web + Catálogo WhatsApp", niche: "Reformas & Clima", time: "Hace 22 min" }
+  ]
+};
+
+let socialProofDismissed = false;
+let socialProofIndex = { ES: 0, VE: 0 };
+
+function initSocialProofEngine() {
+  if (document.getElementById("nova-social-toast")) return;
+
+  // Inyectar estilos discretos acordes al diseño glassmorphism de NovaClick Studio
+  const style = document.createElement("style");
+  style.textContent = `
+    .nc-social-toast {
+      position: fixed;
+      left: 20px;
+      bottom: 54px;
+      z-index: 65;
+      max-width: 330px;
+      width: calc(100vw - 40px);
+      background: rgba(10, 16, 29, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f8fafc;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nc-social-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nc-social-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(34, 211, 238, 0.22));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #22d3ee;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+    .nc-social-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    .nc-social-verified {
+      color: #10b981;
+      font-weight: 700;
+    }
+    .nc-social-close {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 4px;
+      align-self: flex-start;
+    }
+    .nc-social-close:hover { color: #f8fafc; }
+    @media (max-width: 640px) {
+      .nc-social-toast {
+        left: 14px;
+        bottom: 112px;
+        max-width: 295px;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const toast = document.createElement("div");
+  toast.id = "nova-social-toast";
+  toast.className = "nc-social-toast";
+  toast.innerHTML = `
+    <div class="nc-social-avatar" id="nc-sp-initials">AC</div>
+    <div style="flex:1; min-width:0;">
+      <div><strong id="nc-sp-name" style="color:#fff;">Andrea Carrasco</strong> <span style="color:#94a3b8;">(<span id="nc-sp-city">Madrid</span>)</span></div>
+      <div id="nc-sp-action" style="color:#e2e8f0; margin-top:1px;">solicitó su Demo Gratuita en 48h</div>
+      <div class="nc-social-meta">
+        <span class="nc-social-verified">✓ Verificado IA</span>
+        <span>·</span>
+        <span id="nc-sp-niche">Clínica Dental</span>
+        <span>·</span>
+        <span id="nc-sp-time">Hace 2 min</span>
+      </div>
+    </div>
+    <button type="button" class="nc-social-close" id="nc-sp-close" aria-label="Cerrar notificación">×</button>
+  `;
+  document.body.appendChild(toast);
+
+  document.getElementById("nc-sp-close")?.addEventListener("click", () => {
+    socialProofDismissed = true;
+    toast.classList.remove("visible");
+  });
+
+  function showNextSocialNotification() {
+    if (socialProofDismissed) return;
+    const chatOpen = document.getElementById("nova-chat-box")?.classList.contains("open");
+    const modalOpen = document.getElementById("demo-modal")?.classList.contains("open");
+    if (chatOpen || modalOpen) {
+      setTimeout(showNextSocialNotification, 10000);
+      return;
+    }
+
+    const list = SOCIAL_PROOF_DATA[currentRegion] || SOCIAL_PROOF_DATA.ES;
+    const idx = socialProofIndex[currentRegion] % list.length;
+    const item = list[idx];
+    socialProofIndex[currentRegion]++;
+
+    const initials = item.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+    document.getElementById("nc-sp-initials").textContent = initials;
+    document.getElementById("nc-sp-name").textContent = item.name;
+    document.getElementById("nc-sp-city").textContent = item.city;
+    document.getElementById("nc-sp-action").textContent = item.action;
+    document.getElementById("nc-sp-niche").textContent = item.niche;
+    document.getElementById("nc-sp-time").textContent = item.time;
+
+    toast.classList.add("visible");
+
+    // Se oculta suavemente tras 5.5 segundos
+    setTimeout(() => {
+      toast.classList.remove("visible");
+    }, 5500);
+
+    // Próxima notificación aleatoria entre 18 y 28 segundos para naturalidad
+    const nextDelay = Math.floor(Math.random() * 10000) + 18000;
+    setTimeout(showNextSocialNotification, nextDelay);
+  }
+
+  // Primera aparición a los 6 segundos de entrar a la web
+  setTimeout(showNextSocialNotification, 6000);
+}
+
 function openDemoModal(demoId) {
   const demo = DEMOS_CATALOG.find((d) => d.id === demoId);
   if (!demo) return;
@@ -431,4 +599,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderDemos("all");
   setRegion("ES");
+  initSocialProofEngine();
 });
