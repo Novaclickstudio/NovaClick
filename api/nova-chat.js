@@ -15,13 +15,13 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "El mensaje está vacío" });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
     if (!apiKey) {
       return res.status(503).json({ error: "Falta GEMINI_API_KEY en Vercel" });
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
+    const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
 
     // 1. Leer últimos mensajes desde Supabase
     let historialTexto = "";
@@ -79,11 +79,11 @@ MÉTODO DE PERSUASIÓN EN CADA RESPUESTA (máximo 3 párrafos cortos):
       ? `${instrucciones}\n\nConversación previa:\n${historialTexto}\n\nCliente: ${message}\nNOVA:`
       : `${instrucciones}\n\nCliente: ${message}\nNOVA:`;
 
-    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+    const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
     const aiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -91,10 +91,9 @@ MÉTODO DE PERSUASIÓN EN CADA RESPUESTA (máximo 3 párrafos cortos):
           contents: [{ parts: [{ text: promptFinal }] }],
           generationConfig: {
             temperature: 0.75,
-            maxOutputTokens: 1500,
-            thinkingConfig: { thinkingBudget: 0 }
-          },
-        }),
+            maxOutputTokens: 1500
+          }
+        })
       }
     );
 
@@ -103,7 +102,7 @@ MÉTODO DE PERSUASIÓN EN CADA RESPUESTA (máximo 3 párrafos cortos):
       console.error("Error API Google:", aiData);
       return res.status(502).json({
         error: "Error conectando con el motor de IA",
-        detalle: aiData?.error?.message || "Verifica GEMINI_API_KEY",
+        detalle: aiData?.error?.message || "Verifica GEMINI_API_KEY"
       });
     }
 
@@ -120,12 +119,12 @@ MÉTODO DE PERSUASIÓN EN CADA RESPUESTA (máximo 3 párrafos cortos):
             "Content-Type": "application/json",
             apikey: supabaseKey,
             Authorization: `Bearer ${supabaseKey}`,
-            Prefer: "return=minimal",
+            Prefer: "return=minimal"
           },
           body: JSON.stringify([
             { session_id: sessionId, rol: "user", mensaje: message, pais: region },
-            { session_id: sessionId, rol: "assistant", mensaje: reply, pais: region },
-          ]),
+            { session_id: sessionId, rol: "assistant", mensaje: reply, pais: region }
+          ])
         });
       } catch (e) {
         console.error("Aviso guardando en Supabase:", e);
