@@ -27,6 +27,7 @@ const AGENCY_CONFIG = {
 };
 
 // Catálogo centralizado de los 9 demos con tus rutas exactas en /demos/
+// Catálogo centralizado de los 8 demos con tus rutas exactas en /demos/ e imágenes de portada
 const DEMOS_CATALOG = [
   {
     id: "clinica",
@@ -35,7 +36,8 @@ const DEMOS_CATALOG = [
     title: "Clínica Dental Sonrisa Vital",
     desc: "Landing de alta confianza con tratamientos 3D, casos clínicos y formulario de cita directo a WhatsApp.",
     url: "demos/clinicadental.html",
-    thumbClass: ""
+    thumbClass: "",
+    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "catalogo",
@@ -44,7 +46,8 @@ const DEMOS_CATALOG = [
     title: "Bodegón & Grill Express",
     desc: "Catálogo interactivo 0% comisiones con carrito que envía el pedido calculado directo a WhatsApp.",
     url: "demos/Bodegon.html",
-    thumbClass: "alt"
+    thumbClass: "alt",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "servicios",
@@ -53,7 +56,8 @@ const DEMOS_CATALOG = [
     title: "AutoTech Pro · Taller & Repuestos",
     desc: "Cotizador rápido que filtra modelo, falla y urgencia más rastreo de vehículo en vivo antes de pasar a WhatsApp.",
     url: "demos/autotech.html",
-    thumbClass: "tech"
+    thumbClass: "tech",
+    image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "reformas",
@@ -62,7 +66,8 @@ const DEMOS_CATALOG = [
     title: "TermoObra Pro · Reformas & HVAC",
     desc: "Calculadora de obra por m², comparador interactivo Antes/Después y solicitud de visita técnica.",
     url: "demos/Reformas.html",
-    thumbClass: "tech"
+    thumbClass: "tech",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "impresion3d",
@@ -71,7 +76,8 @@ const DEMOS_CATALOG = [
     title: "MakerLab 3D · Tienda & Granja 3D",
     desc: "Cotizador de piezas STL por gramos/material y tienda online de filamentos, resinas e impresoras 3D.",
     url: "demos/impresion-3d.html",
-    thumbClass: "alt"
+    thumbClass: "alt",
+    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "inmobiliaria",
@@ -80,7 +86,8 @@ const DEMOS_CATALOG = [
     title: "PrimeEstate · Bienes Raíces",
     desc: "Buscador multifiltro de propiedades, simulador de inicial/cuotas y captación directa de propietarios.",
     url: "demos/inmobiliaria.html",
-    thumbClass: "tech"
+    thumbClass: "tech",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "veterinaria",
@@ -89,16 +96,8 @@ const DEMOS_CATALOG = [
     title: "VetCare 360° · Veterinaria & Pet Shop",
     desc: "Reserva de turnos médicos y peluquería, botón de urgencias 24h y Pet Shop delivery por WhatsApp.",
     url: "demos/petshop.html",
-    thumbClass: ""
-  },
-  {
-    id: "fisioterapia",
-    category: "salud",
-    label: "Salud & Estética",
-    title: "KineVital · Fisioterapia & Quiropraxia",
-    desc: "Mapa anatómico interactivo de dolor, agenda por especialista y bonos clínicos de rehabilitación.",
-    url: "demos/fisioterapia.html",
-    thumbClass: ""
+    thumbClass: "",
+    image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "barberia",
@@ -107,7 +106,8 @@ const DEMOS_CATALOG = [
     title: "Blade & Crown · Barber Club",
     desc: "Configurador de cita en sillón con elección de barbero, bebida de cortesía y membresía mensual VIP.",
     url: "demos/barberia.html",
-    thumbClass: ""
+    thumbClass: "",
+    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
@@ -162,7 +162,14 @@ function renderDemos(filter = "all") {
   grid.innerHTML = items.map((demo) => `
     <article class="card demo-card">
       <div>
-        <div class="demo-thumb ${demo.thumbClass}">
+        <div
+          class="demo-thumb ${demo.thumbClass}"
+          style="
+            background-image: linear-gradient(180deg, rgba(4, 7, 14, 0.15) 0%, rgba(4, 7, 14, 0.92) 100%), url('${demo.image}');
+            background-size: cover;
+            background-position: center;
+          "
+        >
           <span class="demo-label">${demo.label}</span>
           <h4>${demo.title}</h4>
         </div>
