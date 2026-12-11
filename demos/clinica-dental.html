@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Sonrisa Vital | Odontología Estética e Implantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.2; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-banner {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .demo-banner a { color: #34d399; font-weight: 700; text-decoration: underline; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--teal-dark); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+
+    .hero {
+      padding: 58px 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 14px; }
+    .hero p { color: var(--muted); margin-bottom: 24px; font-size: 1.03rem; }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .booking-card h3 { margin-bottom: 6px; font-size: 1.15rem; }
+    .booking-card small { display: block; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    section { padding: 56px 0; }
+    .section-title { text-align: center; margin-bottom: 34px; }
+    .section-title h2 { font-size: 1.9rem; margin-bottom: 8px; }
+    .section-title p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--teal-dark); }
+    .service-card p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Propuesta Demo creada por <strong>NovaClick Studio</strong> · <a href="../index.html">Volver a la Agencia</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">Clínica Dental Sonrisa Vital</div>
+      <a href="#agendar" class="btn btn-primary">Agendar Valoración</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Atención Odontológica Integral · Lunes a Sábado</span>
+        <h1>Recupera tu sonrisa con tecnología sin dolor y diagnóstico el mismo día.</h1>
+        <p>Especialistas en estética dental, diseño de sonrisa, ortodoncia invisible e implantología. Atención personalizada con cita previa para evitar esperas.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#agendar" class="btn btn-primary">Reservar Cita por WhatsApp</a>
+          <a href="#tratamientos" class="btn btn-outline">Ver Tratamientos</a>
+        </div>
+      </div>
+
+      <div id="agendar" class="booking-card">
+        <h3>Solicita tu cita en 30 segundos</h3>
+        <small>Te confirmamos disponibilidad exacta por WhatsApp.</small>
+        <form id="clinic-form">
+          <div class="field">
+            <label for="patient-name">Tu nombre completo</label>
+            <input id="patient-name" type="text" placeholder="Ej. María Pérez" required />
+          </div>
+          <div class="field">
+            <label for="patient-treatment">Tratamiento de interés</label>
+            <select id="patient-treatment">
+              <option value="Valoración y limpieza general">Valoración y limpieza general</option>
+              <option value="Blanqueamiento / Estética dental">Blanqueamiento / Estética dental</option>
+              <option value="Ortodoncia / Brackets o Alineadores">Ortodoncia / Brackets o Alineadores</option>
+              <option value="Implantes o Rehabilitación">Implantes o Rehabilitación</option>
+              <option value="Urgencia / Dolor dental">Urgencia / Dolor dental</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="patient-shift">Horario preferido</label>
+            <select id="patient-shift">
+              <option value="Mañana (8:30 AM - 12:30 PM)">Mañana (8:30 AM - 12:30 PM)</option>
+              <option value="Tarde (2:00 PM - 6:00 PM)">Tarde (2:00 PM - 6:00 PM)</option>
+              <option value="Sábado">Sábado</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Confirmar por WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="tratamientos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Especialidades Principales</h2>
+        <p>Planes claros y opciones adaptadas a cada paciente.</p>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <h3>Estética &amp; Blanqueamiento</h3>
+          <p>Carillas de resina o porcelana y blanqueamiento clínico seguro en una sola sesión.</p>
+        </div>
+        <div class="service-card">
+          <h3>Ortodoncia Moderna</h3>
+          <p>Brackets estéticos y alineadores transparentes con seguimiento digital mensual.</p>
+        </div>
+        <div class="service-card">
+          <h3>Implantes &amp; Endodoncia</h3>
+          <p>Recupera piezas dentales con materiales biocompatibles y atención sin molestias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Clínica Dental Sonrisa Vital · Demo interactiva lista para personalizar con tus datos y WhatsApp
+    </div>
+  </footer>
+
+  <script>
+    // Cambia este número por el WhatsApp real del cliente al personalizar la demo
+    const CLINIC_WHATSAPP = "584120000000";
+
+    document.getElementById("clinic-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("patient-name").value.trim();
+      const treatment = document.getElementById("patient-treatment").value;
+      const shift = document.getElementById("patient-shift").value;
+      const text = `Hola, soy ${name}. Quiero agendar una cita para "${treatment}" en horario: ${shift}.`;
+      window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
