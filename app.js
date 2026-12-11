@@ -26,15 +26,15 @@ const AGENCY_CONFIG = {
   }
 };
 
-// Catálogo centralizado de demos
+// Catálogo centralizado de los 9 demos con tus rutas exactas en /demos/
 const DEMOS_CATALOG = [
   {
     id: "clinica",
     category: "salud",
     label: "Salud & Estética",
     title: "Clínica Dental Sonrisa Vital",
-    desc: "Landing de alta confianza con tratamientos y formulario de cita directo a WhatsApp.",
-    url: "demos/clinica-dental.html",
+    desc: "Landing de alta confianza con tratamientos 3D, casos clínicos y formulario de cita directo a WhatsApp.",
+    url: "demos/clinicadental.html",
     thumbClass: ""
   },
   {
@@ -42,8 +42,8 @@ const DEMOS_CATALOG = [
     category: "catalogo",
     label: "Comida & Tiendas",
     title: "Bodegón & Grill Express",
-    desc: "Catálogo interactivo con carrito que envía el pedido calculado directo a WhatsApp.",
-    url: "demos/catalogo-whatsapp.html",
+    desc: "Catálogo interactivo 0% comisiones con carrito que envía el pedido calculado directo a WhatsApp.",
+    url: "demos/Bodegon.html",
     thumbClass: "alt"
   },
   {
@@ -51,9 +51,63 @@ const DEMOS_CATALOG = [
     category: "servicios",
     label: "Servicios & Alto Ticket",
     title: "AutoTech Pro · Taller & Repuestos",
-    desc: "Cotizador rápido que filtra modelo, falla y urgencia antes de pasar a tu WhatsApp.",
-    url: "demos/taller-servicios.html",
+    desc: "Cotizador rápido que filtra modelo, falla y urgencia más rastreo de vehículo en vivo antes de pasar a WhatsApp.",
+    url: "demos/autotech.html",
     thumbClass: "tech"
+  },
+  {
+    id: "reformas",
+    category: "servicios",
+    label: "Servicios & Alto Ticket",
+    title: "TermoObra Pro · Reformas & HVAC",
+    desc: "Calculadora de obra por m², comparador interactivo Antes/Después y solicitud de visita técnica.",
+    url: "demos/Reformas.html",
+    thumbClass: "tech"
+  },
+  {
+    id: "impresion3d",
+    category: "catalogo",
+    label: "Comida & Tiendas",
+    title: "MakerLab 3D · Tienda & Granja 3D",
+    desc: "Cotizador de piezas STL por gramos/material y tienda online de filamentos, resinas e impresoras 3D.",
+    url: "demos/impresion-3d.html",
+    thumbClass: "alt"
+  },
+  {
+    id: "inmobiliaria",
+    category: "servicios",
+    label: "Servicios & Alto Ticket",
+    title: "PrimeEstate · Bienes Raíces",
+    desc: "Buscador multifiltro de propiedades, simulador de inicial/cuotas y captación directa de propietarios.",
+    url: "demos/inmobiliaria.html",
+    thumbClass: "tech"
+  },
+  {
+    id: "veterinaria",
+    category: "salud",
+    label: "Salud & Estética",
+    title: "VetCare 360° · Veterinaria & Pet Shop",
+    desc: "Reserva de turnos médicos y peluquería, botón de urgencias 24h y Pet Shop delivery por WhatsApp.",
+    url: "demos/petshop.html",
+    thumbClass: ""
+  },
+  {
+    id: "fisioterapia",
+    category: "salud",
+    label: "Salud & Estética",
+    title: "KineVital · Fisioterapia & Quiropraxia",
+    desc: "Mapa anatómico interactivo de dolor, agenda por especialista y bonos clínicos de rehabilitación.",
+    url: "demos/fisioterapia.html",
+    thumbClass: ""
+  },
+  {
+    id: "barberia",
+    category: "salud",
+    label: "Salud & Estética",
+    title: "Blade & Crown · Barber Club",
+    desc: "Configurador de cita en sillón con elección de barbero, bebida de cortesía y membresía mensual VIP.",
+    url: "demos/barberia.html",
+    thumbClass: ""
   }
 ];
 
@@ -98,7 +152,13 @@ function renderDemos(filter = "all") {
   const grid = document.getElementById("demos-grid");
   if (!grid) return;
 
-  const items = filter === "all" ? DEMOS_CATALOG : DEMOS_CATALOG.filter((d) => d.category === filter);
+  // Compatibilidad tanto si el botón usa data-filter="comida" o data-filter="catalogo"
+  const normalizedFilter = filter === "comida" ? "catalogo" : filter;
+
+  const items = normalizedFilter === "all"
+    ? DEMOS_CATALOG
+    : DEMOS_CATALOG.filter((d) => d.category === normalizedFilter);
+
   grid.innerHTML = items.map((demo) => `
     <article class="card demo-card">
       <div>
@@ -110,7 +170,7 @@ function renderDemos(filter = "all") {
       </div>
       <div class="demo-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick="openDemoModal('${demo.id}')">Vista Previa</button>
-        <a href="${demo.url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Abrir Aparte</a>
+        <a href="${demo.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir Aparte</a>
       </div>
     </article>
   `).join("");
