@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakerLab 3D | Impresoras, Filamentos, Resinas &amp; Servicio de Impresión</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            neonCyan: '#06b6d4',
+            neonViolet: '#8b5cf6',
+            obsidian: '#06080f',
+            surface: '#0e1322',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .cyber-grid {
+      background-image: linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    #cart-drawer {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #cart-drawer.closed { transform: translateX(100%); }
+    #cart-drawer.open { transform: translateX(0); }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-violet-500 selection:text-white">
+
+  <!-- Barra superior NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+        <span>Demo <strong class="text-white">E-Commerce &amp; Manufactura 3D</strong> · Creado por <strong class="text-cyan-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER MAKERLAB 3D -->
+  <header class="bg-surface/95 backdrop-blur-md border-b border-slate-800 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
+          <i class="fa-solid fa-cubes text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl text-white tracking-tight block leading-none">
+            MakerLab <span class="text-cyan-400">3D</span>
+          </span>
+          <span class="text-[11px] text-slate-400 uppercase tracking-wider">Granja 3D · Filamentos · Equipos</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#cotizador-3d" class="hover:text-cyan-400 transition">Cotizador de Piezas</a>
+        <a href="#tienda-3d" class="hover:text-cyan-400 transition">Filamentos &amp; Máquinas</a>
+        <a href="#productos-3d" class="hover:text-cyan-400 transition">Productos Personalizados</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#cotizador-3d" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 px-3.5 py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-calculator"></i> Cotizar STL
+        </a>
+        <button type="button" id="open-cart-btn" class="relative bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-violet-500/20 text-xs sm:text-sm flex items-center gap-2 transition">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="header-total" class="bg-slate-950/50 px-2 py-0.5 rounded-lg">$0.00</span>
+          <span id="header-badge" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-cyan-400 text-slate-950 text-[11px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + CALCULADORA INTERACTIVA DE IMPRESIÓN 3D POR GRAMOS Y MATERIAL -->
+  <section id="cotizador-3d" class="relative overflow-hidden cyber-grid pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-800">
+    <div class="absolute top-0 right-1/4 w-[480px] h-[480px] bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Izquierda: Propuesta de Valor (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-layer-group text-cyan-400"></i>
+            <span>Granja de +24 Impresoras Bambu Lab &amp; Resina 8K · Envíos Nacionales</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[50px] text-white leading-[1.12] tracking-tight">
+            De tu archivo digital a una <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400">pieza física de alta precisión</span> en 24h.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Todo el ecosistema maker en un solo lugar: <strong>servicio de impresión 3D bajo demanda</strong>, venta de <strong>filamentos técnicos y decorativos</strong>, <strong>impresoras 3D calibradas</strong> y artículos personalizados para marcas y regalos.
+          </p>
+
+          <!-- 3 Pilares -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
+            <div class="bg-surface border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-lg sm:text-2xl text-cyan-400">0.05 mm</div>
+              <div class="text-xs text-slate-400 mt-0.5">Precisión de capa</div>
+            </div>
+            <div class="bg-surface border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-lg sm:text-2xl text-violet-400">+40 Colores</div>
+              <div class="text-xs text-slate-400 mt-0.5">PLA, PETG, ABS, TPU</div>
+            </div>
+            <div class="bg-surface border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-lg sm:text-2xl text-emerald-400">Soporte</div>
+              <div class="text-xs text-slate-400 mt-0.5">Garantía y repuestos</div>
+            </div>
+          </div>
+
+          <!-- Visual Destacado -->
+          <div class="relative rounded-3xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950">
+            <div class="w-full h-56 sm:h-64 flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-950 p-4">
+              <!-- Ilustración SVG de Granja 3D / Extrusor imprimiendo pieza geométrica -->
+              <svg viewBox="0 0 640 240" class="w-full h-full max-h-56" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bedGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="50%" stop-color="#334155"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                  </linearGradient>
+                  <linearGradient id="partGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee"/>
+                    <stop offset="100%" stop-color="#8b5cf6"/>
+                  </linearGradient>
+                </defs>
+                <!-- Estructura Pórtico Impresora 3D -->
+                <rect x="130" y="20" width="14" height="190" rx="4" fill="#334155"/>
+                <rect x="496" y="20" width="14" height="190" rx="4" fill="#334155"/>
+                <rect x="120" y="16" width="400" height="16" rx="6" fill="#475569"/>
+                <!-- Eje X y Cabezal Extrusor -->
+                <rect x="144" y="64" width="352" height="10" rx="3" fill="#64748b"/>
+                <rect x="292" y="46" width="56" height="44" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+                <circle cx="320" cy="68" r="9" fill="#06b6d4" opacity="0.85"/>
+                <!-- Boquilla Hotend -->
+                <polygon points="312,90 328,90 323,104 317,104" fill="#f59e0b"/>
+                <!-- Filamento entrando -->
+                <path d="M 240 16 Q 290 16 320 46" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="6 3"/>
+                <!-- Pieza 3D Geométrica siendo impresa -->
+                <polygon points="320,106 364,132 350,184 290,184 276,132" fill="url(#partGrad)" opacity="0.9" stroke="#a5f3fc" stroke-width="1.5"/>
+                <line x1="282" y1="145" x2="358" y2="145" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <line x1="286" y1="160" x2="354" y2="160" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <line x1="289" y1="173" x2="351" y2="173" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                <!-- Cama Caliente PEI -->
+                <rect x="170" y="185" width="300" height="12" rx="4" fill="url(#bedGrad)" stroke="#06b6d4" stroke-width="1"/>
+                <rect x="110" y="202" width="420" height="16" rx="6" fill="#1e293b"/>
+                <!-- Bobina lateral -->
+                <circle cx="82" cy="110" r="36" fill="#0f172a" stroke="#8b5cf6" stroke-width="6"/>
+                <circle cx="82" cy="110" r="14" fill="#1e293b"/>
+              </svg>
+            </div>
+            <div class="bg-slate-950/90 border-t border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-cyan-400 font-bold">Producción en Serie &amp; Prototipos FDM / Resina</span>
+                <p class="font-display font-bold text-sm sm:text-base text-white">Engranajes, carcasas, maquetas arquitectónicas, llaveros corporativos y figuras</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: SIMULADOR INTERACTIVO DE COTIZACIÓN DE IMPRESIÓN 3D (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-surface border border-violet-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl shadow-violet-950/30 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <h2 class="font-display font-bold text-xl text-white">Cotizador de Impresión 3D</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Calcula el costo estimado según material y peso</p>
+              </div>
+              <span class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                Instantáneo
+              </span>
+            </div>
+
+            <form id="print-quote-form" class="space-y-4">
+              <!-- Selector de Material -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  1. Tecnología y Material
+                </label>
+                <div class="grid grid-cols-2 gap-2" id="material-selector">
+                  <button type="button" data-mat="PLA+ Estándar / Seda" data-rate="0.18" class="mat-btn active text-left p-3 rounded-xl border-2 border-cyan-400 bg-cyan-500/10 transition">
+                    <div class="text-xs font-bold text-white">PLA+ / Silk</div>
+                    <div class="text-[11px] text-cyan-300">Prototipos y decorativo</div>
+                  </button>
+                  <button type="button" data-mat="PETG / ABS Resistente" data-rate="0.24" class="mat-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-cyan-400/50 transition">
+                    <div class="text-xs font-bold text-white">PETG / ABS</div>
+                    <div class="text-[11px] text-slate-400">Mecánico y calor</div>
+                  </button>
+                  <button type="button" data-mat="TPU Flexible" data-rate="0.28" class="mat-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-cyan-400/50 transition">
+                    <div class="text-xs font-bold text-white">TPU Flexible</div>
+                    <div class="text-[11px] text-slate-400">Goma / Amortiguación</div>
+                  </button>
+                  <button type="button" data-mat="Resina UV 8K Alta Definición" data-rate="0.45" class="mat-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-cyan-400/50 transition">
+                    <div class="text-xs font-bold text-white">Resina 8K</div>
+                    <div class="text-[11px] text-slate-400">Miniaturas y joyería</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Peso / Tamaño Estimado -->
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-bold uppercase tracking-wider text-slate-400">2. Peso estimado de la pieza</span>
+                  <span class="font-display font-bold text-cyan-400 text-sm" id="grams-display">80 gramos (Mediana)</span>
+                </div>
+                <input type="range" id="grams-slider" min="15" max="500" step="5" value="80" class="w-full accent-cyan-400 cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                  <span>15g (Llavero)</span>
+                  <span>150g (Soporte)</span>
+                  <span>500g (Pieza grande)</span>
+                </div>
+              </div>
+
+              <!-- Cantidad de unidades -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="print-qty" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Cantidad</label>
+                  <input type="number" id="print-qty" min="1" max="500" value="1" class="w-full px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-cyan-400" />
+                </div>
+                <div>
+                  <label for="print-color" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Color preferido</label>
+                  <select id="print-color" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                    <option value="Negro Mate">Negro Mate</option>
+                    <option value="Blanco Puro">Blanco Puro</option>
+                    <option value="Gris Técnico">Gris Técnico</option>
+                    <option value="Dorado / Plata Seda">Dorado / Plata Seda</option>
+                    <option value="Multicolor (AMS)">Multicolor (AMS)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Descripción o link STL -->
+              <div>
+                <label for="stl-desc" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">¿Qué deseas imprimir? (o enlace STL/Thingiverse)</label>
+                <input type="text" id="stl-desc" placeholder="Ej. Engranaje de repuesto, soporte de monitor, 50 llaveros..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              </div>
+
+              <!-- Total Referencial -->
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Precio estimado (descuento por volumen)</span>
+                  <span class="font-display font-bold text-2xl text-cyan-400" id="print-price-output">$14.40</span>
+                </div>
+                <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                  Entrega 24–48h
+                </span>
+              </div>
+
+              <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-extrabold py-3.5 px-5 rounded-xl shadow-lg shadow-violet-500/25 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Enviar Archivo / Cotizar por WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA COMPLETA: FILAMENTOS, MÁQUINAS 3D Y PRODUCTOS TERMINADOS -->
+  <section id="tienda-3d" class="py-16 lg:py-24 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Catálogo Maker &amp; Tienda</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">
+            Filamentos, Impresoras 3D y Productos Listos
+          </h2>
+        </div>
+
+        <!-- Tabs de Categoría -->
+        <div class="flex flex-wrap gap-2" id="store-tabs">
+          <button type="button" data-cat="all" class="store-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 transition">
+            Todo
+          </button>
+          <button type="button" data-cat="filamentos" class="store-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-slate-800 text-slate-300 hover:border-cyan-400 transition">
+            🧵 Filamentos &amp; Resinas
+          </button>
+          <button type="button" data-cat="maquinas" class="store-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-slate-800 text-slate-300 hover:border-cyan-400 transition">
+            🖨️ Impresoras 3D
+          </button>
+          <button type="button" data-cat="productos" class="store-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-slate-800 text-slate-300 hover:border-cyan-400 transition">
+            🎁 Productos Impresos
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="productos-3d" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámico JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DRAWER CARRITO DE COMPRAS -->
+  <div id="cart-backdrop" onclick="closeDrawer()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="closed fixed top-0 right-0 bottom-0 w-full max-w-md bg-surface border-l border-slate-800 z-50 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Tu Carrito MakerLab 3D</h3>
+        <p class="text-xs text-slate-400">Envío asegurado a todo el país</p>
+      </div>
+      <button type="button" onclick="closeDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-slate-950 border-t border-slate-800 space-y-3">
+      <div class="flex justify-between font-display font-bold text-lg text-white">
+        <span>Total Pedido:</span>
+        <span id="drawer-total" class="text-cyan-400">$0.00</span>
+      </div>
+      <button type="button" id="checkout-wa-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 text-slate-950 font-extrabold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Completar Compra por WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const MAKER_WHATSAPP = "34691854823";
+
+    // Ilustraciones SVG nítidas y 100% fieles a cada producto de impresión 3D
+    const SVG_ASSETS = {
+      filamentSilk: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-900 via-violet-950/50 to-slate-950" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="silkG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="50%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+          <!-- Bobina 1 -->
+          <ellipse cx="155" cy="115" rx="58" ry="72" fill="#0f172a" stroke="#475569" stroke-width="5"/>
+          <ellipse cx="175" cy="115" rx="52" ry="66" fill="url(#silkG)"/>
+          <ellipse cx="192" cy="115" rx="58" ry="72" fill="none" stroke="#94a3b8" stroke-width="5"/>
+          <ellipse cx="192" cy="115" rx="20" ry="26" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+          <!-- Bobina 2 -->
+          <ellipse cx="265" cy="122" rx="46" ry="58" fill="#0f172a" stroke="#475569" stroke-width="4"/>
+          <ellipse cx="280" cy="122" rx="42" ry="53" fill="#22d3ee"/>
+          <ellipse cx="294" cy="122" rx="46" ry="58" fill="none" stroke="#94a3b8" stroke-width="4"/>
+          <ellipse cx="294" cy="122" rx="16" ry="21" fill="#0f172a"/>
+          <!-- Hilo de filamento 1.75mm -->
+          <path d="M 175 48 C 230 20, 310 50, 345 95" fill="none" stroke="#e879f9" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      filamentCarbon: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/40" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bobina PETG Negro Carbono -->
+          <ellipse cx="180" cy="112" rx="64" ry="76" fill="#090d16" stroke="#334155" stroke-width="6"/>
+          <ellipse cx="202" cy="112" rx="58" ry="70" fill="#1e293b" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4 3"/>
+          <ellipse cx="222" cy="112" rx="64" ry="76" fill="none" stroke="#64748b" stroke-width="6"/>
+          <ellipse cx="222" cy="112" rx="22" ry="28" fill="#090d16" stroke="#06b6d4" stroke-width="2"/>
+          <text x="200" y="205" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">PETG-CF · 1.75MM · 1KG</text>
+        </svg>`,
+      printerBambu: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950" xmlns="http://www.w3.org/2000/svg">
+          <!-- Impresora 3D Estilo Bambu Lab A1 + AMS Lite 4 colores -->
+          <!-- Base y Cama -->
+          <rect x="75" y="178" width="155" height="14" rx="5" fill="#cbd5e1"/>
+          <rect x="92" y="170" width="120" height="7" rx="2" fill="#1e293b"/>
+          <!-- Torres Z y Puente X -->
+          <rect x="88" y="34" width="12" height="144" rx="3" fill="#94a3b8"/>
+          <rect x="204" y="34" width="12" height="144" rx="3" fill="#94a3b8"/>
+          <rect x="84" y="28" width="136" height="12" rx="4" fill="#cbd5e1"/>
+          <!-- Cabezal Extrusor -->
+          <rect x="132" y="68" width="38" height="34" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+          <rect x="88" y="80" width="128" height="7" fill="#64748b"/>
+          <!-- Pieza multicolor en cama -->
+          <polygon points="151,122 175,170 127,170" fill="#8b5cf6"/>
+          <polygon points="151,122 163,146 139,146" fill="#06b6d4"/>
+          <!-- Unidad AMS Lite con 4 bobinas de colores -->
+          <rect x="275" y="130" width="54" height="62" rx="6" fill="#475569"/>
+          <circle cx="272" cy="112" r="24" fill="#06b6d4" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="332" cy="112" r="24" fill="#22c55e" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="272" cy="158" r="22" fill="#f97316" stroke="#0f172a" stroke-width="5"/>
+          <circle cx="332" cy="158" r="22" fill="#a855f7" stroke="#0f172a" stroke-width="5"/>
+          <!-- Tubos PTFE hacia el cabezal -->
+          <path d="M 272 88 C 240 20, 175 20, 151 68" fill="none" stroke="#06b6d4" stroke-width="2"/>
+          <path d="M 332 88 C 260 12, 185 15, 155 68" fill="none" stroke="#22c55e" stroke-width="2"/>
+        </svg>`,
+      printerResin: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-950 via-amber-950/30 to-slate-900" xmlns="http://www.w3.org/2000/svg">
+          <!-- Impresora Resina UV con cubierta acrílica ámbar/violeta -->
+          <rect x="135" y="152" width="130" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect x="172" y="164" width="56" height="20" rx="4" fill="#06b6d4" opacity="0.85"/>
+          <!-- Cubierta UV -->
+          <path d="M 142 152 L 142 42 Q 142 32 152 32 L 248 32 Q 258 32 258 42 L 258 152 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2.5"/>
+          <!-- Eje Z y Plataforma de construcción -->
+          <rect x="194" y="44" width="12" height="104" fill="#94a3b8"/>
+          <rect x="165" y="82" width="70" height="10" rx="2" fill="#cbd5e1"/>
+          <!-- Figura colgando de plataforma -->
+          <polygon points="200,92 214,122 186,122" fill="#38bdf8"/>
+          <rect x="160" y="140" width="80" height="12" rx="2" fill="#0f172a"/>
+        </svg>`,
+      productLamp: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lámpara / Jarrón Paramétrico Impreso en 3D -->
+          <ellipse cx="200" cy="186" rx="54" ry="10" fill="#06b6d4" opacity="0.25"/>
+          <path d="M 165 182 C 145 140, 150 85, 178 44 L 222 44 C 250 85, 255 140, 235 182 Z" fill="none" stroke="#22d3ee" stroke-width="3"/>
+          <path d="M 172 182 C 156 140, 160 85, 184 44 L 216 44 C 240 85, 244 140, 228 182 Z" fill="#8b5cf6" fill-opacity="0.3" stroke="#c084fc" stroke-width="2"/>
+          <line x1="158" y1="90" x2="242" y2="90" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="154" y1="120" x2="246" y2="120" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="158" y1="150" x2="242" y2="150" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="4 3"/>
+        </svg>`,
+      productCorporate: `
+        <svg viewBox="0 0 400 220" class="w-full h-full bg-gradient-to-br from-slate-900 via-violet-950/40 to-slate-950" xmlns="http://www.w3.org/2000/svg">
+          <!-- Llaveros NFC / Piezas 3D con relieve -->
+          <rect x="95" y="65" width="110" height="90" rx="18" transform="rotate(-8 150 110)" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+          <circle cx="115" cy="85" r="7" fill="#06080f" stroke="#06b6d4" stroke-width="2"/>
+          <polygon points="155,82 178,125 132,125" fill="#06b6d4"/>
+          <rect x="205" y="75" width="105" height="85" rx="18" transform="rotate(8 255 115)" fill="#0f172a" stroke="#8b5cf6" stroke-width="3"/>
+          <circle cx="255" cy="118" r="20" fill="none" stroke="#a855f7" stroke-width="4"/>
+          <circle cx="255" cy="118" r="8" fill="#22d3ee"/>
+        </svg>`
+    };
+
+    const STORE_ITEMS = [
+      {
+        id: "fil-pla-silk",
+        cat: "filamentos",
+        badge: "Filamento 1kg · 1.75mm",
+        name: "Filamento PLA+ Silk Tricolor / Metálico",
+        desc: "Acabado brillante sedoso sin líneas de capa visibles. Tolerancia ±0.02mm, bobina sellada al vacío.",
+        price: 24.00,
+        svgKey: "filamentSilk"
+      },
+      {
+        id: "fil-petg-pro",
+        cat: "filamentos",
+        badge: "Uso Técnico · 1kg",
+        name: "Filamento PETG Carbono Alta Resistencia",
+        desc: "Ideal para piezas mecánicas, soportes exteriores y repuestos automotrices resistentes al calor.",
+        price: 29.50,
+        svgKey: "filamentCarbon"
+      },
+      {
+        id: "maq-bambu-a1",
+        cat: "maquinas",
+        badge: "Más Vendida · Multicolor AMS",
+        name: "Impresora 3D Bambu Lab A1 Combo (4 Colores)",
+        desc: "Calibración automática completa, velocidad de 500mm/s e impresión hasta en 4 colores simultáneos.",
+        price: 540.00,
+        svgKey: "printerBambu"
+      },
+      {
+        id: "maq-resina-8k",
+        cat: "maquinas",
+        badge: "Detalle Ultra Fino 8K",
+        name: "Impresora Resina UV 8K + Estación Curado",
+        desc: "Resolución microscópica de 22 micras para figuras de colección, odontología y joyería.",
+        price: 390.00,
+        svgKey: "printerResin"
+      },
+      {
+        id: "prod-lampara-luna",
+        cat: "productos",
+        badge: "Diseño Paramétrico 3D",
+        name: "Jarrón Geométrico & Lámpara LED 3D",
+        desc: "Impresa en alta definición con diseño paramétrico o litofanía iluminada desde el interior.",
+        price: 32.00,
+        svgKey: "productLamp"
+      },
+      {
+        id: "prod-pack-corporativo",
+        cat: "productos",
+        badge: "Pack Empresas x25 Und.",
+        name: "25 Llaveros NFC/QR y Piezas con Logo 3D",
+        desc: "Llaveros inteligentes, soportes de escritorio o piezas a medida impresas en relieve multicolor.",
+        price: 45.00,
+        svgKey: "productCorporate"
+      }
+    ];
+
+    let cart = { "fil-pla-silk": 1 };
+    let currentCat = "all";
+    let matState = { name: "PLA+ Estándar / Seda", rate: 0.18 };
+
+    function updatePrintCalc() {
+      const grams = Number(document.getElementById("grams-slider").value);
+      const qty = Math.max(1, Number(document.getElementById("print-qty").value || 1));
+      document.getElementById("grams-display").textContent = `${grams} gramos`;
+
+      // Descuento automático por volumen
+      let discount = 1;
+      if (qty >= 50) discount = 0.72;
+      else if (qty >= 10) discount = 0.85;
+
+      const total = Math.max(5, grams * matState.rate * qty * discount);
+      document.getElementById("print-price-output").textContent = `$${total.toFixed(2)}`;
+    }
+
+    function renderStore() {
+      const grid = document.getElementById("productos-3d");
+      const items = currentCat === "all" ? STORE_ITEMS : STORE_ITEMS.filter(i => i.cat === currentCat);
+
+      grid.innerHTML = items.map(item => `
+        <article class="bg-surface border border-slate-800 hover:border-cyan-500/60 rounded-3xl overflow-hidden flex flex-col justify-between transition group">
+          <div>
+            <div class="relative h-48 overflow-hidden bg-slate-900 border-b border-slate-800/80">
+              <div class="w-full h-full group-hover:scale-105 transition duration-500">
+                ${SVG_ASSETS[item.svgKey] || ""}
+              </div>
+              <span class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md text-cyan-300 border border-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                ${item.badge}
+              </span>
+            </div>
+            <div class="p-5 pb-3">
+              <h3 class="font-display font-bold text-lg text-white">${item.name}</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 flex items-center justify-between border-t border-slate-800/70">
+            <span class="font-display font-bold text-xl text-cyan-400">$${item.price.toFixed(2)}</span>
+            <button type="button" onclick="addCartItem('${item.id}')" class="bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Agregar
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addCartItem(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCart();
+      openDrawer();
+    }
+
+    function changeCartQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateCart();
+    }
+
+    function updateCart() {
+      const entries = Object.entries(cart);
+      let count = 0;
+      let total = 0;
+
+      const listEl = document.getElementById("drawer-items");
+      listEl.innerHTML = entries.length === 0
+        ? `<div class="text-center text-xs text-slate-500 py-8">Tu carrito está vacío.</div>`
+        : entries.map(([id, qty]) => {
+            const p = STORE_ITEMS.find(x => x.id === id);
+            if (!p) return "";
+            count += qty;
+            total += p.price * qty;
+            return `
+              <div class="flex items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-3 rounded-2xl">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-white truncate">${p.name}</div>
+                  <div class="text-xs text-cyan-400 font-semibold">$${(p.price * qty).toFixed(2)}</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="changeCartQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 text-xs">-</button>
+                  <span class="text-xs font-bold w-5 text-center">${qty}</span>
+                  <button type="button" onclick="changeCartQty('${id}', 1)" class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">+</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      document.getElementById("header-badge").textContent = count;
+      document.getElementById("header-total").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("drawer-total").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("checkout-wa-btn").disabled = count === 0;
+    }
+
+    function openDrawer() {
+      document.getElementById("cart-backdrop").classList.remove("hidden");
+      const d = document.getElementById("cart-drawer");
+      d.classList.remove("closed");
+      d.classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("cart-backdrop").classList.add("hidden");
+      const d = document.getElementById("cart-drawer");
+      d.classList.remove("open");
+      d.classList.add("closed");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStore();
+      updateCart();
+      updatePrintCalc();
+
+      document.getElementById("open-cart-btn")?.addEventListener("click", openDrawer);
+
+      document.querySelectorAll(".mat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mat-btn").forEach(b => {
+            b.classList.remove("border-2", "border-cyan-400", "bg-cyan-500/10");
+            b.classList.add("border", "border-slate-700", "bg-slate-900");
+          });
+          btn.classList.remove("border", "border-slate-700", "bg-slate-900");
+          btn.classList.add("border-2", "border-cyan-400", "bg-cyan-500/10");
+          matState = { name: btn.dataset.mat, rate: parseFloat(btn.dataset.rate) };
+          updatePrintCalc();
+        });
+      });
+
+      document.getElementById("grams-slider")?.addEventListener("input", updatePrintCalc);
+      document.getElementById("print-qty")?.addEventListener("input", updatePrintCalc);
+
+      document.getElementById("print-quote-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const grams = document.getElementById("grams-slider").value;
+        const qty = document.getElementById("print-qty").value;
+        const color = document.getElementById("print-color").value;
+        const desc = document.getElementById("stl-desc").value.trim() || "Archivo STL por enviar";
+        const est = document.getElementById("print-price-output").textContent;
+
+        const msg = `🧊 *COTIZACIÓN DE IMPRESIÓN 3D — MAKERLAB 3D*\n\n• *Material:* ${matState.name}\n• *Peso estimado:* ${grams}g\n• *Cantidad:* ${qty} unidad(es)\n• *Color:* ${color}\n• *Proyecto:* ${desc}\n• *Estimado web:* ${est}\n\n_(Demo creada por NovaClick Studio)_`;
+        window.open(`https://wa.me/${MAKER_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.querySelectorAll(".store-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".store-tab").forEach(t => {
+            t.classList.remove("bg-cyan-500", "text-slate-950", "font-bold");
+            t.classList.add("bg-surface", "border", "border-slate-800", "text-slate-300");
+          });
+          tab.classList.remove("bg-surface", "border", "border-slate-800", "text-slate-300");
+          tab.classList.add("bg-cyan-500", "text-slate-950", "font-bold");
+          currentCat = tab.dataset.cat;
+          renderStore();
+        });
+      });
+
+      document.getElementById("checkout-wa-btn")?.addEventListener("click", () => {
+        const entries = Object.entries(cart);
+        if (!entries.length) return;
+        let total = 0;
+        const lines = entries.map(([id, qty]) => {
+          const p = STORE_ITEMS.find(x => x.id === id);
+          total += p.price * qty;
+          return `• ${qty}x ${p.name} ($${(p.price * qty).toFixed(2)})`;
+        });
+        const msg = `🛒 *PEDIDO TIENDA MAKERLAB 3D*\n\n${lines.join("\n")}\n\n💰 *Total:* $${total.toFixed(2)}\n_(Demo NovaClick Studio)_`;
+        window.open(`https://wa.me/${MAKER_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

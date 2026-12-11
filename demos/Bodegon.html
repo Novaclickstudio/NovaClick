@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bodegón &amp; Grill Express | Catálogo Interactivo 0% Comisiones</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            grill: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            },
+            darkBg: '#090d16',
+            cardBg: '#111827',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animación suave del panel lateral del carrito */
+    #cart-drawer {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #cart-drawer.closed {
+      transform: translateX(100%);
+    }
+    #cart-drawer.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-grill-500 selection:text-white pb-24 lg:pb-12">
+
+  <!-- Barra superior de demostración NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+        <span>Demo Catálogo <strong class="text-white">0% Comisiones</strong> · Creado por <strong class="text-orange-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER DE LA TIENDA / RESTAURANTE -->
+  <header class="bg-cardBg/95 backdrop-blur-md border-b border-slate-800 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Marca -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-grill-500 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
+          <i class="fa-solid fa-fire-flame-curved text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-base sm:text-xl text-white tracking-tight">Bodegón &amp; Grill Express</h1>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Abierto
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400">Entrega en 25–35 min · Sin intermediarios ni recargos de app</p>
+        </div>
+      </div>
+
+      <!-- Buscador Desktop -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input
+            type="text"
+            id="search-input-desktop"
+            placeholder="Buscar burgers, pepitos, parrillas, bebidas..."
+            class="w-full pl-9 pr-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-grill-500 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Botón Abrir Carrito -->
+      <button
+        type="button"
+        id="open-cart-btn"
+        class="relative bg-grill-500 hover:bg-grill-600 text-white font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition flex items-center gap-2.5 text-xs sm:text-sm"
+      >
+        <i class="fa-solid fa-bag-shopping text-base"></i>
+        <span class="hidden sm:inline">Mi Pedido</span>
+        <span id="header-cart-total" class="bg-slate-950/40 px-2 py-0.5 rounded-lg font-extrabold">$0.00</span>
+        <span id="header-cart-badge" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow">
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER PROMOCIONAL + PANEL DE BENEFICIOS -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="relative rounded-3xl overflow-hidden border border-slate-800 bg-gradient-to-r from-slate-900 via-slate-900 to-orange-950/50 p-6 sm:p-8 lg:p-10">
+      <div class="grid lg:grid-cols-12 gap-6 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300 text-xs font-bold">
+            <i class="fa-solid fa-bolt"></i> Promo Activa Hoy: Bebida 1.5L Gratis en pedidos +$25
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+            Pide directo a cocina en 3 clics y recibe <span class="text-grill-400">caliente en tu puerta.</span>
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+            Arma tu carrito, personaliza tus salsas o notas especiales y envía tu orden calculada al instante por WhatsApp. Aceptamos Pago Móvil, Zelle, Efectivo y Tarjeta.
+          </p>
+
+          <!-- Badges de Confianza -->
+          <div class="flex flex-wrap gap-3 pt-2 text-xs text-slate-300">
+            <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <i class="fa-solid fa-motorcycle text-grill-400"></i> Delivery Express
+            </span>
+            <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <i class="fa-solid fa-store text-emerald-400"></i> Pick-up sin fila
+            </span>
+            <span class="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <i class="fa-solid fa-star text-amber-400"></i> 4.9 (840+ pedidos)
+            </span>
+          </div>
+        </div>
+
+        <!-- Imagen Destacada -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/700x400/1e293b/fb923c?text=Burger+Doble+Smash+%26+Grill'"
+              alt="Burger Doble Smash artesanal"
+              class="w-full h-48 sm:h-56 object-cover"
+            />
+            <div class="absolute bottom-3 left-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-orange-400 font-bold">Combo Estrella</span>
+                <div class="text-xs sm:text-sm font-bold text-white">Burger Doble Smash + Papas</div>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('burger-smash')"
+                class="bg-grill-500 hover:bg-grill-600 text-white text-xs font-bold px-3 py-2 rounded-lg transition"
+              >
+                + Agregar $9.50
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA DE BÚSQUEDA MÓVIL Y FILTROS DE CATEGORÍA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+    <!-- Buscador Móvil -->
+    <div class="md:hidden relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+      <input
+        type="text"
+        id="search-input-mobile"
+        placeholder="¿Qué te provoca hoy? Buscar en el menú..."
+        class="w-full pl-9 pr-4 py-2.5 bg-cardBg border border-slate-800 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-grill-500"
+      />
+    </div>
+
+    <!-- Pestañas de Categoría -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+      <button type="button" data-cat="all" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-grill-500 text-white shadow-md shadow-orange-500/20 transition">
+        <i class="fa-solid fa-utensils mr-1.5"></i> Todo el Menú
+      </button>
+      <button type="button" data-cat="burgers" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg border border-slate-800 text-slate-300 hover:border-grill-500 transition">
+        🍔 Burgers Smash
+      </button>
+      <button type="button" data-cat="pepitos" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg border border-slate-800 text-slate-300 hover:border-grill-500 transition">
+        🥖 Pepitos &amp; Parrillas
+      </button>
+      <button type="button" data-cat="extras" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg border border-slate-800 text-slate-300 hover:border-grill-500 transition">
+        🧀 Entradas &amp; Extras
+      </button>
+      <button type="button" data-cat="bebidas" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardBg border border-slate-800 text-slate-300 hover:border-grill-500 transition">
+        🥤 Bebidas Frías
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL: GRID DE PRODUCTOS + RESUMEN RÁPIDO DESKTOP -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Catálogo de Productos (8 columnas en desktop) -->
+      <div class="lg:col-span-8">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-white" id="catalog-heading">Menú Completo</h3>
+          <span class="text-xs text-slate-400" id="items-count-label">9 productos disponibles</span>
+        </div>
+
+        <div id="products-grid" class="grid sm:grid-cols-2 gap-5">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+
+        <!-- Estado vacío cuando no hay coincidencias de búsqueda -->
+        <div id="empty-search" class="hidden bg-cardBg border border-slate-800 rounded-3xl p-10 text-center space-y-3">
+          <i class="fa-solid fa-burger text-4xl text-slate-600"></i>
+          <h4 class="font-display font-bold text-lg text-white">No encontramos ese plato</h4>
+          <p class="text-xs sm:text-sm text-slate-400">Prueba buscando con otra palabra o explora todas las categorías.</p>
+          <button type="button" onclick="resetFilters()" class="bg-grill-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+            Ver todo el menú
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Lateral Fijo en Desktop: Checkout Express (4 columnas) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-28">
+        <div class="bg-cardBg border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-receipt text-grill-400 text-lg"></i>
+              <h3 class="font-display font-bold text-lg text-white">Tu Orden en Vivo</h3>
+            </div>
+            <button type="button" onclick="clearCart()" class="text-xs text-slate-400 hover:text-rose-400 transition">
+              Vaciar
+            </button>
+          </div>
+
+          <!-- Lista de productos en sidebar -->
+          <div id="desktop-cart-items" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+            <!-- Dinámico -->
+          </div>
+
+          <!-- Totales -->
+          <div class="border-t border-slate-800 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between text-slate-400">
+              <span>Subtotal productos</span>
+              <span id="desktop-subtotal" class="text-white font-semibold">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Costo de entrega</span>
+              <span id="desktop-delivery-fee" class="text-emerald-400 font-semibold">$2.00</span>
+            </div>
+            <div class="flex justify-between text-base font-display font-extrabold text-white pt-2 border-t border-slate-800/80">
+              <span>Total Estimado</span>
+              <span id="desktop-grand-total" class="text-emerald-400 text-xl">$0.00</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 text-sm"
+          >
+            <span>Completar Datos y Enviar</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- BARRA FLOTANTE INFERIOR EN MÓVIL (CARRITO RÁPIDO) -->
+  <div id="mobile-bottom-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-cardBg/95 backdrop-blur-md border-t border-slate-800 px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-slate-400"><span id="mobile-bar-count">0 productos</span> · 0% comisiones</div>
+        <div class="font-display font-extrabold text-lg text-white">Total: <span id="mobile-bar-total" class="text-emerald-400">$0.00</span></div>
+      </div>
+      <button
+        type="button"
+        onclick="openCartDrawer()"
+        class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-lg shadow-emerald-500/25 text-xs sm:text-sm flex items-center gap-2"
+      >
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span>Ver Carrito y Pedir</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DE CHECKOUT COMPLETO (MÓVIL Y DESKTOP) -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden"></div>
+
+  <aside id="cart-drawer" class="closed fixed top-0 right-0 bottom-0 w-full max-w-md bg-cardBg border-l border-slate-800 z-50 flex flex-col shadow-2xl">
+    <!-- Cabecera Drawer -->
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-extrabold text-lg text-white">Finalizar Pedido por WhatsApp</h3>
+        <p class="text-xs text-slate-400">Tu orden llegará estructurada directo a caja</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cuerpo Scrollable del Drawer -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Productos seleccionados -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Productos en tu carrito</span>
+          <button type="button" onclick="clearCart()" class="text-xs text-rose-400 hover:underline">Limpiar todo</button>
+        </div>
+        <div id="drawer-cart-items" class="space-y-2.5">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- Modalidad de Entrega -->
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Modalidad de Entrega</span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-mode="delivery" class="mode-btn active py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-grill-500 bg-grill-500/15 text-white flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-motorcycle text-grill-400"></i> Delivery
+          </button>
+          <button type="button" data-mode="pickup" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300 flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-store text-emerald-400"></i> Retiro en Local
+          </button>
+        </div>
+      </div>
+
+      <!-- Zona de Delivery (se oculta si es Pick-up) -->
+      <div id="delivery-zone-box" class="space-y-2">
+        <label for="zone-select" class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Zona de Entrega</label>
+        <select id="zone-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-grill-500">
+          <option value="2.00" data-label="Zona Centro / Norte ($2.00)">Zona Centro / Norte (+$2.00)</option>
+          <option value="3.50" data-label="Zona Este / Urbanizaciones ($3.50)">Zona Este / Urbanizaciones (+$3.50)</option>
+          <option value="0.00" data-label="Casco Cercano - Envío Gratis ($0.00)">Casco Cercano (Envío Gratis)</option>
+        </select>
+      </div>
+
+      <!-- Datos del Cliente -->
+      <div class="space-y-3">
+        <div>
+          <label for="customer-name" class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Tu Nombre</label>
+          <input type="text" id="customer-name" placeholder="Ej. Carlos Rodríguez" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-grill-500" />
+        </div>
+        <div id="address-field-box">
+          <label for="customer-address" class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Dirección / Punto de referencia</label>
+          <input type="text" id="customer-address" placeholder="Ej. Av. Principal, Edif. Mirador, Apto 4B" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-grill-500" />
+        </div>
+        <div>
+          <label for="payment-method" class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Método de Pago</label>
+          <select id="payment-method" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-grill-500">
+            <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia</option>
+            <option value="Zelle / Binance Pay">Zelle / Binance Pay</option>
+            <option value="Efectivo Divisas ($ / €)">Efectivo Divisas ($ / €)</option>
+            <option value="Punto de Venta al recibir">Punto de Venta al recibir</option>
+          </select>
+        </div>
+        <div>
+          <label for="order-notes" class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Notas para cocina (opcional)</label>
+          <input type="text" id="order-notes" placeholder="Ej. Sin cebolla, salsa tártara extra..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-grill-500" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie del Drawer con Total y Botón WhatsApp -->
+    <div class="p-5 bg-slate-950 border-t border-slate-800 space-y-3">
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-400">
+          <span>Subtotal:</span>
+          <span id="drawer-subtotal" class="text-white font-semibold">$0.00</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>Delivery:</span>
+          <span id="drawer-delivery" class="text-emerald-400 font-semibold">$2.00</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-extrabold text-white pt-1.5 border-t border-slate-800">
+          <span>Total a Pagar:</span>
+          <span id="drawer-total" class="text-emerald-400 text-xl">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="send-whatsapp-order"
+        class="w-full bg-emerald-500 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-extrabold py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2.5 text-sm sm:text-base"
+      >
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>Enviar Pedido a WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast de Notificación al agregar producto -->
+  <div id="toast-notify" class="fixed top-24 right-5 z-50 bg-slate-900 border border-emerald-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm transition-all duration-300 opacity-0 pointer-events-none translate-y-2">
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span id="toast-text">Producto agregado al pedido</span>
+  </div>
+
+  <script>
+    const STORE_WHATSAPP = "34691854823";
+
+    // Catálogo completo con imágenes y etiquetas
+    const MENU_PRODUCTS = [
+      {
+        id: "burger-smash",
+        category: "burgers",
+        badge: "🔥 Top Ventas",
+        name: "Burger Doble Smash + Papas",
+        desc: "Doble carne smash 160g, doble queso cheddar fundido, cebolla caramelizada, salsa secreta y papas rústicas.",
+        price: 9.50,
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "burger-trufa",
+        category: "burgers",
+        badge: "Chef's Choice",
+        name: "Crispy Bacon & Trufa Burger",
+        desc: "Carne madurada 180g, tocineta ahumada crocante, queso gouda, mayo de trufa negra y pan brioche sellado.",
+        price: 11.50,
+        img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "pepito-mixto",
+        category: "pepitos",
+        badge: "Tamaño XL (35cm)",
+        name: "Pepito Mixto Grill XL",
+        desc: "Lomito a la parrilla, pechuga marinada, tocineta, queso amarillo fundido, maíz, papas hilo y salsas de la casa.",
+        price: 11.00,
+        img: "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "parrilla-familiar",
+        category: "pepitos",
+        badge: "Para Compartir",
+        name: "Parrilla Mixta Express (2 Pers.)",
+        desc: "Punta trasera, pollo a la brasa, chorizo artesanal, yuca frita, ensalada fresca y guasacaca.",
+        price: 18.50,
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "tequenos-x8",
+        category: "extras",
+        badge: "Favorito",
+        name: "Tequeños Artesanales x8 Und.",
+        desc: "Full queso blanco semiduro envuelto en masa dorada y crocante. Incluye salsa tártara o guasacaca.",
+        price: 5.50,
+        img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "papas-cheddar",
+        category: "extras",
+        badge: "Para Picar",
+        name: "Papas Cheddar & Bacon Crunch",
+        desc: "Porción generosa de papas crujientes bañadas en crema de queso cheddar tibio y lluvia de tocineta.",
+        price: 6.00,
+        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "refresco-15l",
+        category: "bebidas",
+        badge: "Bien Frío",
+        name: "Refresco 1.5L (Coca-Cola / Chinotto)",
+        desc: "Ideal para compartir en casa u oficina. Se entrega bien frío listo para servir.",
+        price: 3.00,
+        img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "papelon-limon",
+        category: "bebidas",
+        badge: "Natural 500ml",
+        name: "Papelón con Limón Frappé",
+        desc: "Refrescante bebida artesanal preparada al momento con limón fresco y hielo frappé.",
+        price: 2.50,
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    // Estado del carrito y filtros
+    let cart = {
+      "burger-smash": 1 // Inicia con 1 producto sugerido para que el cliente vea cómo funciona al instante
+    };
+    let activeCategory = "all";
+    let searchQuery = "";
+    let deliveryMode = "delivery";
+
+    function formatMoney(num) {
+      return `$${num.toFixed(2)}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-notify");
+      const text = document.getElementById("toast-text");
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
+
+    // Renderizar catálogo de productos
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const emptyBox = document.getElementById("empty-search");
+      const countLabel = document.getElementById("items-count-label");
+
+      const filtered = MENU_PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      countLabel.textContent = `${filtered.length} producto${filtered.length === 1 ? "" : "s"} disponible${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+      grid.innerHTML = filtered.map(prod => {
+        const qty = cart[prod.id] || 0;
+        return `
+          <article class="bg-cardBg rounded-3xl border border-slate-800/90 hover:border-grill-500/60 overflow-hidden shadow-lg transition flex flex-col justify-between group">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-slate-900">
+                <img
+                  src="${prod.img}"
+                  onerror="this.src='https://placehold.co/600x360/1e293b/fb923c?text=${encodeURIComponent(prod.name)}'"
+                  alt="${prod.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md text-orange-300 border border-slate-700/80 text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  ${prod.badge}
+                </span>
+              </div>
+              <div class="p-5 pb-3">
+                <h4 class="font-display font-bold text-base sm:text-lg text-white leading-snug">${prod.name}</h4>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">${prod.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+              <span class="font-display font-extrabold text-xl text-emerald-400">${formatMoney(prod.price)}</span>
+
+              ${qty === 0 ? `
+                <button
+                  type="button"
+                  onclick="addToCart('${prod.id}')"
+                  class="bg-slate-800 hover:bg-grill-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-700 hover:border-grill-500 transition flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-plus"></i> Agregar
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-slate-900 border border-grill-500/60 rounded-xl p-1">
+                  <button type="button" onclick="updateQty('${prod.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center">
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+                  <span class="w-6 text-center text-xs font-extrabold text-white">${qty}</span>
+                  <button type="button" onclick="updateQty('${prod.id}', 1)" class="w-7 h-7 rounded-lg bg-grill-500 hover:bg-grill-600 text-white font-bold text-xs flex items-center justify-center">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      const prod = MENU_PRODUCTS.find(p => p.id === productId);
+      if (prod) showToast(`+1 ${prod.name}`);
+      renderProducts();
+      updateCartUI();
+    }
+
+    function updateQty(productId, delta) {
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      renderProducts();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      renderProducts();
+      updateCartUI();
+    }
+
+    function getDeliveryCost() {
+      if (deliveryMode === "pickup") return 0;
+      const zoneSelect = document.getElementById("zone-select");
+      return zoneSelect ? parseFloat(zoneSelect.value || "0") : 2.00;
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let totalItems = 0;
+      let subtotal = 0;
+
+      const itemsHtml = entries.length === 0
+        ? `<div class="text-center py-6 text-xs text-slate-500 bg-slate-900/50 rounded-2xl border border-slate-800/80">Tu carrito está vacío. Agrega platos del menú para comenzar.</div>`
+        : entries.map(([id, qty]) => {
+            const prod = MENU_PRODUCTS.find(p => p.id === id);
+            if (!prod) return "";
+            totalItems += qty;
+            const lineTotal = prod.price * qty;
+            subtotal += lineTotal;
+
+            return `
+              <div class="flex items-center justify-between gap-2.5 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-white truncate">${prod.name}</div>
+                  <div class="text-[11px] text-emerald-400 font-semibold">${formatMoney(lineTotal)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="updateQty('${id}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] flex items-center justify-center">
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+                  <span class="w-5 text-center text-xs font-bold text-white">${qty}</span>
+                  <button type="button" onclick="updateQty('${id}', 1)" class="w-6 h-6 rounded-lg bg-grill-500 hover:bg-grill-600 text-white text-[10px] flex items-center justify-center">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      const deliveryCost = totalItems > 0 ? getDeliveryCost() : 0;
+      const grandTotal = subtotal + deliveryCost;
+
+      // Actualizar listas en sidebar desktop y drawer
+      const desktopList = document.getElementById("desktop-cart-items");
+      const drawerList = document.getElementById("drawer-cart-items");
+      if (desktopList) desktopList.innerHTML = itemsHtml;
+      if (drawerList) drawerList.innerHTML = itemsHtml;
+
+      // Actualizar contadores y precios
+      document.getElementById("header-cart-badge").textContent = totalItems;
+      document.getElementById("header-cart-total").textContent = formatMoney(grandTotal);
+
+      document.getElementById("desktop-subtotal").textContent = formatMoney(subtotal);
+      document.getElementById("desktop-delivery-fee").textContent = deliveryMode === "pickup" ? "Gratis (Retiro)" : formatMoney(deliveryCost);
+      document.getElementById("desktop-grand-total").textContent = formatMoney(grandTotal);
+
+      document.getElementById("mobile-bar-count").textContent = `${totalItems} producto${totalItems === 1 ? "" : "s"}`;
+      document.getElementById("mobile-bar-total").textContent = formatMoney(grandTotal);
+
+      document.getElementById("drawer-subtotal").textContent = formatMoney(subtotal);
+      document.getElementById("drawer-delivery").textContent = deliveryMode === "pickup" ? "Gratis (Retiro)" : formatMoney(deliveryCost);
+      document.getElementById("drawer-total").textContent = formatMoney(grandTotal);
+
+      const sendBtn = document.getElementById("send-whatsapp-order");
+      if (sendBtn) sendBtn.disabled = totalItems === 0;
+    }
+
+    function openCartDrawer() {
+      document.getElementById("cart-backdrop")?.classList.remove("hidden");
+      const drawer = document.getElementById("cart-drawer");
+      if (drawer) {
+        drawer.classList.remove("closed");
+        drawer.classList.add("open");
+      }
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-backdrop")?.classList.add("hidden");
+      const drawer = document.getElementById("cart-drawer");
+      if (drawer) {
+        drawer.classList.remove("open");
+        drawer.classList.add("closed");
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = "all";
+      searchQuery = "";
+      const dInput = document.getElementById("search-input-desktop");
+      const mInput = document.getElementById("search-input-mobile");
+      if (dInput) dInput.value = "";
+      if (mInput) mInput.value = "";
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        const isAll = b.dataset.cat === "all";
+        b.classList.toggle("bg-grill-500", isAll);
+        b.classList.toggle("text-white", isAll);
+        b.classList.toggle("bg-cardBg", !isAll);
+        b.classList.toggle("text-slate-300", !isAll);
+      });
+      renderProducts();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      updateCartUI();
+
+      // Abrir drawer desde el botón del header
+      document.getElementById("open-cart-btn")?.addEventListener("click", openCartDrawer);
+
+      // Filtros de categoría
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cat-btn").forEach(b => {
+            b.classList.remove("bg-grill-500", "text-white", "shadow-md");
+            b.classList.add("bg-cardBg", "text-slate-300");
+          });
+          btn.classList.remove("bg-cardBg", "text-slate-300");
+          btn.classList.add("bg-grill-500", "text-white", "shadow-md");
+          activeCategory = btn.dataset.cat;
+
+          const headings = {
+            all: "Menú Completo",
+            burgers: "Burgers Smash Artesanales",
+            pepitos: "Pepitos XL & Parrillas",
+            extras: "Entradas & Extras",
+            bebidas: "Bebidas Bien Frías"
+          };
+          document.getElementById("catalog-heading").textContent = headings[activeCategory] || "Menú";
+          renderProducts();
+        });
+      });
+
+      // Buscadores sincronizados
+      ["search-input-desktop", "search-input-mobile"].forEach(id => {
+        document.getElementById(id)?.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      });
+
+      // Modalidad Delivery vs Pick-up
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-btn").forEach(b => {
+            b.classList.remove("border-2", "border-grill-500", "bg-grill-500/15", "text-white");
+            b.classList.add("border", "border-slate-700", "bg-slate-900", "text-slate-300");
+          });
+          btn.classList.remove("border", "border-slate-700", "bg-slate-900", "text-slate-300");
+          btn.classList.add("border-2", "border-grill-500", "bg-grill-500/15", "text-white");
+
+          deliveryMode = btn.dataset.mode;
+          const zoneBox = document.getElementById("delivery-zone-box");
+          const addrBox = document.getElementById("address-field-box");
+          if (deliveryMode === "pickup") {
+            zoneBox?.classList.add("hidden");
+            addrBox?.classList.add("hidden");
+          } else {
+            zoneBox?.classList.remove("hidden");
+            addrBox?.classList.remove("hidden");
+          }
+          updateCartUI();
+        });
+      });
+
+      document.getElementById("zone-select")?.addEventListener("change", updateCartUI);
+
+      // Generar Ticket y Enviar a WhatsApp
+      document.getElementById("send-whatsapp-order")?.addEventListener("click", () => {
+        const entries = Object.entries(cart);
+        if (entries.length === 0) return;
+
+        const customerName = document.getElementById("customer-name").value.trim() || "Cliente Web";
+        const address = document.getElementById("customer-address").value.trim() || "Por confirmar ubicación";
+        const payment = document.getElementById("payment-method").value;
+        const notes = document.getElementById("order-notes").value.trim();
+        const zoneSelect = document.getElementById("zone-select");
+        const zoneLabel = zoneSelect?.options[zoneSelect.selectedIndex]?.dataset?.label || "";
+
+        let subtotal = 0;
+        const lines = entries.map(([id, qty]) => {
+          const p = MENU_PRODUCTS.find(item => item.id === id);
+          const itemTotal = p.price * qty;
+          subtotal += itemTotal;
+          return `• ${qty}x ${p.name} — ${formatMoney(itemTotal)}`;
+        });
+
+        const deliveryCost = getDeliveryCost();
+        const total = subtotal + deliveryCost;
+
+        let ticket = `🍔 *NUEVO PEDIDO — BODEGÓN & GRILL EXPRESS*\n\n`;
+        ticket += `👤 *Cliente:* ${customerName}\n`;
+        ticket += `🚚 *Modalidad:* ${deliveryMode === "delivery" ? `Delivery (${zoneLabel})` : "Retiro en Local (Pick-up)"}\n`;
+        if (deliveryMode === "delivery") {
+          ticket += `📍 *Dirección:* ${address}\n`;
+        }
+        ticket += `💳 *Pago:* ${payment}\n`;
+        if (notes) {
+          ticket += `📝 *Notas cocina:* ${notes}\n`;
+        }
+        ticket += `\n*DETALLE DEL PEDIDO:*\n${lines.join("\n")}\n\n`;
+        ticket += `Subtotal: ${formatMoney(subtotal)}\n`;
+        ticket += `Delivery: ${deliveryMode === "pickup" ? "$0.00" : formatMoney(deliveryCost)}\n`;
+        ticket += `💰 *TOTAL A PAGAR: ${formatMoney(total)}*\n\n`;
+        ticket += `_(Pedido generado desde Catálogo 0% Comisiones de NovaClick Studio)_`;
+
+        window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(ticket)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TermoObra Pro | Reformas Integrales, Climatización &amp; Mantenimiento Técnico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          },
+          colors: {
+            blueprint: '#0B1324',
+            slateSteel: '#1E293B',
+            safetyOrange: '#F97316',
+            safetyDark: '#EA580C',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .blueprint-grid {
+      background-color: #0B1324;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased">
+
+  <!-- Barra superior NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+        <span>Demo Alto Ticket: <strong class="text-white">Reformas, Construcción &amp; Climatización</strong> · <strong class="text-orange-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-white font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-[11px]"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER ARQUITECTURA & INGENIERÍA -->
+  <header class="bg-white border-b border-slate-200 sticky top-[37px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blueprint text-safetyOrange flex items-center justify-center font-mono font-bold text-lg border border-slate-700">
+          TO
+        </div>
+        <div>
+          <span class="font-extrabold text-lg text-slate-950 block leading-none">TermoObra <span class="text-safetyDark">Pro</span></span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Reformas · HVAC · Impermeabilización</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#calculador-obra" class="hover:text-safetyDark transition">Calculadora de Obra</a>
+        <a href="#antes-despues" class="hover:text-safetyDark transition">Antes &amp; Después</a>
+        <a href="#especialidades-obra" class="hover:text-safetyDark transition">Servicios Técnicos</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://wa.me/34691854823?text=URGENCIA%20T%C3%89CNICA%2024H%20-%20Necesito%20asistencia%20de%20climatizaci%C3%B3n%20/%20electricidad%20/%20plomer%C3%ADa."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 px-3.5 py-2.5 rounded-xl transition"
+        >
+          <i class="fa-solid fa-bolt"></i> Urgencia 24h
+        </a>
+        <a href="#calculador-obra" class="bg-safetyOrange hover:bg-safetyDark text-white text-xs sm:text-sm font-extrabold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-md shadow-orange-500/20 transition">
+          Calcular Presupuesto
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BLUEPRINT + CALCULADORA DE OBRA & CLIMATIZACIÓN -->
+  <section id="calculador-obra" class="blueprint-grid text-white pt-10 pb-20 lg:pt-16 lg:pb-24 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Izquierda (6 cols): Propuesta técnica -->
+        <div class="lg:col-span-6 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-400/30 font-mono text-xs text-sky-300">
+            <span>PLANIFICACIÓN TÉCNICA · GARANTÍA ESCRITA 2 AÑOS</span>
+          </div>
+
+          <h1 class="font-extrabold text-3xl sm:text-5xl leading-[1.1] tracking-tight">
+            Reformas integrales y climatización con <span class="text-safetyOrange">presupuesto cerrado</span> y fecha de entrega.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Ejecutamos remodelaciones de viviendas y locales comerciales, instalación de aires acondicionados Split/Centrales, drywall, electricidad e impermeabilización con supervisión de ingeniería.
+          </p>
+
+          <!-- Plano SVG Técnico Ilustrativo -->
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5">
+            <div class="flex items-center justify-between font-mono text-[11px] text-sky-400 mb-3">
+              <span>PLANO-ESQUEMA-HVAC-04.DWG</span>
+              <span>ESCALA 1:50</span>
+            </div>
+            <svg viewBox="0 0 500 150" class="w-full h-32" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="15" width="480" height="120" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="180" y1="15" x2="180" y2="135" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="340" y1="15" x2="340" y2="95" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="180" y1="95" x2="490" y2="95" stroke="#38bdf8" stroke-width="1.5"/>
+              <!-- Ductos climatización -->
+              <rect x="40" y="42" width="380" height="14" fill="none" stroke="#F97316" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <circle cx="95" cy="49" r="5" fill="#F97316"/>
+              <circle cx="260" cy="49" r="5" fill="#F97316"/>
+              <circle cx="410" cy="49" r="5" fill="#F97316"/>
+              <text x="25" y="122" fill="#94a3b8" font-family="monospace" font-size="10">SALÓN PRINCIPAL · 18.000 BTU</text>
+              <text x="195" y="122" fill="#94a3b8" font-family="monospace" font-size="10">ZONA COMERCIAL / OFICINAS</text>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-1 font-mono">
+            <div class="bg-slate-900/80 border border-slate-800 p-3.5 rounded-xl">
+              <strong class="text-xl text-safetyOrange block">+310</strong>
+              <span class="text-[11px] text-slate-400">Obras entregadas</span>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-3.5 rounded-xl">
+              <strong class="text-xl text-white block">24 Meses</strong>
+              <span class="text-[11px] text-slate-400">Garantía escrita</span>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-3.5 rounded-xl">
+              <strong class="text-xl text-emerald-400 block">Visita 0$</strong>
+              <span class="text-[11px] text-slate-400">Inspección técnica</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (6 cols): CALCULADORA INTERACTIVA DE PRESUPUESTO -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase text-safetyDark">Simulador Instantáneo</span>
+                <h2 class="font-extrabold text-xl sm:text-2xl text-slate-950">Calcula tu Proyecto</h2>
+              </div>
+              <span class="font-mono text-xs bg-slate-100 text-slate-700 px-3 py-1 rounded-lg font-bold">
+                Estimado en vivo
+              </span>
+            </div>
+
+            <!-- Selector de Tipo de Obra -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Especialidad del Proyecto</label>
+              <div class="grid sm:grid-cols-3 gap-2" id="obra-types">
+                <button type="button" data-type="Reforma / Remodelación Interior" data-rate="140" data-unit="m²" class="obra-btn active p-3 rounded-xl border-2 border-safetyOrange bg-orange-50 text-left transition">
+                  <i class="fa-solid fa-trowel-bricks text-safetyDark mb-1 block"></i>
+                  <span class="font-bold text-xs block text-slate-950">Reforma Integral</span>
+                  <span class="text-[11px] text-slate-500">Drywall, pisos, pintura</span>
+                </button>
+
+                <button type="button" data-type="Climatización / Aire Acondicionado" data-rate="28" data-unit="m²" class="obra-btn p-3 rounded-xl border border-slate-200 bg-slate-50 text-left hover:border-safetyOrange transition">
+                  <i class="fa-solid fa-snowflake text-sky-600 mb-1 block"></i>
+                  <span class="font-bold text-xs block text-slate-950">Climatización HVAC</span>
+                  <span class="text-[11px] text-slate-500">Split, ductos, carga</span>
+                </button>
+
+                <button type="button" data-type="Impermeabilización & Techos" data-rate="22" data-unit="m²" class="obra-btn p-3 rounded-xl border border-slate-200 bg-slate-50 text-left hover:border-safetyOrange transition">
+                  <i class="fa-solid fa-house-chimney-crack text-slate-700 mb-1 block"></i>
+                  <span class="font-bold text-xs block text-slate-950">Impermeabilización</span>
+                  <span class="text-[11px] text-slate-500">Manto asfáltico / poliurea</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Metros Cuadrados Slider -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="font-bold uppercase tracking-wider text-slate-500">2. Superficie del Área</span>
+                <span class="font-mono font-bold text-base text-safetyDark" id="sqm-label">65 m²</span>
+              </div>
+              <input type="range" id="sqm-slider" min="15" max="300" step="5" value="65" class="w-full accent-orange-600 cursor-pointer" />
+              <div class="flex justify-between font-mono text-[10px] text-slate-400 mt-1">
+                <span>15 m² (Baño/Oficina)</span>
+                <span>120 m² (Apartamento)</span>
+                <span>300 m² (Local/Casa)</span>
+              </div>
+            </div>
+
+            <!-- Nivel de Acabado -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Nivel de Acabados / Equipos</label>
+              <div class="grid grid-cols-2 gap-2.5" id="finish-selector">
+                <button type="button" data-mult="1" data-finish="Estándar Profesional" class="fin-btn active py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-900 bg-slate-900 text-white transition">
+                  Estándar Profesional
+                </button>
+                <button type="button" data-mult="1.35" data-finish="Premium Arquitectónico" class="fin-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-900 transition">
+                  Premium Arquitectónico
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Resultado Presupuesto -->
+            <div class="bg-slate-950 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-[11px] text-slate-400 block">INVERSIÓN ESTIMADA (MANO DE OBRA + MATERIAL)</span>
+                <span class="font-mono font-bold text-2xl sm:text-3xl text-safetyOrange" id="obra-total-output">$9,100</span>
+              </div>
+              <div class="text-right font-mono">
+                <span class="text-[11px] text-slate-400 block">PLAZO ESTIMADO</span>
+                <span class="text-sm font-bold text-emerald-400" id="obra-days-output">12 – 18 días</span>
+              </div>
+            </div>
+
+            <button type="button" id="send-obra-wa" class="w-full bg-safetyOrange hover:bg-safetyDark text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2.5 text-sm">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Agendar Visita Técnica y Presupuesto Exacto</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARADOR INTERACTIVO ANTES / DESPUÉS DE REFORMA -->
+  <section id="antes-despues" class="py-20 max-w-6xl mx-auto px-4 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-safetyDark">Resultados Comprobables</span>
+      <h2 class="font-extrabold text-3xl sm:text-4xl text-slate-950 mt-2">Desliza para comparar el Antes y Después</h2>
+      <p class="text-slate-600 text-sm mt-2">Transformación integral de espacio comercial: iluminación LED arquitectónica, climatización oculta y revestimientos.</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-lg space-y-4">
+      <div class="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden select-none border border-slate-300">
+        <!-- Capa DESPUÉS (Fondo completo) -->
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 flex flex-col justify-between p-6 sm:p-10 text-white">
+          <div class="flex justify-end">
+            <span class="font-mono text-xs font-bold bg-emerald-500 text-slate-950 px-3 py-1 rounded-lg">DESPUÉS · OBRA TERMINADA</span>
+          </div>
+          <div class="max-w-md ml-auto text-right space-y-2">
+            <h3 class="font-extrabold text-2xl sm:text-3xl">Local Modernizado + Aire Central 5 Ton</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Cielo raso en drywall con iluminación lineal, porcelanato rectificado y climatización silenciosa de bajo consumo.</p>
+          </div>
+        </div>
+
+        <!-- Capa ANTES (Recortable por slider) -->
+        <div id="before-layer" style="width: 50%;" class="absolute inset-y-0 left-0 overflow-hidden border-r-4 border-safetyOrange bg-stone-300">
+          <div class="w-[600px] sm:w-[900px] h-full bg-gradient-to-br from-stone-400 via-stone-300 to-zinc-400 p-6 sm:p-10 flex flex-col justify-between text-stone-900">
+            <div>
+              <span class="font-mono text-xs font-bold bg-stone-900 text-white px-3 py-1 rounded-lg">ANTES · ESTADO INICIAL</span>
+            </div>
+            <div class="max-w-sm space-y-2">
+              <h3 class="font-extrabold text-2xl sm:text-3xl">Estructura Gris Sin Climatización</h3>
+              <p class="text-xs sm:text-sm text-stone-700">Cableado expuesto, filtraciones en techo y ausencia de ventilación térmica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 px-2">
+        <span class="font-mono text-xs font-bold text-slate-500">ANTES</span>
+        <input type="range" id="compare-range" min="5" max="95" value="50" class="w-full accent-orange-600 cursor-ew-resize" />
+        <span class="font-mono text-xs font-bold text-emerald-700">DESPUÉS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES TÉCNICAS -->
+  <section id="especialidades-obra" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 grid md:grid-cols-3 gap-6">
+      <div class="border border-slate-200 rounded-2xl p-6 space-y-3">
+        <div class="w-11 h-11 rounded-xl bg-orange-100 text-safetyDark flex items-center justify-center text-lg">
+          <i class="fa-solid fa-compass-drafting"></i>
+        </div>
+        <h3 class="font-extrabold text-lg">Remodelación Llave en Mano</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Albañilería, tabiquería drywall, instalación de porcelanato, cocinas modernas, carpintería y pintura profesional.</p>
+      </div>
+
+      <div class="border border-slate-200 rounded-2xl p-6 space-y-3">
+        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-fan"></i>
+        </div>
+        <h3 class="font-extrabold text-lg">Climatización &amp; Refrigeración</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Cálculo térmico frigorífico, suministro e instalación de equipos Inverter, mantenimiento preventivo y reparación de compresores.</p>
+      </div>
+
+      <div class="border border-slate-200 rounded-2xl p-6 space-y-3">
+        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="font-extrabold text-lg">Electricidad, Plomería &amp; Techos</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Tableros trifásicos, protectores de voltaje, sistemas hidroneumáticos e impermeabilización con garantía certificada.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-400 py-8 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+      <span><strong class="text-white">TermoObra Pro</strong> · Ingeniería, Reformas &amp; Climatización</span>
+      <a href="../index.html" class="text-safetyOrange hover:underline font-bold">Quiero una web así para mi empresa → NovaClick Studio</a>
+    </div>
+  </footer>
+
+  <script>
+    const OBRA_WA = "34691854823";
+    const obraState = {
+      type: "Reforma / Remodelación Interior",
+      rate: 140,
+      mult: 1,
+      finish: "Estándar Profesional"
+    };
+
+    function recalcObra() {
+      const sqm = Number(document.getElementById("sqm-slider").value);
+      document.getElementById("sqm-label").textContent = `${sqm} m²`;
+
+      const estimate = Math.round(sqm * obraState.rate * obraState.mult);
+      document.getElementById("obra-total-output").textContent = `$${estimate.toLocaleString()}`;
+
+      let days = "2 – 4 días";
+      if (obraState.rate >= 100) {
+        days = sqm > 120 ? "20 – 30 días" : "10 – 18 días";
+      } else if (sqm > 150) {
+        days = "4 – 7 días";
+      }
+      document.getElementById("obra-days-output").textContent = days;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      recalcObra();
+
+      document.querySelectorAll(".obra-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".obra-btn").forEach(b => {
+            b.classList.remove("border-2", "border-safetyOrange", "bg-orange-50");
+            b.classList.add("border", "border-slate-200", "bg-slate-50");
+          });
+          btn.classList.remove("border", "border-slate-200", "bg-slate-50");
+          btn.classList.add("border-2", "border-safetyOrange", "bg-orange-50");
+
+          obraState.type = btn.dataset.type;
+          obraState.rate = Number(btn.dataset.rate);
+          recalcObra();
+        });
+      });
+
+      document.querySelectorAll(".fin-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".fin-btn").forEach(b => {
+            b.classList.remove("border-2", "border-slate-900", "bg-slate-900", "text-white");
+            b.classList.add("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          });
+          btn.classList.remove("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          btn.classList.add("border-2", "border-slate-900", "bg-slate-900", "text-white");
+
+          obraState.mult = Number(btn.dataset.mult);
+          obraState.finish = btn.dataset.finish;
+          recalcObra();
+        });
+      });
+
+      document.getElementById("sqm-slider")?.addEventListener("input", recalcObra);
+
+      document.getElementById("compare-range")?.addEventListener("input", (e) => {
+        document.getElementById("before-layer").style.width = `${e.target.value}%`;
+      });
+
+      document.getElementById("send-obra-wa")?.addEventListener("click", () => {
+        const sqm = document.getElementById("sqm-slider").value;
+        const est = document.getElementById("obra-total-output").textContent;
+        const msg = `🏗️ *SOLICITUD DE VISITA TÉCNICA — TERMOOBRA PRO*\n\n• *Proyecto:* ${obraState.type}\n• *Superficie:* ${sqm} m²\n• *Acabado:* ${obraState.finish}\n• *Estimado web:* ${est}\n\n_(Demo creada por NovaClick Studio)_`;
+        window.open(`https://wa.me/${OBRA_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

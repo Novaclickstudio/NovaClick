@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Sonrisa Vital | Odontología Estética y Digital</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            tealBrand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            slateDark: '#0f172a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos personalizados para barra de desplazamiento y slider comparador */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .compare-slider-handle {
+      box-shadow: 0 0 20px rgba(13, 148, 136, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tealBrand-100 selection:text-tealBrand-900">
+
+  <!-- Barra superior de demostración NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        <span>Propuesta Demo creada por <strong class="text-white">NovaClick Studio</strong> · Sector Salud &amp; Estética</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline text-slate-400">¿Quieres esta web para tu clínica en 48h?</span>
+        <a href="../index.html" class="text-teal-400 hover:text-teal-300 font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left text-xs"></i> Volver a la Agencia
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación Principal de la Clínica -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealBrand-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-tealBrand-600/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-tooth text-lg"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight block leading-none">
+            Sonrisa<span class="text-tealBrand-600">Vital</span>
+          </span>
+          <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase">Clínica Dental 3D</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#tratamientos" class="hover:text-tealBrand-600 transition">Tratamientos</a>
+        <a href="#resultados" class="hover:text-tealBrand-600 transition">Casos Reales</a>
+        <a href="#especialistas" class="hover:text-tealBrand-600 transition">Especialistas</a>
+        <a href="#financiacion" class="hover:text-tealBrand-600 transition">Planes &amp; Cuotas</a>
+      </nav>
+
+      <!-- Acciones Rápidas -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="tel:+34691854823" class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-phone-volume text-tealBrand-600"></i>
+          <span>Urgencias 24h</span>
+        </a>
+        <a href="#panel-citas" class="bg-tealBrand-600 hover:bg-tealBrand-700 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-lg shadow-tealBrand-600/25 transition flex items-center gap-2">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Agendar Valoración</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION CON PANEL INTERACTIVO DE RESERVA -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-tealBrand-50/70 via-white to-slate-50 pt-8 pb-16 lg:pt-14 lg:pb-24">
+    <!-- Elementos decorativos de fondo -->
+    <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-[500px] h-[500px] rounded-full bg-tealBrand-100/50 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-sky-100/50 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Columna Izquierda: Propuesta de Valor & Autoridad (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealBrand-100/80 border border-tealBrand-200 text-tealBrand-800 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-sparkles text-tealBrand-600"></i>
+            <span>Escáner Intraoral 3D · Diagnóstico sin dolor el mismo día</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-900 leading-[1.12] tracking-tight">
+            Diseñamos tu mejor sonrisa con <span class="text-transparent bg-clip-text bg-gradient-to-r from-tealBrand-600 to-emerald-600">odontología digital</span> de precisión.
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Olvídate de las esperas interminables y los tratamientos dolorosos. En <strong>Sonrisa Vital</strong> simulamos el resultado final de tu sonrisa antes de empezar, con especialistas certificados y atención personalizada.
+          </p>
+
+          <!-- Botones CTA principales -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button type="button" onclick="scrollToBooking('Diseño de Sonrisa Digital')" class="bg-tealBrand-600 hover:bg-tealBrand-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-tealBrand-600/25 transition flex items-center gap-2.5 text-sm sm:text-base">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Reservar Primera Consulta</span>
+            </button>
+            <a href="#tratamientos" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold px-6 py-3.5 rounded-xl shadow-sm transition flex items-center gap-2 text-sm sm:text-base">
+              <span>Explorar Tratamientos</span>
+              <i class="fa-solid fa-arrow-down text-xs text-slate-400"></i>
+            </a>
+          </div>
+
+          <!-- Tarjetas de Métricas y Confianza -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">+2.450</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-0.5">Pacientes felices</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-tealBrand-600 flex items-center gap-1">
+                4.9 <i class="fa-solid fa-star text-amber-400 text-base"></i>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-0.5">Reseñas verificadas</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">100%</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-0.5">Sin dolor (Sedación)</div>
+            </div>
+          </div>
+
+          <!-- Banner Visual de Clínica Moderna -->
+          <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/900x360/0f766e/ffffff?text=Clinica+Dental+Sonrisa+Vital+3D'"
+              alt="Consultorio odontológico moderno con tecnología digital"
+              class="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent flex items-end p-5">
+              <div class="flex flex-wrap items-center justify-between w-full gap-3 text-white">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-teal-300 font-semibold">Tecnología Certificada</span>
+                  <p class="font-display font-bold text-sm sm:text-base">Radiografía Panorámica Digital y Diseño CAD/CAM en una sola visita</p>
+                </div>
+                <span class="bg-white/20 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/20">
+                  Lun a Sáb · 8:30 AM - 7:00 PM
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: PANEL INTERACTIVO DE AGENDAMIENTO INTELIGENTE (5 cols) -->
+        <div id="panel-citas" class="lg:col-span-5 scroll-mt-28">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-6 sm:p-7 relative">
+            <!-- Badge Superior -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <div>
+                <h2 class="font-display font-bold text-xl text-slate-900">Agenda tu Cita en 30 seg</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Selecciona especialista, día y bloque horario</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Cupos hoy
+              </span>
+            </div>
+
+            <form id="booking-form" class="space-y-4">
+              <!-- Nombre del Paciente -->
+              <div>
+                <label for="patient-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Nombre y Apellido
+                </label>
+                <div class="relative">
+                  <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                  <input
+                    type="text"
+                    id="patient-name"
+                    required
+                    placeholder="Ej. María Fernanda Gómez"
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand-500 focus:border-transparent transition"
+                  />
+                </div>
+              </div>
+
+              <!-- Tratamiento -->
+              <div>
+                <label for="treatment-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Tratamiento o Motivo
+                </label>
+                <div class="relative">
+                  <i class="fa-solid fa-stethoscope absolute left-3.5 top-1/2 -translate-y-1/2 text-tealBrand-600 text-sm"></i>
+                  <select
+                    id="treatment-select"
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealBrand-500 transition"
+                  >
+                    <option value="Valoración Integral + Limpieza Ultrasónica">Valoración Integral + Limpieza Ultrasónica</option>
+                    <option value="Diseño de Sonrisa Digital (Carillas)">Diseño de Sonrisa Digital (Carillas)</option>
+                    <option value="Ortodoncia Invisible (Alineadores 3D)">Ortodoncia Invisible (Alineadores 3D)</option>
+                    <option value="Implantes Dentales de Carga Inmediata">Implantes Dentales de Carga Inmediata</option>
+                    <option value="Blanqueamiento Láser en 1 Sesión">Blanqueamiento Láser en 1 Sesión</option>
+                    <option value="Urgencia Dental / Dolor Agudo">Urgencia Dental / Dolor Agudo</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Selector Visual de Especialista -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Elige Especialista
+                </label>
+                <div class="grid grid-cols-2 gap-2.5" id="doctor-selector">
+                  <button type="button" data-doctor="Dra. Valeria Mendoza (Estética)" class="doctor-card active text-left p-2.5 rounded-xl border-2 border-tealBrand-600 bg-tealBrand-50/50 transition flex items-center gap-2.5">
+                    <img
+                      src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80"
+                      onerror="this.src='https://placehold.co/80x80/0d9488/ffffff?text=VM'"
+                      alt="Dra. Valeria Mendoza"
+                      class="w-9 h-9 rounded-lg object-cover shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-900 truncate">Dra. V. Mendoza</div>
+                      <div class="text-[11px] text-tealBrand-700 truncate">Estética &amp; Diseño</div>
+                    </div>
+                  </button>
+
+                  <button type="button" data-doctor="Dr. Carlos Restrepo (Implantes)" class="doctor-card text-left p-2.5 rounded-xl border border-slate-200 hover:border-tealBrand-400 bg-white transition flex items-center gap-2.5">
+                    <img
+                      src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80"
+                      onerror="this.src='https://placehold.co/80x80/0f172a/ffffff?text=CR'"
+                      alt="Dr. Carlos Restrepo"
+                      class="w-9 h-9 rounded-lg object-cover shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-900 truncate">Dr. C. Restrepo</div>
+                      <div class="text-[11px] text-slate-500 truncate">Implantes &amp; Cirugía</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selector de Día Rápido -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Día Preferido
+                </label>
+                <div class="grid grid-cols-3 gap-2" id="day-selector">
+                  <button type="button" data-day="Hoy" class="day-pill py-2 px-2 rounded-xl text-xs font-semibold border-2 border-tealBrand-600 bg-tealBrand-600 text-white transition">
+                    Hoy
+                  </button>
+                  <button type="button" data-day="Mañana" class="day-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    Mañana
+                  </button>
+                  <button type="button" data-day="Esta Semana" class="day-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    Esta Semana
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selector de Bloque Horario -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Horario Disponible
+                </label>
+                <div class="grid grid-cols-3 gap-2" id="time-selector">
+                  <button type="button" data-time="09:30 AM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    09:30 AM
+                  </button>
+                  <button type="button" data-time="11:30 AM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border-2 border-tealBrand-600 bg-tealBrand-50 text-tealBrand-800 transition">
+                    11:30 AM
+                  </button>
+                  <button type="button" data-time="03:30 PM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    03:30 PM
+                  </button>
+                  <button type="button" data-time="05:00 PM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    05:00 PM
+                  </button>
+                  <button type="button" data-time="06:15 PM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    06:15 PM
+                  </button>
+                  <button type="button" data-time="Sábado AM" class="time-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-tealBrand-400 transition">
+                    Sábado AM
+                  </button>
+                </div>
+              </div>
+
+              <!-- Resumen Dinámico -->
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between">
+                <div>
+                  <span class="font-semibold text-slate-800 block" id="booking-summary-doc">Dra. Valeria Mendoza (Estética)</span>
+                  <span id="booking-summary-slot">Hoy · 11:30 AM</span>
+                </div>
+                <span class="text-tealBrand-700 font-bold bg-tealBrand-100/70 px-2.5 py-1 rounded-lg">Confirmación inmediata</span>
+              </div>
+
+              <!-- Botón Submit a WhatsApp -->
+              <button type="submit" class="w-full bg-gradient-to-r from-tealBrand-600 to-emerald-600 hover:from-tealBrand-700 hover:to-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-tealBrand-600/25 transition flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Confirmar Cita por WhatsApp</span>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-400 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-tealBrand-600"></i>
+                Sin pagos por adelantado · Reprogramación gratuita
+              </p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL INTERACTIVO DE TRATAMIENTOS POR ESPECIALIDAD (TABS) -->
+  <section id="tratamientos" class="py-16 lg:py-24 bg-white border-t border-slate-200/70 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-tealBrand-600">Especialidades Clínicas</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-2">
+          Explora nuestros tratamientos con precios transparentes
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Selecciona una categoría para ver procedimientos, duración estimada, tecnología utilizada y reservar directamente.
+        </p>
+      </div>
+
+      <!-- Pestañas de Categoría -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="treatment-tabs">
+        <button type="button" data-cat="estetica" class="cat-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-tealBrand-600 text-white shadow-md shadow-tealBrand-600/20 transition">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Estética &amp; Diseño
+        </button>
+        <button type="button" data-cat="ortodoncia" class="cat-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-teeth mr-1.5"></i> Ortodoncia Invisible
+        </button>
+        <button type="button" data-cat="implantes" class="cat-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-screwdriver-wrench mr-1.5"></i> Implantes 3D
+        </button>
+        <button type="button" data-cat="prevencion" class="cat-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <i class="fa-solid fa-heart-pulse mr-1.5"></i> Prevención &amp; Urgencias
+        </button>
+      </div>
+
+      <!-- Contenedor Dinámico de Tarjetas de Tratamiento -->
+      <div id="treatments-grid" class="grid md:grid-cols-3 gap-6">
+        <!-- Se renderiza dinámicamente desde JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL INTERACTIVO: SIMULADOR ANTES / DESPUÉS Y CALCULADORA DE CUOTAS -->
+  <section id="resultados" class="py-16 lg:py-24 bg-slate-900 text-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Comparador Visual Interactivo (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-semibold">
+            <i class="fa-solid fa-sliders"></i> Desliza para comparar resultados reales
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+            Transformaciones naturales sin desgastar tus dientes sanos
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Arrastra el control central sobre la imagen para ver la diferencia entre una sonrisa con desgaste/manchas y nuestro Diseño de Sonrisa con micro-carillas de porcelana.
+          </p>
+
+          <!-- Contenedor del Slider Antes/Después -->
+          <div id="before-after-box" class="relative w-full h-72 sm:h-96 rounded-3xl overflow-hidden border border-slate-700 select-none shadow-2xl">
+            <!-- Imagen DESPUÉS (Fondo completo) -->
+            <img
+              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/900x450/0d9488/ffffff?text=DESPUES:+Sonrisa+Disenada+3D'"
+              alt="Resultado después del diseño de sonrisa"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <span class="absolute top-4 right-4 bg-tealBrand-600/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full z-10">
+              DESPUÉS (Carillas 3D)
+            </span>
+
+            <!-- Imagen ANTES (Recortada dinámicamente) -->
+            <div id="before-overlay" class="absolute inset-0 w-1/2 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.src='https://placehold.co/900x450/334155/ffffff?text=ANTES:+Valoracion+Inicial'"
+                alt="Estado inicial antes del tratamiento"
+                class="w-full h-full object-cover filter brightness-90 contrast-95"
+                style="width: 100vw; max-width: none;"
+              />
+              <span class="absolute top-4 left-4 bg-slate-900/85 backdrop-blur-md text-slate-200 text-xs font-bold px-3 py-1 rounded-full">
+                ANTES
+              </span>
+            </div>
+
+            <!-- Línea Divisoria y Botón Arrastrable -->
+            <div id="slider-divider" class="absolute top-0 bottom-0 left-1/2 w-1 bg-white cursor-ew-resize z-20">
+              <div class="compare-slider-handle absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-tealBrand-600 border-2 border-white text-white flex items-center justify-center">
+                <i class="fa-solid fa-arrows-left-right text-sm"></i>
+              </div>
+            </div>
+
+            <!-- Input Range Invisible Accesible -->
+            <input
+              type="range"
+              id="compare-range"
+              min="5"
+              max="95"
+              value="50"
+              aria-label="Comparar antes y después"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+            />
+          </div>
+        </div>
+
+        <!-- Panel Simulador de Financiamiento (5 cols) -->
+        <div id="financiacion" class="lg:col-span-5 scroll-mt-24">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Simulador de Cuotas sin Intereses</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Calcula tu plan mensual</h3>
+              <p class="text-slate-400 text-xs sm:text-sm mt-1">Ajusta el presupuesto estimado y el plazo para conocer tu cuota cómoda.</p>
+            </div>
+
+            <!-- Slider Monto -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-300">Tratamiento estimado:</span>
+                <span class="font-display font-bold text-teal-400 text-lg" id="calc-amount-display">$600</span>
+              </div>
+              <input type="range" id="calc-amount" min="150" max="2500" step="50" value="600" class="w-full accent-teal-500 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <span>$150 (Blanqueamiento)</span>
+                <span>$2.500 (Implantes / Diseño)</span>
+              </div>
+            </div>
+
+            <!-- Selector Plazo -->
+            <div class="space-y-2">
+              <span class="text-sm text-slate-300 block">Plazo de pago (0% interés):</span>
+              <div class="grid grid-cols-3 gap-2.5" id="months-selector">
+                <button type="button" data-months="3" class="month-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border-2 border-teal-500 bg-teal-500/20 text-white transition">
+                  3 Meses
+                </button>
+                <button type="button" data-months="6" class="month-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-600 bg-slate-900/60 text-slate-300 hover:border-teal-400 transition">
+                  6 Meses
+                </button>
+                <button type="button" data-months="12" class="month-btn py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-600 bg-slate-900/60 text-slate-300 hover:border-teal-400 transition">
+                  12 Meses
+                </button>
+              </div>
+            </div>
+
+            <!-- Resultado de Cuota -->
+            <div class="bg-slate-950/70 border border-slate-700/80 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-400 block">Tu cuota mensual estimada</span>
+                <span class="font-display font-extrabold text-3xl text-white" id="calc-monthly-output">$200 <span class="text-sm font-normal text-slate-400">/ mes</span></span>
+              </div>
+              <div class="text-right text-xs text-emerald-400 font-semibold">
+                <i class="fa-solid fa-circle-check block text-lg mb-1"></i>
+                Aprobación directa<br/>solo con tu ID
+              </div>
+            </div>
+
+            <button type="button" id="send-finance-wa" class="w-full bg-tealBrand-600 hover:bg-tealBrand-500 text-white font-bold py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg shadow-tealBrand-600/20">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Solicitar este Plan por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO MÉDICO Y TESTIMONIOS -->
+  <section id="especialistas" class="py-16 lg:py-24 bg-slate-50 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-tealBrand-600">Staff Certificado</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+            Especialistas dedicados a tu tranquilidad
+          </h2>
+        </div>
+        <p class="text-slate-600 text-sm max-w-md">
+          Cada caso es evaluado por un comité interdisciplinario para garantizar resultados funcionales y estéticos duraderos.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Doctor 1 -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img
+            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x320/0d9488/ffffff?text=Dra.+Valeria+Mendoza'"
+            alt="Dra. Valeria Mendoza"
+            class="w-full h-60 object-cover object-top"
+          />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-tealBrand-700 bg-tealBrand-50 px-2.5 py-1 rounded-lg">Directora de Estética Dental</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Dra. Valeria Mendoza</h3>
+            <p class="text-xs text-slate-500 mt-1">Especialista en Diseño de Sonrisa Digital y Rehabilitación Oral · +11 años de experiencia.</p>
+            <button type="button" onclick="scrollToBooking('Diseño de Sonrisa Digital (Carillas)', 'Dra. Valeria Mendoza (Estética)')" class="mt-4 w-full py-2.5 px-4 rounded-xl border border-tealBrand-600 text-tealBrand-700 hover:bg-tealBrand-600 hover:text-white text-xs font-bold transition">
+              Agendar con la Dra. Mendoza
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x320/0f172a/ffffff?text=Dr.+Carlos+Restrepo'"
+            alt="Dr. Carlos Restrepo"
+            class="w-full h-60 object-cover object-top"
+          />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">Implantología &amp; Cirugía 3D</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Dr. Carlos Restrepo</h3>
+            <p class="text-xs text-slate-500 mt-1">Cirujano Maxilofacial experto en implantes guiados por computadora sin suturas.</p>
+            <button type="button" onclick="scrollToBooking('Implantes Dentales de Carga Inmediata', 'Dr. Carlos Restrepo (Implantes)')" class="mt-4 w-full py-2.5 px-4 rounded-xl border border-tealBrand-600 text-tealBrand-700 hover:bg-tealBrand-600 hover:text-white text-xs font-bold transition">
+              Agendar con el Dr. Restrepo
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition">
+          <img
+            src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80"
+            onerror="this.src='https://placehold.co/500x320/0f766e/ffffff?text=Dra.+Sofía+Alvarez'"
+            alt="Dra. Sofía Álvarez"
+            class="w-full h-60 object-cover object-top"
+          />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Ortodoncia Invisible</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 mt-3">Dra. Sofía Álvarez</h3>
+            <p class="text-xs text-slate-500 mt-1">Certificada en alineadores transparentes invisibles y ortodoncia rápida para adultos.</p>
+            <button type="button" onclick="scrollToBooking('Ortodoncia Invisible (Alineadores 3D)', 'Dra. Valeria Mendoza (Estética)')" class="mt-4 w-full py-2.5 px-4 rounded-xl border border-tealBrand-600 text-tealBrand-700 hover:bg-tealBrand-600 hover:text-white text-xs font-bold transition">
+              Agendar Valoración Ortodoncia
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CON UBICACIÓN Y CIERRE -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 items-center">
+      <div>
+        <div class="flex items-center gap-2.5 text-white font-display font-extrabold text-xl">
+          <i class="fa-solid fa-tooth text-teal-400"></i>
+          <span>Sonrisa<span class="text-teal-400">Vital</span></span>
+        </div>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+          Clínica odontológica de alta especialidad. Tecnología digital 3D, atención sin dolor y planes a tu medida.
+        </p>
+      </div>
+      <div class="text-xs space-y-1.5">
+        <p class="text-white font-semibold">Horarios &amp; Contacto</p>
+        <p><i class="fa-regular fa-clock text-teal-400 mr-1.5"></i> Lunes a Viernes: 8:30 AM – 7:00 PM · Sábados: 9:00 AM – 2:00 PM</p>
+        <p><i class="fa-solid fa-location-dot text-teal-400 mr-1.5"></i> Torre Médica Central, Piso 4, Consultorio 402</p>
+      </div>
+      <div class="md:text-right">
+        <a href="../index.html" class="inline-flex items-center gap-2 bg-tealBrand-600 hover:bg-tealBrand-500 text-white text-xs font-bold px-4 py-3 rounded-xl transition">
+          <i class="fa-solid fa-rocket"></i>
+          <span>Quiero una web así para mi clínica (NovaClick Studio)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a
+    href="https://wa.me/34691854823?text=Hola%2C%20vi%20la%20demo%20de%20Cl%C3%ADnica%20Dental%20Sonrisa%20Vital%20en%20NovaClick%20Studio%20y%20quiero%20informaci%C3%B3n."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-xl shadow-emerald-600/30 flex items-center justify-center text-2xl transition hover:scale-105"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Lógica Interactiva de la Clínica -->
+  <script>
+    const CLINIC_WHATSAPP = "34691854823";
+
+    // Estado de reserva
+    const bookingState = {
+      doctor: "Dra. Valeria Mendoza (Estética)",
+      day: "Hoy",
+      time: "11:30 AM"
+    };
+
+    // Base de datos de tratamientos por categoría
+    const TREATMENTS_DATA = {
+      estetica: [
+        {
+          badge: "Más Solicitado",
+          title: "Diseño de Sonrisa Digital 3D",
+          price: "Desde $380",
+          duration: "2 sesiones",
+          desc: "Simulación digital previa y carillas ultrafinas de alta estética sin desgaste agresivo.",
+          features: ["Escaneo 3D incluido", "Prueba estética antes de cementar", "Garantía clínica de 5 años"]
+        },
+        {
+          badge: "Efecto Inmediato",
+          title: "Blanqueamiento Láser Clínico",
+          price: "$140",
+          duration: "45 minutos",
+          desc: "Aclara hasta 6 tonos en una sola cita con gel desensibilizante de última generación.",
+          features: ["Cero sensibilidad post-sesión", "Incluye limpieza ultrasónica previa", "Kit de mantenimiento"]
+        },
+        {
+          badge: "Armonización",
+          title: "Contorneado Estético & Resinas",
+          price: "Desde $95",
+          duration: "1 sesión",
+          desc: "Corrección de bordes fracturados, espacios entre dientes y manchas con resinas nano-híbridas.",
+          features: ["Tono idéntico al diente natural", "Pulido espejo de alta duración", "Resultado en el acto"]
+        }
+      ],
+      ortodoncia: [
+        {
+          badge: "100% Transparente",
+          title: "Alineadores Invisibles 3D",
+          price: "Cuotas desde $110/mes",
+          duration: "6 a 14 meses",
+          desc: "Alinea tus dientes sin brackets metálicos ni alambres. Removibles para comer y cepillarte.",
+          features: ["Ves tu resultado final en 3D hoy", "Controles cada 4 semanas", "Sin emergencias por alambres"]
+        },
+        {
+          badge: "Alta Velocidad",
+          title: "Brackets Autoligados Estéticos",
+          price: "Cuotas desde $75/mes",
+          duration: "10 a 16 meses",
+          desc: "Sistema de baja fricción en zafiro transparente que reduce el tiempo de tratamiento hasta un 35%.",
+          features: ["Discretos y cómodos", "Menos visitas de ajuste", "Incluye retenedores finales"]
+        },
+        {
+          badge: "Post-Tratamiento",
+          title: "Retenedores Digitales Nocturnos",
+          price: "$120",
+          duration: "Entrega en 24h",
+          desc: "Férulas impresas en 3D de alta precisión para mantener tus dientes alineados de por vida.",
+          features: ["Ajuste milimétrico sin moldes", "Material ultra resistente", "Estuche protector incluido"]
+        }
+      ],
+      implantes: [
+        {
+          badge: "Cirugía Guiada",
+          title: "Implante de Titanio + Corona",
+          price: "Desde $690",
+          duration: "Carga inmediata",
+          desc: "Reemplazo fijo de dientes perdidos mediante guía quirúrgica 3D sin puntos de sutura.",
+          features: ["Titanio suizo certificado", "Recuperación rápida sin inflamación", "Corona de zirconia natural"]
+        },
+        {
+          badge: "Rehabilitación Total",
+          title: "Prótesis Fija All-on-4",
+          price: "Plan personalizado",
+          duration: "Dientes fijos en 48h",
+          desc: "Recupera toda tu dentadura fija sobre 4 implantes estratégicos con máxima estabilidad.",
+          features: ["Sedación consciente disponible", "Vuelve a masticar con seguridad", "Financiación hasta 12 meses"]
+        },
+        {
+          badge: "Regeneración",
+          title: "Injerto Óseo & Elevación de Seno",
+          price: "Desde $280",
+          duration: "1 sesión",
+          desc: "Preparamos la base ósea necesaria para colocar implantes seguros incluso si te dijeron que no tenías hueso.",
+          features: ["Biomateriales certificados", "Control tomográfico 3D", "Protocolo sin dolor"]
+        }
+      ],
+      prevencion: [
+        {
+          badge: "Chequeo Completo",
+          title: "Limpieza Ultrasónica + AirFlow",
+          price: "$55",
+          duration: "40 minutos",
+          desc: "Eliminación profunda de sarro, placa bacteriana y manchas de café/tabaco con chorro tibio.",
+          features: ["Incluye diagnóstico con cámara intraoral", "Aplicación de flúor remineralizante", "Indoloro para encías sensibles"]
+        },
+        {
+          badge: "Atención Prioritaria",
+          title: "Consulta de Urgencia / Dolor",
+          price: "$45",
+          duration: "Atención el mismo día",
+          desc: "Alivio inmediato de dolor dental, fracturas, infecciones o caída de restauraciones.",
+          features: ["Radiografía digital incluida", "Anestesia computarizada sin pinchazo", "Plan de solución definitivo"]
+        },
+        {
+          badge: "Protección",
+          title: "Férula de Descarga para Bruxismo",
+          price: "$135",
+          duration: "Entrega en 48h",
+          desc: "Evita el desgaste dental, dolor de mandíbula y migrañas nocturnas por apretamiento.",
+          features: ["Diseño digital de mordida", "Cómoda y ligera para dormir", "Ajuste oclusal incluido"]
+        }
+      ]
+    };
+
+    // Renderizar tarjetas de tratamientos
+    function renderTreatments(category) {
+      const grid = document.getElementById("treatments-grid");
+      const list = TREATMENTS_DATA[category] || TREATMENTS_DATA.estetica;
+
+      grid.innerHTML = list.map(item => `
+        <article class="bg-slate-50 hover:bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl hover:border-tealBrand-300 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tealBrand-700 bg-tealBrand-100/80 px-2.5 py-1 rounded-lg">
+                ${item.badge}
+              </span>
+              <span class="text-xs font-medium text-slate-500">
+                <i class="fa-regular fa-clock mr-1"></i>${item.duration}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900">${item.title}</h3>
+            <div class="font-display font-extrabold text-2xl text-tealBrand-600 mt-1.5">${item.price}</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">${item.desc}</p>
+            <ul class="mt-4 space-y-2 border-t border-slate-200/70 pt-4">
+              ${item.features.map(f => `
+                <li class="text-xs text-slate-700 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-check text-tealBrand-600"></i>
+                  <span>${f}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="scrollToBooking('${item.title.replace(/'/g, "\\'")}')"
+            class="mt-6 w-full bg-slate-900 hover:bg-tealBrand-600 text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2"
+          >
+            <span>Agendar este Tratamiento</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </article>
+      `).join("");
+    }
+
+    // Desplazar y preseleccionar tratamiento en el panel de citas
+    function scrollToBooking(treatmentName, doctorName) {
+      const select = document.getElementById("treatment-select");
+      if (select && treatmentName) {
+        let found = false;
+        for (let opt of select.options) {
+          if (opt.value.toLowerCase().includes(treatmentName.toLowerCase().slice(0, 12))) {
+            select.value = opt.value;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          const newOpt = new Option(treatmentName, treatmentName, true, true);
+          select.add(newOpt);
+        }
+      }
+      if (doctorName) {
+        bookingState.doctor = doctorName;
+        document.querySelectorAll(".doctor-card").forEach(card => {
+          const isMatch = card.dataset.doctor === doctorName;
+          card.classList.toggle("border-2", isMatch);
+          card.classList.toggle("border-tealBrand-600", isMatch);
+          card.classList.toggle("bg-tealBrand-50/50", isMatch);
+          card.classList.toggle("border-slate-200", !isMatch);
+        });
+        updateBookingSummary();
+      }
+      document.getElementById("panel-citas")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateBookingSummary() {
+      const docEl = document.getElementById("booking-summary-doc");
+      const slotEl = document.getElementById("booking-summary-slot");
+      if (docEl) docEl.textContent = bookingState.doctor;
+      if (slotEl) slotEl.textContent = `${bookingState.day} · ${bookingState.time}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Inicializar tratamientos
+      renderTreatments("estetica");
+
+      // Tabs de categorías
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cat-tab").forEach(b => {
+            b.classList.remove("bg-tealBrand-600", "text-white", "shadow-md");
+            b.classList.add("bg-slate-100", "text-slate-700");
+          });
+          btn.classList.remove("bg-slate-100", "text-slate-700");
+          btn.classList.add("bg-tealBrand-600", "text-white", "shadow-md");
+          renderTreatments(btn.dataset.cat);
+        });
+      });
+
+      // Selector de Doctores
+      document.querySelectorAll(".doctor-card").forEach(card => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".doctor-card").forEach(c => {
+            c.classList.remove("border-2", "border-tealBrand-600", "bg-tealBrand-50/50");
+            c.classList.add("border", "border-slate-200", "bg-white");
+          });
+          card.classList.remove("border", "border-slate-200", "bg-white");
+          card.classList.add("border-2", "border-tealBrand-600", "bg-tealBrand-50/50");
+          bookingState.doctor = card.dataset.doctor;
+          updateBookingSummary();
+        });
+      });
+
+      // Selector de Días
+      document.querySelectorAll(".day-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".day-pill").forEach(p => {
+            p.classList.remove("border-2", "border-tealBrand-600", "bg-tealBrand-600", "text-white");
+            p.classList.add("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          });
+          pill.classList.remove("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          pill.classList.add("border-2", "border-tealBrand-600", "bg-tealBrand-600", "text-white");
+          bookingState.day = pill.dataset.day;
+          updateBookingSummary();
+        });
+      });
+
+      // Selector de Horas
+      document.querySelectorAll(".time-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".time-pill").forEach(p => {
+            p.classList.remove("border-2", "border-tealBrand-600", "bg-tealBrand-50", "text-tealBrand-800");
+            p.classList.add("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          });
+          pill.classList.remove("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          pill.classList.add("border-2", "border-tealBrand-600", "bg-tealBrand-50", "text-tealBrand-800");
+          bookingState.time = pill.dataset.time;
+          updateBookingSummary();
+        });
+      });
+
+      // Envío de Cita a WhatsApp
+      document.getElementById("booking-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("patient-name").value.trim() || "Paciente";
+        const treatment = document.getElementById("treatment-select").value;
+        const msg = `Hola Clínica Dental Sonrisa Vital, soy *${name}*.\n\nQuiero confirmar una cita:\n• *Tratamiento:* ${treatment}\n• *Especialista:* ${bookingState.doctor}\n• *Día y hora:* ${bookingState.day} a las ${bookingState.time}\n\n_(Demo probada desde NovaClick Studio)_`;
+        window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      // Slider Antes / Después
+      const compareRange = document.getElementById("compare-range");
+      const beforeOverlay = document.getElementById("before-overlay");
+      const sliderDivider = document.getElementById("slider-divider");
+      if (compareRange && beforeOverlay && sliderDivider) {
+        compareRange.addEventListener("input", (e) => {
+          const val = e.target.value;
+          beforeOverlay.style.width = `${val}%`;
+          sliderDivider.style.left = `${val}%`;
+        });
+      }
+
+      // Calculadora de Cuotas
+      let selectedMonths = 3;
+      const amountInput = document.getElementById("calc-amount");
+      const amountDisplay = document.getElementById("calc-amount-display");
+      const monthlyOutput = document.getElementById("calc-monthly-output");
+
+      function updateFinanceCalc() {
+        const total = Number(amountInput.value);
+        const monthly = Math.round(total / selectedMonths);
+        amountDisplay.textContent = `$${total.toLocaleString()}`;
+        monthlyOutput.innerHTML = `$${monthly.toLocaleString()} <span class="text-sm font-normal text-slate-400">/ mes</span>`;
+      }
+
+      amountInput?.addEventListener("input", updateFinanceCalc);
+
+      document.querySelectorAll(".month-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".month-btn").forEach(b => {
+            b.classList.remove("border-2", "border-teal-500", "bg-teal-500/20", "text-white");
+            b.classList.add("border", "border-slate-600", "bg-slate-900/60", "text-slate-300");
+          });
+          btn.classList.remove("border", "border-slate-600", "bg-slate-900/60", "text-slate-300");
+          btn.classList.add("border-2", "border-teal-500", "bg-teal-500/20", "text-white");
+          selectedMonths = Number(btn.dataset.months);
+          updateFinanceCalc();
+        });
+      });
+
+      document.getElementById("send-finance-wa")?.addEventListener("click", () => {
+        const total = Number(amountInput.value);
+        const monthly = Math.round(total / selectedMonths);
+        const msg = `Hola Clínica Sonrisa Vital, calculé en su web un plan de tratamiento por *$${total}* en *${selectedMonths} cuotas de $${monthly}/mes* (0% interés). Me gustaría agendar mi valoración.`;
+        window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

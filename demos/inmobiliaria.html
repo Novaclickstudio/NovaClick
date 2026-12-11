@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeEstate Realty | Propiedades Exclusivas, Alquileres &amp; Inversión</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navyBrand: '#0f172a',
+            goldBrand: '#d97706',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Barra superior NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Demo Nicho Alto Ticket: <strong class="text-white">Inmobiliarias &amp; Bienes Raíces</strong> · <strong class="text-amber-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER INMOBILIARIO -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-building-columns text-lg"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg sm:text-xl text-slate-900 block leading-none">
+            Prime<span class="text-amber-600">Estate</span>
+          </span>
+          <span class="text-[11px] text-slate-500 uppercase tracking-wider">Bienes Raíces &amp; Inversiones</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#propiedades" class="hover:text-amber-600 transition">Catálogo de Propiedades</a>
+        <a href="#calculadora-cuota" class="hover:text-amber-600 transition">Simulador de Inversión</a>
+        <a href="#vender-propiedad" class="hover:text-amber-600 transition">Publicar mi Inmueble</a>
+      </nav>
+
+      <a href="#vender-propiedad" class="bg-slate-900 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition flex items-center gap-2">
+        <i class="fa-solid fa-key"></i>
+        <span>Tasar / Vender Inmueble</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO CON BUSCADOR MULTIFILTRO DE PROPIEDADES -->
+  <section class="relative bg-slate-900 text-white pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80"
+      onerror="this.src='https://placehold.co/1400x600/0f172a/d97706?text=PrimeEstate+Propiedades+Exclusivas'"
+      alt="Residencia moderna de lujo"
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/60"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+          <i class="fa-solid fa-award"></i> Asesoría Legal Inmobiliaria · Cartera Verificada
+        </span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.12]">
+          Encuentra tu próxima propiedad sin perder tiempo en <span class="text-amber-400">visitas innecesarias.</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Filtra apartamentos, casas, locales comerciales y terrenos con ficha técnica completa, planos y agenda tu visita privada directo con el asesor asignado.
+        </p>
+      </div>
+
+      <!-- PANEL BUSCADOR INMOBILIARIO -->
+      <div class="bg-white text-slate-900 rounded-3xl p-4 sm:p-6 shadow-2xl border border-slate-200">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+          <div>
+            <label for="filter-op" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Operación</label>
+            <select id="filter-op" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-amber-500">
+              <option value="all">Todas (Venta y Alquiler)</option>
+              <option value="venta">Comprar (Venta)</option>
+              <option value="alquiler">Alquilar (Renta Mensual)</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-type" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tipo de Inmueble</label>
+            <select id="filter-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-amber-500">
+              <option value="all">Todos los tipos</option>
+              <option value="apartamento">Apartamento / Penthouse</option>
+              <option value="casa">Casa / Quinta</option>
+              <option value="comercial">Local / Oficina Comercial</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-rooms" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Habitaciones Mínimas</label>
+            <select id="filter-rooms" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-semibold focus:outline-none focus:border-amber-500">
+              <option value="0">Cualquier cantidad</option>
+              <option value="2">2+ Habitaciones</option>
+              <option value="3">3+ Habitaciones</option>
+              <option value="4">4+ Habitaciones</option>
+            </select>
+          </div>
+          <button type="button" onclick="filterProperties()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-3 px-5 rounded-xl shadow-lg shadow-amber-600/25 transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Filtrar Propiedades</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PROPIEDADES -->
+  <section id="propiedades" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Oportunidades Destacadas</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Propiedades Disponibles</h2>
+      </div>
+      <span class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3.5 py-2 rounded-xl" id="prop-count">
+        Mostrando 6 propiedades
+      </span>
+    </div>
+
+    <div id="properties-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Renderizado dinámico JS -->
+    </div>
+  </section>
+
+  <!-- SIMULADOR DE INICIAL Y CUOTAS + CAPTACIÓN DE PROPIETARIOS -->
+  <section id="calculadora-cuota" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Calculadora Financiera (6 cols) -->
+      <div class="lg:col-span-6 bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Herramienta para Compradores</span>
+        <h3 class="font-display font-extrabold text-2xl">Simulador de Pago Inicial y Financiamiento</h3>
+
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-slate-300">Valor del inmueble:</span>
+            <span class="font-display font-bold text-amber-400 text-lg" id="prop-val-label">$120,000</span>
+          </div>
+          <input type="range" id="prop-val-range" min="35000" max="500000" step="5000" value="120000" class="w-full accent-amber-500" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-slate-300">Inicial disponible (<span id="down-pct-label">30%</span>):</span>
+            <span class="font-display font-bold text-white text-lg" id="down-amount-label">$36,000</span>
+          </div>
+          <input type="range" id="down-pct-range" min="20" max="70" step="5" value="30" class="w-full accent-amber-500" />
+        </div>
+
+        <div class="bg-slate-950 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-400 block">Saldo restante (a 24 meses directo)</span>
+            <span class="font-display font-extrabold text-2xl text-emerald-400" id="monthly-prop-label">$3,500 / mes</span>
+          </div>
+          <button type="button" id="send-prop-plan" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-4 py-3 rounded-xl transition">
+            Consultar Opciones
+          </button>
+        </div>
+      </div>
+
+      <!-- Captación de Propietarios (6 cols) -->
+      <div id="vender-propiedad" class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Para Propietarios &amp; Constructoras</span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+          ¿Quieres vender o alquilar tu propiedad en tiempo récord?
+        </h3>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Realizamos sesión fotográfica profesional, recorrido virtual, promoción segmentada a compradores calificados y gestión completa de documentos en registro.
+        </p>
+        <form id="owner-lead-form" class="bg-slate-800/70 border border-slate-700 rounded-2xl p-5 space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input type="text" id="owner-zone" required placeholder="Urbanización o Zona" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <select id="owner-op" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white">
+              <option value="Vender">Quiero Vender</option>
+              <option value="Alquilar">Quiero Alquilar</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Solicitar Valoración Gratuita de mi Inmueble</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL FICHA DETALLADA DE PROPIEDAD -->
+  <div id="prop-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="relative h-60">
+        <img id="modal-prop-img" src="" alt="Propiedad" class="w-full h-full object-cover" />
+        <button type="button" onclick="closePropModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-950/80 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modal-prop-price" class="absolute bottom-4 left-4 bg-amber-600 text-white font-display font-extrabold text-xl px-4 py-1.5 rounded-xl shadow-lg"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <h3 id="modal-prop-title" class="font-display font-extrabold text-2xl text-slate-900"></h3>
+        <p id="modal-prop-loc" class="text-xs font-semibold text-slate-500"></p>
+        <p id="modal-prop-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div id="modal-prop-specs" class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-xs font-bold text-slate-700"></div>
+        <a id="modal-prop-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 text-sm transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Agendar Visita Privada por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REALTY_WA = "34691854823";
+
+    const PROPERTIES = [
+      {
+        id: "p1",
+        op: "venta",
+        type: "apartamento",
+        rooms: 3,
+        baths: 3,
+        area: "145 m²",
+        priceLabel: "$135,000",
+        title: "Penthouse Dúplex Vista Panorámica",
+        loc: "Urb. El Bosque · Zona Norte",
+        desc: "Acabados de lujo, cocina italiana equipada con tope de cuarzo, terraza privada con parrillera, planta eléctrica total y 3 puestos techados.",
+        img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p2",
+        op: "venta",
+        type: "casa",
+        rooms: 4,
+        baths: 5,
+        area: "340 m²",
+        priceLabel: "$245,000",
+        title: "Quinta Moderna con Piscina Privada",
+        loc: "Conjunto Residencial Los Samanes",
+        desc: "Arquitectura contemporánea, jardín paisajístico, piscina climatizada, habitación principal con vestier doble y vigilancia privada 24/7.",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p3",
+        op: "alquiler",
+        type: "apartamento",
+        rooms: 2,
+        baths: 2,
+        area: "92 m²",
+        priceLabel: "$850 / mes",
+        title: "Apartamento Amoblado Ejecutivo",
+        loc: "Av. Las Delicias · Centro Financiero",
+        desc: "Totalmente amoblado y equipado, internet fibra óptica 600MB instalado, aire acondicionado central y pozo de agua propio.",
+        img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p4",
+        op: "alquiler",
+        type: "comercial",
+        rooms: 1,
+        baths: 2,
+        area: "180 m²",
+        priceLabel: "$1,400 / mes",
+        title: "Local Comercial a Pie de Calle Alto Tráfico",
+        loc: "Bulevar Principal · Zona Comercial",
+        desc: "Vitrinas panorámicas de seguridad, mezzanine para depósito, alto flujo peatonal y vehicular, ideal para franquicia, clínica o tienda.",
+        img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p5",
+        op: "venta",
+        type: "apartamento",
+        rooms: 3,
+        baths: 2,
+        area: "110 m²",
+        priceLabel: "$88,000",
+        title: "Apartamento Estrenar Residencias Aura",
+        loc: "Urb. La Soledad",
+        desc: "Piso medio con excelente iluminación natural, balcón, salón de fiestas, gimnasio equipado y tanque subterráneo de gran capacidad.",
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "p6",
+        op: "venta",
+        type: "comercial",
+        rooms: 2,
+        baths: 2,
+        area: "125 m²",
+        priceLabel: "$160,000",
+        title: "Oficina Corporativa Piso Ejecutivo",
+        loc: "Torre Empresarial Nexus",
+        desc: "Lista para ocupar: sala de juntas con vidrio templado, 4 cubículos gerenciales, kitchenette y recepción elegante.",
+        img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function filterProperties() {
+      const op = document.getElementById("filter-op").value;
+      const type = document.getElementById("filter-type").value;
+      const minRooms = Number(document.getElementById("filter-rooms").value);
+
+      const list = PROPERTIES.filter(p => {
+        if (op !== "all" && p.op !== op) return false;
+        if (type !== "all" && p.type !== type) return false;
+        if (p.rooms < minRooms) return false;
+        return true;
+      });
+
+      document.getElementById("prop-count").textContent = `Mostrando ${list.length} propiedad${list.length === 1 ? "" : "es"}`;
+      const grid = document.getElementById("properties-grid");
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${p.img}" onerror="this.src='https://placehold.co/700x420/0f172a/d97706?text=PrimeEstate'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 uppercase text-[11px] font-extrabold px-2.5 py-1 rounded-lg ${p.op === 'venta' ? 'bg-slate-900 text-amber-400' : 'bg-emerald-600 text-white'}">
+                ${p.op}
+              </span>
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-md text-slate-900 font-display font-extrabold text-base px-3 py-1 rounded-xl shadow">
+                ${p.priceLabel}
+              </span>
+            </div>
+            <div class="p-5 pb-3">
+              <div class="text-xs text-amber-600 font-semibold mb-1"><i class="fa-solid fa-location-dot mr-1"></i>${p.loc}</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 leading-snug">${p.title}</h3>
+              <div class="flex items-center gap-4 text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">
+                <span><i class="fa-solid fa-bed text-slate-400 mr-1"></i>${p.rooms} Hab.</span>
+                <span><i class="fa-solid fa-bath text-slate-400 mr-1"></i>${p.baths} Baños</span>
+                <span><i class="fa-solid fa-ruler-combined text-slate-400 mr-1"></i>${p.area}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex gap-2">
+            <button type="button" onclick="openPropModal('${p.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs py-3 rounded-xl transition">
+              Ver Ficha
+            </button>
+            <a
+              href="https://wa.me/${REALTY_WA}?text=${encodeURIComponent(`Hola PrimeEstate, me interesa agendar una visita para la propiedad: *${p.title}* (${p.priceLabel}).`)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 bg-slate-900 hover:bg-amber-600 text-white font-bold text-xs py-3 rounded-xl transition flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Visitar
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openPropModal(id) {
+      const p = PROPERTIES.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-prop-img").src = p.img;
+      document.getElementById("modal-prop-price").textContent = p.priceLabel;
+      document.getElementById("modal-prop-title").textContent = p.title;
+      document.getElementById("modal-prop-loc").innerHTML = `<i class="fa-solid fa-location-dot text-amber-600 mr-1"></i> ${p.loc}`;
+      document.getElementById("modal-prop-desc").textContent = p.desc;
+      document.getElementById("modal-prop-specs").innerHTML = `
+        <div><i class="fa-solid fa-bed text-amber-600 mr-1"></i> ${p.rooms} Habitaciones</div>
+        <div><i class="fa-solid fa-bath text-amber-600 mr-1"></i> ${p.baths} Baños</div>
+        <div><i class="fa-solid fa-ruler-combined text-amber-600 mr-1"></i> ${p.area}</div>
+      `;
+      const msg = `Hola PrimeEstate, vi la ficha de *${p.title}* (${p.priceLabel}) y deseo coordinar una visita.`;
+      document.getElementById("modal-prop-wa").href = `https://wa.me/${REALTY_WA}?text=${encodeURIComponent(msg)}`;
+
+      const modal = document.getElementById("prop-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePropModal() {
+      const modal = document.getElementById("prop-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updatePropFinance() {
+      const val = Number(document.getElementById("prop-val-range").value);
+      const pct = Number(document.getElementById("down-pct-range").value);
+      const down = Math.round(val * (pct / 100));
+      const monthly = Math.round((val - down) / 24);
+
+      document.getElementById("prop-val-label").textContent = `$${val.toLocaleString()}`;
+      document.getElementById("down-pct-label").textContent = `${pct}%`;
+      document.getElementById("down-amount-label").textContent = `$${down.toLocaleString()}`;
+      document.getElementById("monthly-prop-label").textContent = `$${monthly.toLocaleString()} / mes`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      filterProperties();
+      updatePropFinance();
+
+      document.getElementById("prop-val-range")?.addEventListener("input", updatePropFinance);
+      document.getElementById("down-pct-range")?.addEventListener("input", updatePropFinance);
+
+      document.getElementById("send-prop-plan")?.addEventListener("click", () => {
+        const val = document.getElementById("prop-val-label").textContent;
+        const down = document.getElementById("down-amount-label").textContent;
+        const msg = `Hola PrimeEstate, simulé en su web una compra por *${val}* con inicial de *${down}*. ¿Qué opciones tienen disponibles?`;
+        window.open(`https://wa.me/${REALTY_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("owner-lead-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const zone = document.getElementById("owner-zone").value.trim();
+        const op = document.getElementById("owner-op").value;
+        const msg = `Hola PrimeEstate, tengo una propiedad en *${zone}* y deseo *${op}*. Solicito valoración profesional.`;
+        window.open(`https://wa.me/${REALTY_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

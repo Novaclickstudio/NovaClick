@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KineVital | Centro de Biomecánica, Fisioterapia &amp; Quiropraxia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+          },
+          colors: {
+            stoneBg: '#F6F5F2',
+            clinicalGreen: '#134E4A',
+            clinicalMint: '#CCFBF1',
+            clay: '#E7E5E4',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .swiss-line { border-color: rgba(20, 83, 45, 0.14); }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-stoneBg text-stone-900 font-sans antialiased selection:bg-teal-900 selection:text-white">
+
+  <!-- Barra de demostración NovaClick Studio -->
+  <div class="bg-stone-950 text-stone-300 text-xs py-2.5 px-4 border-b border-stone-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span>Demo Sector Salud: <strong class="text-white">Fisioterapia &amp; Quiropraxia</strong> · Diseñada por <strong class="text-teal-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-teal-300 hover:text-white font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-[11px]"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN SWISS MEDICAL -->
+  <header class="bg-stoneBg/95 backdrop-blur-md border-b swiss-line sticky top-[37px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-teal-950 text-teal-200 flex items-center justify-center font-serif text-2xl italic">
+          K
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-stone-950 block leading-none">KineVital</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-stone-500">Biomecánica &amp; Columna</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-stone-600">
+        <a href="#diagnostico-corporal" class="hover:text-teal-900 transition">Mapa de Dolor</a>
+        <a href="#protocolos" class="hover:text-teal-900 transition">Especialidades</a>
+        <a href="#equipo-clinico" class="hover:text-teal-900 transition">Especialistas</a>
+        <a href="#bonos" class="hover:text-teal-900 transition">Bonos Clínicos</a>
+      </nav>
+
+      <a href="#agenda-clinica" class="bg-teal-950 hover:bg-teal-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full transition flex items-center gap-2 shadow-sm">
+        <span>Agendar Valoración</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO ASIMÉTRICO DE AUTORIDAD CLÍNICA -->
+  <section class="pt-10 pb-20 lg:pt-16 lg:pb-28 border-b swiss-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Izquierda (7 cols): Tipografía Editorial + Evidencia -->
+        <div class="lg:col-span-7 space-y-7 pt-2">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border swiss-line text-xs font-semibold text-teal-950">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>Consultorio Certificado · Atención 1 a 1 de 50 minutos</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-[68px] text-stone-950 leading-[1.03] tracking-tight">
+            Vuelve a moverte <em class="italic text-teal-800">sin dolor lumbar</em> ni rigidez cervical.
+          </h1>
+
+          <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-xl">
+            Integramos ajuste quiropráctico de precisión, descompresión vertebral y fisioterapia deportiva basada en evidencia para resolver la raíz mecánica de tu lesión.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#diagnostico-corporal" class="bg-teal-950 hover:bg-teal-900 text-white font-semibold px-7 py-4 rounded-full transition text-sm sm:text-base flex items-center gap-2.5">
+              <span>Evaluar mi Zona de Dolor</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <a href="#bonos" class="bg-white hover:bg-stone-100 text-stone-900 border swiss-line font-semibold px-6 py-4 rounded-full transition text-sm sm:text-base">
+              Ver Tarifas y Bonos
+            </a>
+          </div>
+
+          <!-- Tabla minimalista de indicadores clínicos -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t swiss-line">
+            <div>
+              <span class="font-serif text-3xl sm:text-4xl text-stone-950 block">94%</span>
+              <span class="text-xs text-stone-500 mt-1 block">Alivio significativo desde la 2ª sesión</span>
+            </div>
+            <div>
+              <span class="font-serif text-3xl sm:text-4xl text-stone-950 block">4.9 ★</span>
+              <span class="text-xs text-stone-500 mt-1 block">+580 reseñas verificadas en Maps</span>
+            </div>
+            <div>
+              <span class="font-serif text-3xl sm:text-4xl text-stone-950 block">0 esperas</span>
+              <span class="text-xs text-stone-500 mt-1 block">Agenda puntual por bloque horario</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (5 cols): Tarjeta de Agendamiento Directo -->
+        <div id="agenda-clinica" class="lg:col-span-5 scroll-mt-28">
+          <div class="bg-white rounded-[2rem] border swiss-line p-6 sm:p-8 shadow-xl shadow-stone-900/5 space-y-5">
+            <div class="flex items-start justify-between border-b swiss-line pb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-teal-800">Cita Presencial</span>
+                <h2 class="font-serif text-3xl text-stone-950 mt-0.5">Reserva tu Valoración</h2>
+              </div>
+              <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full">
+                Hoy disponible
+              </span>
+            </div>
+
+            <form id="kine-form" class="space-y-4">
+              <div>
+                <label for="k-name" class="block text-xs font-bold text-stone-700 mb-1.5">Nombre completo del paciente</label>
+                <input type="text" id="k-name" required placeholder="Ej. Mariela Castellanos" class="w-full px-4 py-3 bg-stoneBg border swiss-line rounded-2xl text-sm focus:bg-white focus:outline-none focus:border-teal-800 transition" />
+              </div>
+
+              <div>
+                <label for="k-treatment" class="block text-xs font-bold text-stone-700 mb-1.5">Motivo o Protocolo Clínico</label>
+                <select id="k-treatment" class="w-full px-4 py-3 bg-stoneBg border swiss-line rounded-2xl text-sm focus:bg-white focus:outline-none focus:border-teal-800 transition">
+                  <option value="Evaluación Biomecánica + 1ª Sesión ($35)">Evaluación Biomecánica + 1ª Sesión ($35)</option>
+                  <option value="Ajuste Quiropráctico de Columna ($40)">Ajuste Quiropráctico de Columna ($40)</option>
+                  <option value="Descompresión Lumbar / Ciática ($40)">Descompresión Lumbar / Ciática ($40)</option>
+                  <option value="Fisioterapia Deportiva y Punción Seca ($35)">Fisioterapia Deportiva y Punción Seca ($35)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="k-specialist" class="block text-xs font-bold text-stone-700 mb-1.5">Especialista</label>
+                <select id="k-specialist" class="w-full px-4 py-3 bg-stoneBg border swiss-line rounded-2xl text-sm focus:bg-white focus:outline-none focus:border-teal-800 transition">
+                  <option value="Dr. Andrés Silva — Quiropráctico">Dr. Andrés Silva — Quiropráctico</option>
+                  <option value="Lic. Valeria Rojas — Fisioterapia Deportiva">Lic. Valeria Rojas — Fisioterapia Deportiva</option>
+                  <option value="Lic. Sofía Navarro — Terapia Manual y ATM">Lic. Sofía Navarro — Terapia Manual y ATM</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-2">Selecciona horario preferido</label>
+                <div class="grid grid-cols-3 gap-2" id="k-slots">
+                  <button type="button" data-time="09:00 AM" class="k-slot active py-2.5 rounded-xl text-xs font-bold bg-teal-950 text-white transition">09:00 AM</button>
+                  <button type="button" data-time="11:00 AM" class="k-slot py-2.5 rounded-xl text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition">11:00 AM</button>
+                  <button type="button" data-time="02:30 PM" class="k-slot py-2.5 rounded-xl text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition">02:30 PM</button>
+                  <button type="button" data-time="04:00 PM" class="k-slot py-2.5 rounded-xl text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition">04:00 PM</button>
+                  <button type="button" data-time="05:30 PM" class="k-slot py-2.5 rounded-xl text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition">05:30 PM</button>
+                  <button type="button" data-time="Sábado AM" class="k-slot py-2.5 rounded-xl text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition">Sábado AM</button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-teal-950 hover:bg-teal-900 text-white font-bold py-4 px-6 rounded-2xl transition flex items-center justify-center gap-2.5 text-sm shadow-lg shadow-teal-950/15">
+                <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                <span>Confirmar Turno por WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO INTERACTIVO: MAPA ANATÓMICO DE DOLOR Y MOVILIDAD -->
+  <section id="diagnostico-corporal" class="py-20 lg:py-28 bg-white border-b swiss-line scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Triaje Interactivo</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-stone-950 mt-2">Identifica tu zona de dolor o limitación</h2>
+        </div>
+        <p class="text-stone-600 text-sm max-w-md">
+          Haz clic sobre un punto anatómico o selecciona el segmento en la barra para conocer el enfoque clínico recomendado.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center bg-stoneBg border swiss-line rounded-[2.2rem] p-6 sm:p-10">
+        <!-- Diagrama Anatómico SVG Interactivo (5 cols) -->
+        <div class="lg:col-span-5 bg-white border swiss-line rounded-3xl p-6 flex flex-col items-center">
+          <svg width="220" height="285" viewBox="0 0 220 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Silueta anatómica minimalista -->
+            <circle cx="110" cy="38" r="22" fill="#E7E5E4" stroke="#134E4A" stroke-width="2"/>
+            <rect x="101" y="60" width="18" height="16" rx="6" fill="#D6D3D1"/>
+            <path d="M70 80C70 73 77 69 86 69H134C143 69 150 73 150 80L143 154H77L70 80Z" fill="#F5F5F4" stroke="#134E4A" stroke-width="2"/>
+            <!-- Eje de columna vertebral -->
+            <line x1="110" y1="64" x2="110" y2="148" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <rect x="44" y="76" width="19" height="78" rx="9.5" fill="#E7E5E4"/>
+            <rect x="157" y="76" width="19" height="78" rx="9.5" fill="#E7E5E4"/>
+            <rect x="78" y="156" width="26" height="106" rx="13" fill="#E7E5E4"/>
+            <rect x="116" y="156" width="26" height="106" rx="13" fill="#E7E5E4"/>
+
+            <!-- Puntos interactivos -->
+            <g class="cursor-pointer" onclick="setAnatomyZone('cervical')">
+              <circle id="ring-cervical" cx="110" cy="68" r="16" fill="#14B8A6" fill-opacity="0.25" class="pulse-ring"/>
+              <circle id="pt-cervical" cx="110" cy="68" r="9" fill="#134E4A" stroke="#fff" stroke-width="2.5"/>
+            </g>
+            <g class="cursor-pointer" onclick="setAnatomyZone('hombro')">
+              <circle id="ring-hombro" cx="155" cy="86" r="15" fill="transparent"/>
+              <circle id="pt-hombro" cx="155" cy="86" r="8.5" fill="#78716C" stroke="#fff" stroke-width="2.5"/>
+            </g>
+            <g class="cursor-pointer" onclick="setAnatomyZone('lumbar')">
+              <circle id="ring-lumbar" cx="110" cy="134" r="16" fill="transparent"/>
+              <circle id="pt-lumbar" cx="110" cy="134" r="9.5" fill="#78716C" stroke="#fff" stroke-width="2.5"/>
+            </g>
+            <g class="cursor-pointer" onclick="setAnatomyZone('rodilla')">
+              <circle id="ring-rodilla" cx="91" cy="208" r="15" fill="transparent"/>
+              <circle id="pt-rodilla" cx="91" cy="208" r="8.5" fill="#78716C" stroke="#fff" stroke-width="2.5"/>
+            </g>
+          </svg>
+
+          <div class="flex flex-wrap justify-center gap-2 mt-4">
+            <button type="button" data-az="cervical" class="az-btn active px-3.5 py-2 rounded-full text-xs font-bold bg-teal-950 text-white transition" onclick="setAnatomyZone('cervical')">Cervical</button>
+            <button type="button" data-az="lumbar" class="az-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition" onclick="setAnatomyZone('lumbar')">Lumbar &amp; Ciática</button>
+            <button type="button" data-az="hombro" class="az-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition" onclick="setAnatomyZone('hombro')">Hombro</button>
+            <button type="button" data-az="rodilla" class="az-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-stoneBg border swiss-line text-stone-700 hover:border-teal-800 transition" onclick="setAnatomyZone('rodilla')">Rodilla &amp; Tobillo</button>
+          </div>
+        </div>
+
+        <!-- Ficha Clínica Dinámica (7 cols) -->
+        <div id="anatomy-output" class="lg:col-span-7 bg-white border swiss-line rounded-3xl p-6 sm:p-9 space-y-5">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALISTAS Y BONOS DE RECUPERACIÓN -->
+  <section id="equipo-clinico" class="py-20 max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
+    <div>
+      <div class="max-w-xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-800">Equipo Colegiado</span>
+        <h2 class="font-serif text-4xl text-stone-950 mt-1">Especialistas que acompañan tu proceso</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border swiss-line rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-teal-950 text-teal-200 font-serif text-2xl flex items-center justify-center">AS</span>
+              <span class="text-xs font-bold text-stone-500">MPPS · Col. 4812</span>
+            </div>
+            <h3 class="font-bold text-lg text-stone-950">Dr. Andrés Silva</h3>
+            <p class="text-xs font-semibold text-teal-800 mt-0.5">Quiropráctico · Columna Vertebral</p>
+            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">Especialista en hernias discales, rectificación cervical, ciática y descompresión vertebral sin cirugía.</p>
+          </div>
+          <button type="button" onclick="selectSpecialist('Dr. Andrés Silva — Quiropráctico')" class="mt-6 w-full py-3 rounded-2xl border swiss-line hover:bg-teal-950 hover:text-white text-xs font-bold transition">
+            Agendar con Dr. Silva
+          </button>
+        </div>
+
+        <div class="bg-white border swiss-line rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-stone-200 text-stone-900 font-serif text-2xl flex items-center justify-center">VR</span>
+              <span class="text-xs font-bold text-stone-500">Fisioterapia Deportiva</span>
+            </div>
+            <h3 class="font-bold text-lg text-stone-950">Lic. Valeria Rojas</h3>
+            <p class="text-xs font-semibold text-teal-800 mt-0.5">Readaptación &amp; Punción Seca</p>
+            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">Rehabilitación de esguinces, tendinopatías, desgarros musculares y retorno seguro al entrenamiento de fuerza.</p>
+          </div>
+          <button type="button" onclick="selectSpecialist('Lic. Valeria Rojas — Fisioterapia Deportiva')" class="mt-6 w-full py-3 rounded-2xl border swiss-line hover:bg-teal-950 hover:text-white text-xs font-bold transition">
+            Agendar con Lic. Rojas
+          </button>
+        </div>
+
+        <div class="bg-white border swiss-line rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-950 font-serif text-2xl flex items-center justify-center">SN</span>
+              <span class="text-xs font-bold text-stone-500">Terapia Manual &amp; ATM</span>
+            </div>
+            <h3 class="font-bold text-lg text-stone-950">Lic. Sofía Navarro</h3>
+            <p class="text-xs font-semibold text-teal-800 mt-0.5">Dolor Crónico &amp; Mandíbula (ATM)</p>
+            <p class="text-xs sm:text-sm text-stone-600 mt-3 leading-relaxed">Liberación miofascial profunda, tratamiento de bruxismo, migrañas cervicales y recuperación postoperatoria.</p>
+          </div>
+          <button type="button" onclick="selectSpecialist('Lic. Sofía Navarro — Terapia Manual y ATM')" class="mt-6 w-full py-3 rounded-2xl border swiss-line hover:bg-teal-950 hover:text-white text-xs font-bold transition">
+            Agendar con Lic. Navarro
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bonos Clínicos -->
+    <div id="bonos" class="bg-teal-950 text-white rounded-[2.2rem] p-8 sm:p-12 scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">Programas de Rehabilitación</span>
+          <h2 class="font-serif text-3xl sm:text-5xl mt-2">Sesiones individuales y bonos con ahorro</h2>
+        </div>
+        <p class="text-teal-200/80 text-sm max-w-md">Todos los bonos incluyen evaluación funcional inicial y tienen vigencia de 6 meses.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/5 border border-white/15 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-teal-300 font-bold uppercase">Diagnóstico Inicial</span>
+            <h3 class="font-bold text-xl mt-1">Valoración + 1ª Sesión</h3>
+            <div class="font-serif text-4xl text-white my-4">$35 <span class="font-sans text-xs text-teal-200">/ 50 min</span></div>
+            <p class="text-xs text-teal-100/80 leading-relaxed">Pruebas ortopédicas, ajuste quiropráctico o terapia manual + rutina preventiva para casa.</p>
+          </div>
+          <button type="button" onclick="selectTreatment('Evaluación Biomecánica + 1ª Sesión ($35)')" class="mt-6 w-full py-3 rounded-2xl bg-white/10 hover:bg-white hover:text-teal-950 text-xs font-bold transition">
+            Seleccionar Sesión
+          </button>
+        </div>
+
+        <div class="bg-white text-stone-950 rounded-3xl p-6 flex flex-col justify-between shadow-2xl">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase bg-teal-100 text-teal-950 px-3 py-1 rounded-full">Más Elegido · Ahorras $30</span>
+            <h3 class="font-bold text-xl mt-2">Bono 5 Sesiones Clínicas</h3>
+            <div class="font-serif text-4xl text-teal-950 my-4">$145 <span class="font-sans text-xs text-stone-500">($29 por sesión)</span></div>
+            <p class="text-xs text-stone-600 leading-relaxed">Combina quiropraxia, punción seca y fisioterapia según la evolución semanal de tu lesión.</p>
+          </div>
+          <button type="button" onclick="selectTreatment('Bono 5 Sesiones Clínicas ($145)')" class="mt-6 w-full py-3.5 rounded-2xl bg-teal-950 hover:bg-teal-900 text-white text-xs font-bold transition">
+            Activar Bono 5 Sesiones
+          </button>
+        </div>
+
+        <div class="bg-white/5 border border-white/15 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs text-teal-300 font-bold uppercase">Recuperación Profunda</span>
+            <h3 class="font-bold text-xl mt-1">Bono 10 Sesiones Pro</h3>
+            <div class="font-serif text-4xl text-white my-4">$260 <span class="font-sans text-xs text-teal-200">($26 por sesión)</span></div>
+            <p class="text-xs text-teal-100/80 leading-relaxed">Ideal para hernias discales, post-operatorios o atletas en preparación competitiva.</p>
+          </div>
+          <button type="button" onclick="selectTreatment('Bono 10 Sesiones Pro ($260)')" class="mt-6 w-full py-3 rounded-2xl bg-white/10 hover:bg-white hover:text-teal-950 text-xs font-bold transition">
+            Activar Bono 10 Sesiones
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t swiss-line py-10 text-xs text-stone-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+      <span><strong class="text-stone-900">KineVital</strong> · Centro de Fisioterapia y Quiropraxia Clínica</span>
+      <a href="../index.html" class="font-bold text-teal-900 hover:underline">Quiero una web así para mi consultorio → NovaClick Studio</a>
+    </div>
+  </footer>
+
+  <script>
+    const KINE_PHONE = "34691854823";
+    let currentSlot = "09:00 AM";
+
+    const ANATOMY_DATA = {
+      cervical: {
+        tag: "Segmento Cervical C1–C7",
+        title: "Rigidez de cuello, rectificación cervical o dolor tensional",
+        symptoms: "Limitación al girar la cabeza, pesadez en trapecios, hormigueo en brazos o dolor de cabeza al final del día.",
+        approach: "Liberación miofascial suboccipital, ajuste cervical de baja amplitud y ejercicios de estabilización profunda.",
+        recommended: "Evaluación Biomecánica + 1ª Sesión ($35)",
+        duration: "2 a 4 sesiones"
+      },
+      lumbar: {
+        tag: "Columna Lumbar & Nervio Ciático",
+        title: "Lumbalgia aguda, hernia discal o ciática irradiada",
+        symptoms: "Dolor al levantarse de la silla, pinchazo en glúteo o corriente hacia la pierna al permanecer de pie.",
+        approach: "Descompresión vertebral axial, ajuste pélvico-lumbar y fortalecimiento progresivo de la faja abdominal.",
+        recommended: "Descompresión Lumbar / Ciática ($40)",
+        duration: "4 a 6 sesiones"
+      },
+      hombro: {
+        tag: "Complejo Articular del Hombro",
+        title: "Tendinitis del manguito rotador o pinzamiento subacromial",
+        symptoms: "Dolor al elevar el brazo, abrocharse detrás de la espalda o entrenar press de hombro/pecho.",
+        approach: "Punción seca ecoguiada en puntos gatillo, terapia manual escapular y readaptación excéntrica.",
+        recommended: "Fisioterapia Deportiva y Punción Seca ($35)",
+        duration: "3 a 5 sesiones"
+      },
+      rodilla: {
+        tag: "Miembro Inferior · Rodilla y Tobillo",
+        title: "Sobrecarga rotuliana, esguince de tobillo o tendinitis",
+        symptoms: "Inestabilidad al bajar escaleras, inflamación tras correr o dolor en el tendón de Aquiles.",
+        approach: "Descarga muscular, terapia analgésica y reeducación propioceptiva de pisada y apoyo.",
+        recommended: "Fisioterapia Deportiva y Punción Seca ($35)",
+        duration: "3 a 5 sesiones"
+      }
+    };
+
+    function setAnatomyZone(key) {
+      const d = ANATOMY_DATA[key] || ANATOMY_DATA.cervical;
+
+      document.querySelectorAll(".az-btn").forEach(btn => {
+        const active = btn.dataset.az === key;
+        btn.classList.toggle("bg-teal-950", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("font-bold", active);
+        btn.classList.toggle("bg-stoneBg", !active);
+        btn.classList.toggle("text-stone-700", !active);
+      });
+
+      ["cervical", "lumbar", "hombro", "rodilla"].forEach(z => {
+        const pt = document.getElementById(`pt-${z}`);
+        const ring = document.getElementById(`ring-${z}`);
+        if (pt) pt.setAttribute("fill", z === key ? "#134E4A" : "#78716C");
+        if (ring) {
+          ring.setAttribute("fill", z === key ? "#14B8A6" : "transparent");
+          ring.setAttribute("fill-opacity", z === key ? "0.28" : "0");
+        }
+      });
+
+      document.getElementById("anatomy-output").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-800 bg-teal-50 px-3 py-1 rounded-full">${d.tag}</span>
+          <span class="text-xs font-semibold text-stone-500">Estimado clínico: <strong class="text-stone-900">${d.duration}</strong></span>
+        </div>
+        <h3 class="font-serif text-3xl text-stone-950 leading-tight">${d.title}</h3>
+        <div class="space-y-3 text-xs sm:text-sm text-stone-600">
+          <p><strong class="text-stone-900">Síntomas habituales:</strong> ${d.symptoms}</p>
+          <p><strong class="text-stone-900">Abordaje KineVital:</strong> ${d.approach}</p>
+        </div>
+        <div class="pt-4 border-t swiss-line flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-bold block">Protocolo sugerido</span>
+            <span class="text-sm font-bold text-teal-900">${d.recommended}</span>
+          </div>
+          <button type="button" onclick="selectTreatment('${d.recommended}')" class="bg-teal-950 hover:bg-teal-900 text-white text-xs font-bold px-5 py-3.5 rounded-full transition">
+            Agendar este Protocolo →
+          </button>
+        </div>
+      `;
+    }
+
+    function selectSpecialist(name) {
+      const sel = document.getElementById("k-specialist");
+      if (sel) sel.value = name;
+      document.getElementById("agenda-clinica")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectTreatment(label) {
+      const sel = document.getElementById("k-treatment");
+      if (sel) {
+        let found = false;
+        for (let opt of sel.options) {
+          if (opt.value === label) { sel.value = label; found = true; break; }
+        }
+        if (!found) sel.add(new Option(label, label, true, true));
+      }
+      document.getElementById("agenda-clinica")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setAnatomyZone("cervical");
+
+      document.querySelectorAll(".k-slot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".k-slot").forEach(b => {
+            b.classList.remove("bg-teal-950", "text-white", "font-bold");
+            b.classList.add("bg-stoneBg", "border", "swiss-line", "text-stone-700", "font-semibold");
+          });
+          btn.classList.remove("bg-stoneBg", "border", "swiss-line", "text-stone-700", "font-semibold");
+          btn.classList.add("bg-teal-950", "text-white", "font-bold");
+          currentSlot = btn.dataset.time;
+        });
+      });
+
+      document.getElementById("kine-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("k-name").value.trim() || "Paciente";
+        const treatment = document.getElementById("k-treatment").value;
+        const specialist = document.getElementById("k-specialist").value;
+
+        const msg = `🩺 *SOLICITUD DE CITA — KINEVITAL*\n\n• *Paciente:* ${name}\n• *Tratamiento:* ${treatment}\n• *Especialista:* ${specialist}\n• *Horario:* ${currentSlot}\n\n_(Demo creada por NovaClick Studio)_`;
+        window.open(`https://wa.me/${KINE_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

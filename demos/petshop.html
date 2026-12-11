@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare 360° | Hospital Veterinario 24h, Peluquería &amp; Pet Shop</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            vetGreen: '#059669',
+            vetMint: '#ecfdf5',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Barra superior NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Demo Alta Demanda: <strong class="text-white">Veterinaria 24h &amp; Pet Shop</strong> · <strong class="text-emerald-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER VETERINARIA -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
+          <i class="fa-solid fa-paw text-lg"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg sm:text-xl text-slate-900 block leading-none">
+            VetCare <span class="text-emerald-600">360°</span>
+          </span>
+          <span class="text-[11px] text-slate-500 uppercase tracking-wider">Hospital Veterinario &amp; Pet Shop</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#agenda-vet" class="hover:text-emerald-600 transition">Agendar Cita / Spa</a>
+        <a href="#petshop" class="hover:text-emerald-600 transition">Pet Shop Delivery</a>
+        <a href="#planes-salud" class="hover:text-emerald-600 transition">Planes Preventivos</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/34691854823?text=URGENCIA%20VETERINARIA%20-%20Necesito%20atenci%C3%B3n%20inmediata%20para%20mi%20mascota." target="_blank" rel="noopener noreferrer" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-md shadow-rose-600/20 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-truck-medical"></i>
+          <span>Urgencias 24h</span>
+        </a>
+        <a href="#agenda-vet" class="hidden sm:inline-flex bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+          Reservar Turno
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + PANEL INTERACTIVO DE RESERVA CLÍNICA Y GROOMING -->
+  <section id="agenda-vet" class="bg-gradient-to-b from-emerald-50/80 via-white to-slate-50 pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Izquierda (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-heart-pulse text-emerald-600"></i>
+            <span>Atención Médica 24/7 · Laboratorio Propio · Grooming sin Estrés</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 leading-[1.12]">
+            Cuidado médico integral y bienestar total para <span class="text-emerald-600">el mejor amigo de tu familia.</span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Agenda consultas veterinarias, vacunación, ecografías o baño y peluquería sin hacer filas. También enviamos alimento y medicinas directo a tu hogar.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="font-display font-extrabold text-xl text-emerald-600">24 Horas</div>
+              <div class="text-xs text-slate-500">Quirófano y UCI</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="font-display font-extrabold text-xl text-slate-900">4.9 ★</div>
+              <div class="text-xs text-slate-500">+1.200 reseñas Maps</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="font-display font-extrabold text-xl text-amber-600">Delivery</div>
+              <div class="text-xs text-slate-500">Alimento y farmacia</div>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/900x360/059669/ffffff?text=VetCare+360+Clinica+Veterinaria'"
+              alt="Veterinaria examinando a un perro feliz"
+              class="w-full h-56 sm:h-64 object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Derecha: PANEL AGENDAMIENTO MASCOTA (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-7 space-y-4">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="font-display font-extrabold text-xl text-slate-900">Reserva para tu Mascota</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Selecciona especie, servicio y horario por WhatsApp</p>
+            </div>
+
+            <form id="vet-booking-form" class="space-y-4">
+              <!-- Tipo de Mascota -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tipo de Mascota</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-pet="Perro 🐶" class="pet-btn active py-2.5 rounded-xl text-xs font-bold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition">
+                    🐶 Perro
+                  </button>
+                  <button type="button" data-pet="Gato 🐱" class="pet-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 transition">
+                    🐱 Gato
+                  </button>
+                  <button type="button" data-pet="Exótico / Ave 🐰" class="pet-btn py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 transition">
+                    🐰 Exótico
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="pet-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre Mascota</label>
+                  <input type="text" id="pet-name" required placeholder="Ej. Max / Luna" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+                <div>
+                  <label for="owner-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tu Nombre</label>
+                  <input type="text" id="owner-name" required placeholder="Ej. Andrea Díaz" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="vet-service" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Servicio Requerido</label>
+                <select id="vet-service" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600">
+                  <option value="Consulta Médica General ($25)">Consulta Médica General ($25)</option>
+                  <option value="Esquema de Vacunación + Desparasitación ($30)">Esquema de Vacunación + Desparasitación ($30)</option>
+                  <option value="Baño Medicado, Corte y Spa ($22)">Baño Medicado, Corte y Spa ($22)</option>
+                  <option value="Ecografía / Perfil Pre-Quirúrgico ($45)">Ecografía / Perfil Pre-Quirúrgico ($45)</option>
+                  <option value="Esterilización Segura ($85)">Esterilización Segura ($85)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vet-slot" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Bloque Horario</label>
+                <select id="vet-slot" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600">
+                  <option value="Hoy en la mañana (9:00 AM - 12:30 PM)">Hoy en la mañana (9:00 AM - 12:30 PM)</option>
+                  <option value="Hoy en la tarde (2:00 PM - 6:00 PM)">Hoy en la tarde (2:00 PM - 6:00 PM)</option>
+                  <option value="Mañana a primera hora">Mañana a primera hora</option>
+                  <option value="Sábado (Jornada Especial)">Sábado (Jornada Especial)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Confirmar Cita Veterinaria</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PET SHOP EXPRESS CON CARRITO A WHATSAPP -->
+  <section id="petshop" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Pet Shop &amp; Farmacia</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">Alimentos y accesorios con delivery hoy</h2>
+      </div>
+      <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl flex items-center gap-3 text-xs sm:text-sm">
+        <span>Carrito Pet Shop: <strong id="pet-cart-count" class="text-emerald-400">0 items</strong> (<strong id="pet-cart-total">$0.00</strong>)</span>
+        <button type="button" id="send-petshop-wa" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl transition">
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div id="petshop-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- PLANES PREVENTIVOS MENSUALES -->
+  <section id="planes-salud" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Membresía VetCare Club</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-2">Protege su salud todo el año y ahorra hasta 40%</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Plan Cachorro / Gatito</h3>
+          <div class="font-display font-extrabold text-3xl text-emerald-400">$19 <span class="text-sm font-normal text-slate-400">/ mes</span></div>
+          <ul class="text-xs text-slate-300 space-y-2 border-t border-slate-700 pt-4">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Consultas ilimitadas sin costo</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Esquema anual de vacunas incluido</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Desparasitación trimestral</li>
+          </ul>
+          <a href="https://wa.me/34691854823?text=Hola%20VetCare%20360%2C%20quiero%20activar%20el%20Plan%20Cachorro%20(%2419%2Fmes)." target="_blank" rel="noopener noreferrer" class="block text-center bg-slate-700 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-xs transition">
+            Activar Plan Cachorro
+          </a>
+        </div>
+
+        <div class="bg-slate-800 border-2 border-emerald-500 rounded-3xl p-6 space-y-4 shadow-xl shadow-emerald-950/40">
+          <span class="text-[11px] font-bold uppercase bg-emerald-500 text-slate-950 px-2.5 py-0.5 rounded-full">Más Elegido</span>
+          <h3 class="font-display font-bold text-xl">Plan Integral + Spa</h3>
+          <div class="font-display font-extrabold text-3xl text-emerald-400">$34 <span class="text-sm font-normal text-slate-400">/ mes</span></div>
+          <ul class="text-xs text-slate-300 space-y-2 border-t border-slate-700 pt-4">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Todo lo del Plan Cachorro</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>2 Baños y peluquería completos al mes</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>15% descuento en Pet Shop y farmacia</li>
+          </ul>
+          <a href="https://wa.me/34691854823?text=Hola%20VetCare%20360%2C%20quiero%20activar%20el%20Plan%20Integral%20%2B%20Spa%20(%2434%2Fmes)." target="_blank" rel="noopener noreferrer" class="block text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3 rounded-xl text-xs transition">
+            Activar Plan Integral
+          </a>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-bold text-xl">Plan Senior (+7 años)</h3>
+          <div class="font-display font-extrabold text-3xl text-emerald-400">$39 <span class="text-sm font-normal text-slate-400">/ mes</span></div>
+          <ul class="text-xs text-slate-300 space-y-2 border-t border-slate-700 pt-4">
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Chequeo geriátrico y analítica semestral</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Limpieza dental ultrasónica anual</li>
+            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Atención prioritaria en urgencias 24h</li>
+          </ul>
+          <a href="https://wa.me/34691854823?text=Hola%20VetCare%20360%2C%20quiero%20activar%20el%20Plan%20Senior%20(%2439%2Fmes)." target="_blank" rel="noopener noreferrer" class="block text-center bg-slate-700 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl text-xs transition">
+            Activar Plan Senior
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const VET_WA = "34691854823";
+    let selectedPet = "Perro 🐶";
+    const petCart = {};
+
+    const PET_PRODUCTS = [
+      { id: "vp1", name: "Alimento Super Premium Adulto 15kg", price: 48.00, img: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80" },
+      { id: "vp2", name: "Pipeta Antipulgas y Garrapatas (3 Meses)", price: 24.00, img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=600&q=80" },
+      { id: "vp3", name: "Cama Ortopédica Anti-Estrés Lavable", price: 35.00, img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80" },
+      { id: "vp4", name: "Arena Aglutinante Carbón Activado 10kg", price: 16.50, img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    function renderPetShop() {
+      const grid = document.getElementById("petshop-grid");
+      grid.innerHTML = PET_PRODUCTS.map(p => `
+        <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <img src="${p.img}" onerror="this.src='https://placehold.co/500x320/059669/ffffff?text=PetShop'" alt="${p.name}" class="w-full h-44 object-cover" />
+            <div class="p-4">
+              <h3 class="font-display font-bold text-sm text-slate-900">${p.name}</h3>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex items-center justify-between">
+            <span class="font-display font-extrabold text-lg text-emerald-600">$${p.price.toFixed(2)}</span>
+            <button type="button" onclick="addPetProduct('${p.id}')" class="bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              + Agregar
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addPetProduct(id) {
+      petCart[id] = (petCart[id] || 0) + 1;
+      let count = 0;
+      let total = 0;
+      Object.entries(petCart).forEach(([k, q]) => {
+        const item = PET_PRODUCTS.find(x => x.id === k);
+        if (item) { count += q; total += item.price * q; }
+      });
+      document.getElementById("pet-cart-count").textContent = `${count} items`;
+      document.getElementById("pet-cart-total").textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPetShop();
+
+      document.querySelectorAll(".pet-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pet-btn").forEach(b => {
+            b.classList.remove("border-2", "border-emerald-600", "bg-emerald-50", "text-emerald-800");
+            b.classList.add("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          });
+          btn.classList.remove("border", "border-slate-200", "bg-slate-50", "text-slate-700");
+          btn.classList.add("border-2", "border-emerald-600", "bg-emerald-50", "text-emerald-800");
+          selectedPet = btn.dataset.pet;
+        });
+      });
+
+      document.getElementById("vet-booking-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const petName = document.getElementById("pet-name").value.trim();
+        const ownerName = document.getElementById("owner-name").value.trim();
+        const service = document.getElementById("vet-service").value;
+        const slot = document.getElementById("vet-slot").value;
+
+        const msg = `🐾 *CITA VETERINARIA — VETCARE 360°*\n\n• *Responsable:* ${ownerName}\n• *Mascota:* ${petName} (${selectedPet})\n• *Servicio:* ${service}\n• *Horario:* ${slot}\n\n_(Demo creada por NovaClick Studio)_`;
+        window.open(`https://wa.me/${VET_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("send-petshop-wa")?.addEventListener("click", () => {
+        const entries = Object.entries(petCart);
+        if (!entries.length) {
+          window.open(`https://wa.me/${VET_WA}?text=${encodeURIComponent("Hola VetCare 360°, quiero consultar productos de Pet Shop con delivery.")}`, "_blank", "noopener,noreferrer");
+          return;
+        }
+        let total = 0;
+        const lines = entries.map(([id, q]) => {
+          const p = PET_PRODUCTS.find(x => x.id === id);
+          total += p.price * q;
+          return `• ${q}x ${p.name} ($${(p.price * q).toFixed(2)})`;
+        });
+        const msg = `🛍️ *PEDIDO PET SHOP — VETCARE 360°*\n\n${lines.join("\n")}\n\n💰 *Total:* $${total.toFixed(2)}`;
+        window.open(`https://wa.me/${VET_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>

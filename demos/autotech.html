@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTech Pro | Diagnóstico Electrónico, Taller &amp; Repuestos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            techBlue: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            carbon: '#070b14',
+            panel: '#0f172a',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tech-grid-bg {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-carbon text-slate-100 font-sans antialiased selection:bg-techBlue-500 selection:text-white">
+
+  <!-- Barra superior de demostración NovaClick Studio -->
+  <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>Demo Servicios <strong class="text-white">Alto Ticket</strong> · Creado por <strong class="text-sky-400">NovaClick Studio</strong></span>
+      </div>
+      <a href="../index.html" class="text-emerald-400 hover:text-emerald-300 font-semibold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-left text-xs"></i> Volver a NovaClick Studio
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER CORPORATIVO DEL TALLER -->
+  <header class="bg-panel/95 backdrop-blur-md border-b border-slate-800/90 sticky top-[38px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-gauge-high text-lg sm:text-xl"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl text-white tracking-tight block leading-none">
+            AutoTech <span class="text-sky-400">Pro</span>
+          </span>
+          <span class="text-[11px] text-slate-400 uppercase tracking-wider">Ingeniería Automotriz &amp; Repuestos</span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#cotizador" class="hover:text-sky-400 transition">Cotizador Express</a>
+        <a href="#servicios" class="hover:text-sky-400 transition">Especialidades</a>
+        <a href="#rastreo-vivo" class="hover:text-sky-400 transition flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Rastreo de Vehículo
+        </a>
+        <a href="#garantia" class="hover:text-sky-400 transition">Garantía &amp; Marcas</a>
+      </nav>
+
+      <!-- Botones Acción -->
+      <div class="flex items-center gap-2.5">
+        <a href="#rastreo-vivo" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-satellite-dish text-sky-400"></i>
+          <span>Estado de Orden</span>
+        </a>
+        <a href="#cotizador" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-lg shadow-sky-500/25 transition flex items-center gap-2">
+          <i class="fa-solid fa-wrench"></i>
+          <span>Cotizar Falla</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION CON COTIZADOR INTELIGENTE DE DIAGNÓSTICO -->
+  <section id="cotizador" class="relative overflow-hidden tech-grid-bg pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-slate-800/80 scroll-mt-20">
+    <!-- Luz ambiental -->
+    <div class="absolute top-0 left-1/4 w-[520px] h-[520px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Columna Izquierda: Propuesta de Valor & Autoridad Técnica (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-semibold">
+            <i class="fa-solid fa-microchip text-sky-400"></i>
+            <span>Escáner OBD2 Oficial · Repuestos Originales y OEM</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.12] tracking-tight">
+            Diagnóstico electrónico exacto y mecánica <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">garantizada el mismo día.</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            No cambies piezas por adivinar. Identificamos el código de falla real con telemetría computarizada, te enviamos presupuesto transparente por WhatsApp y entregas tu vehículo con garantía escrita.
+          </p>
+
+          <!-- Indicadores de Rendimiento del Taller -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-2">
+            <div class="bg-panel/90 border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-xl sm:text-2xl text-sky-400">35 min</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Diagnóstico escáner</div>
+            </div>
+            <div class="bg-panel/90 border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-xl sm:text-2xl text-white">6 Meses</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Garantía por escrito</div>
+            </div>
+            <div class="bg-panel/90 border border-slate-800 p-4 rounded-2xl">
+              <div class="font-display font-bold text-xl sm:text-2xl text-emerald-400">+4.800</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Vehículos entregados</div>
+            </div>
+          </div>
+
+          <!-- Imagen del Taller de Alta Tecnología -->
+          <div class="relative rounded-3xl overflow-hidden border border-slate-800 shadow-2xl group">
+            <img
+              src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/900x380/0f172a/38bdf8?text=AutoTech+Pro+Laboratorio+Automotriz'"
+              alt="Taller mecánico moderno con diagnóstico electrónico"
+              class="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex items-end p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between w-full gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-sky-400 font-bold">Transparencia Total</span>
+                  <p class="font-display font-bold text-sm sm:text-base text-white">Recibes fotos y video de tus repuestos viejos y nuevos antes de cerrar el capó</p>
+                </div>
+                <span class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-xl">
+                  <i class="fa-solid fa-truck-pickup mr-1"></i> Servicio de Grúa 24h
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: PANEL COTIZADOR INTELIGENTE MULTI-SISTEMA (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-panel border border-slate-700/80 rounded-3xl p-6 sm:p-7 shadow-2xl shadow-sky-950/30 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <h2 class="font-display font-bold text-xl text-white">Cotizador Rápido de Servicio</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Filtra vehículo, sistema y urgencia en segundos</p>
+              </div>
+              <span class="bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">
+                Estimado en vivo
+              </span>
+            </div>
+
+            <form id="quote-form" class="space-y-4">
+              <!-- Vehículo -->
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="col-span-2">
+                  <label for="car-model" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                    Marca y Modelo
+                  </label>
+                  <input
+                    type="text"
+                    id="car-model"
+                    required
+                    placeholder="Ej. Toyota Corolla / Fortuner"
+                    class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
+                  />
+                </div>
+                <div>
+                  <label for="car-year" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                    Año
+                  </label>
+                  <input
+                    type="number"
+                    id="car-year"
+                    min="1990"
+                    max="2027"
+                    value="2018"
+                    class="w-full px-3 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500 transition"
+                  />
+                </div>
+              </div>
+
+              <!-- Selector Visual de Sistema / Falla -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Sistema a Revisar
+                </label>
+                <div class="grid grid-cols-2 gap-2" id="system-selector">
+                  <button type="button" data-sys="Escáner y Diagnóstico Computarizado" data-price="35" data-time="45 min" class="sys-btn active text-left p-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 transition">
+                    <div class="flex items-center justify-between text-sky-400 mb-1">
+                      <i class="fa-solid fa-laptop-code"></i>
+                      <span class="text-[11px] font-bold">Desde $35</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Escáner &amp; Check Engine</div>
+                  </button>
+
+                  <button type="button" data-sys="Frenos ABS, Pastillas y Discos" data-price="65" data-time="2 horas" class="sys-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-500/60 transition">
+                    <div class="flex items-center justify-between text-slate-400 mb-1">
+                      <i class="fa-solid fa-compact-disc"></i>
+                      <span class="text-[11px] font-bold text-slate-300">Desde $65</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Frenos &amp; Seguridad</div>
+                  </button>
+
+                  <button type="button" data-sys="Tren Delantero, Amortiguadores y Suspensión" data-price="80" data-time="3 horas" class="sys-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-500/60 transition">
+                    <div class="flex items-center justify-between text-slate-400 mb-1">
+                      <i class="fa-solid fa-car-burst"></i>
+                      <span class="text-[11px] font-bold text-slate-300">Desde $80</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Suspensión &amp; Dirección</div>
+                  </button>
+
+                  <button type="button" data-sys="Aire Acondicionado, Gas y Compresor" data-price="55" data-time="90 min" class="sys-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-500/60 transition">
+                    <div class="flex items-center justify-between text-slate-400 mb-1">
+                      <i class="fa-solid fa-snowflake"></i>
+                      <span class="text-[11px] font-bold text-slate-300">Desde $55</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Aire Acondicionado</div>
+                  </button>
+
+                  <button type="button" data-sys="Cambio de Aceite Sintético y Filtros" data-price="60" data-time="40 min" class="sys-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-500/60 transition">
+                    <div class="flex items-center justify-between text-slate-400 mb-1">
+                      <i class="fa-solid fa-oil-can"></i>
+                      <span class="text-[11px] font-bold text-slate-300">Desde $60</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Mantenimiento Preventivo</div>
+                  </button>
+
+                  <button type="button" data-sys="Reparación Mayor de Motor / Caja" data-price="150" data-time="Previa cita" class="sys-btn text-left p-3 rounded-xl border border-slate-700 bg-slate-900 hover:border-sky-500/60 transition">
+                    <div class="flex items-center justify-between text-slate-400 mb-1">
+                      <i class="fa-solid fa-gears"></i>
+                      <span class="text-[11px] font-bold text-slate-300">A cotizar</span>
+                    </div>
+                    <div class="text-xs font-bold text-white">Motor &amp; Transmisión</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nivel de Urgencia -->
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Urgencia de Atención
+                </label>
+                <div class="grid grid-cols-3 gap-2" id="urgency-selector">
+                  <button type="button" data-urgency="Para hoy mismo (Prioritario)" class="urg-pill py-2 px-2 rounded-xl text-xs font-bold border-2 border-sky-500 bg-sky-500 text-slate-950 transition">
+                    Hoy mismo
+                  </button>
+                  <button type="button" data-urgency="Esta semana" class="urg-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-500 transition">
+                    Esta semana
+                  </button>
+                  <button type="button" data-urgency="Solo cotizando repuestos" class="urg-pill py-2 px-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-500 transition">
+                    Solo cotizar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Síntoma o detalle adicional -->
+              <div>
+                <label for="symptom-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Síntoma del vehículo (opcional)
+                </label>
+                <input
+                  type="text"
+                  id="symptom-notes"
+                  placeholder="Ej. Luz Check Engine encendida, vibración al frenar..."
+                  class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
+                />
+              </div>
+
+              <!-- Panel de Resumen Estimado -->
+              <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Mano de obra referencial</span>
+                  <span class="font-display font-bold text-2xl text-sky-400" id="quote-price-output">Desde $35</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-slate-400 block">Tiempo estimado en taller</span>
+                  <span class="text-xs sm:text-sm font-bold text-emerald-400" id="quote-time-output">45 min</span>
+                </div>
+              </div>
+
+              <!-- Botón WhatsApp -->
+              <button type="submit" class="w-full bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-extrabold py-3.5 px-5 rounded-xl shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Recibir Presupuesto por WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL INTERACTIVO: SIMULADOR DE RASTREO DE VEHÍCULO EN VIVO (VALOR DIFERENCIAL) -->
+  <section id="rastreo-vivo" class="py-16 lg:py-24 bg-panel border-b border-slate-800 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+          <i class="fa-solid fa-radar"></i> Portal Cliente en Tiempo Real
+        </span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-3">
+          Consulta el estado de tu vehículo paso a paso
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          Prueba nuestro panel interactivo de seguimiento: selecciona una orden de ejemplo para ver cómo tus clientes monitorean la reparación desde su móvil.
+        </p>
+      </div>
+
+      <!-- Selector de Orden de Ejemplo -->
+      <div class="flex flex-wrap justify-center gap-3 mb-8" id="order-tabs">
+        <button type="button" data-order="ord1" class="order-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20 transition">
+          Orden #AT-409 · Toyota Hilux 2021
+        </button>
+        <button type="button" data-order="ord2" class="order-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500 transition">
+          Orden #AT-412 · Ford Explorer 2019
+        </button>
+        <button type="button" data-order="ord3" class="order-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-500 transition">
+          Orden #AT-415 · Chevrolet Cruze 2017
+        </button>
+      </div>
+
+      <!-- Tarjeta Dashboard del Vehículo -->
+      <div class="bg-carbon border border-slate-800 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl">
+              <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white" id="track-car-title">Toyota Hilux 2.8 SRV (2021)</h3>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30" id="track-status-badge">
+                  En Instalación de Repuestos
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1" id="track-service-desc">
+                Servicio: Cambio de Kit de Distribución + Mantenimiento 60.000 km · Técnico asignado: Ing. Marcos Rivas
+              </p>
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right">
+            <span class="text-xs text-slate-400 block">Entrega estimada</span>
+            <span class="font-display font-bold text-lg text-emerald-400" id="track-eta">Hoy · 04:30 PM</span>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso de 4 Etapas -->
+        <div class="grid sm:grid-cols-4 gap-4" id="track-steps-grid">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+
+        <!-- Nota Técnica en Vivo -->
+        <div class="mt-8 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-clipboard-check text-sky-400 text-lg mt-0.5"></i>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Última Bitácora del Técnico</span>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5" id="track-tech-note">
+                "Tensor hidráulico y correa original instalados. Se realizó prueba de presión y purga de refrigerante sin fugas."
+              </p>
+            </div>
+          </div>
+          <button type="button" id="track-wa-btn" class="shrink-0 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Consultar al Asesor</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE ESPECIALIDADES Y REPUESTOS -->
+  <section id="servicios" class="py-16 lg:py-24 bg-carbon scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Soluciones Integrales</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-1">
+            Servicios especializados &amp; venta de repuestos
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Contamos con stock permanente de filtros, pastillas, bujías, sensores y kits de tiempo para vehículos asiáticos, americanos y europeos.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-panel border border-slate-800 hover:border-sky-500/60 rounded-3xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-laptop-medical"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Laboratorio de Inyección &amp; Escáner</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              Lectura de módulos ECU, ABS, Airbag y transmisión automática. Limpieza de inyectores por ultrasonido y calibración de cuerpo de aceleración.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+              <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Reporte PDF de códigos de falla</li>
+              <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Prueba de sensores en tiempo real</li>
+              <li><i class="fa-solid fa-check text-sky-400 mr-2"></i>Programación de cuerpos electrónicos</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectServiceAndScroll('Escáner y Diagnóstico Computarizado')" class="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">
+            Agendar Diagnóstico
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-panel border border-slate-800 hover:border-sky-500/60 rounded-3xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Frenos, Suspensión &amp; Alineación</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              Rectificación de discos, cambio de pastillas cerámicas, amortiguadores, mesetas, terminales y balanceo computarizado de alta precisión.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Inspección de 25 puntos sin costo</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Repuestos certificados con garantía</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Entrega el mismo día</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectServiceAndScroll('Frenos ABS, Pastillas y Discos')" class="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">
+            Cotizar Frenos o Tren
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-panel border border-slate-800 hover:border-sky-500/60 rounded-3xl p-6 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">Despacho Express de Repuestos</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              ¿Solo necesitas el repuesto? Envíanos el número de chasis (VIN) o foto de la pieza y te cotizamos original y reemplazo certificado con envío.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Verificación exacta por serial VIN</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Envíos nacionales e internacionales</li>
+              <li><i class="fa-solid fa-check text-amber-400 mr-2"></i>Descuento si instalas en nuestro taller</li>
+            </ul>
+          </div>
+          <a
+            href="https://wa.me/34691854823?text=Hola%20AutoTech%20Pro%2C%20necesito%20cotizar%20un%20repuesto%20para%20mi%20veh%C3%ADculo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white text-xs font-bold transition text-center block"
+          >
+            Pedir Repuesto por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER DE MARCAS Y GARANTÍA -->
+  <section id="garantia" class="py-12 bg-panel border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Especialistas Multimarcas</span>
+          <p class="text-sm text-slate-300 mt-1">Toyota · Ford · Chevrolet · Jeep · Hyundai · Kia · Volkswagen · BMW · Mercedes-Benz</p>
+        </div>
+        <a href="../index.html" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-rocket"></i>
+          <span>Quiero una web así para mi taller (NovaClick Studio)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a
+    href="https://wa.me/34691854823?text=Hola%2C%20vi%20la%20demo%20de%20AutoTech%20Pro%20Taller%20en%20NovaClick%20Studio%20y%20quiero%20una%20web%20as%C3%AD."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp AutoTech Pro"
+    class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-xl shadow-emerald-600/30 flex items-center justify-center text-2xl transition hover:scale-105"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const WORKSHOP_WHATSAPP = "34691854823";
+
+    const quoteState = {
+      system: "Escáner y Diagnóstico Computarizado",
+      price: "Desde $35",
+      time: "45 min",
+      urgency: "Para hoy mismo (Prioritario)"
+    };
+
+    // Órdenes de ejemplo para el panel de rastreo en vivo
+    const TRACKING_ORDERS = {
+      ord1: {
+        title: "Toyota Hilux 2.8 SRV (2021)",
+        badge: "En Instalación de Repuestos",
+        badgeClass: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+        service: "Servicio: Cambio de Kit de Distribución + Mantenimiento 60.000 km · Técnico: Ing. Marcos Rivas",
+        eta: "Hoy · 04:30 PM",
+        note: "Tensor hidráulico y correa original instalados. Se realizó prueba de presión y purga de refrigerante sin fugas.",
+        currentStep: 3
+      },
+      ord2: {
+        title: "Ford Explorer Limited (2019)",
+        badge: "Diagnóstico Computarizado",
+        badgeClass: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+        service: "Servicio: Escáner OBD2 + Revisión Cuerpo de Aceleración · Técnico: Ing. Luis Peralta",
+        eta: "Hoy · 02:15 PM",
+        note: "Lectura de módulos completada. Detectado sensor MAF fuera de rango; presupuesto enviado para aprobación.",
+        currentStep: 2
+      },
+      ord3: {
+        title: "Chevrolet Cruze LTZ (2017)",
+        badge: "Listo para Entrega",
+        badgeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+        service: "Servicio: Cambio Pastillas Cerámicas + Rectificación de Discos · Técnico: Ing. Marcos Rivas",
+        eta: "¡Listo para retirar!",
+        note: "Prueba de frenado en ruta aprobada al 100%. Vehículo lavado y sanitizado en bahía de entrega.",
+        currentStep: 4
+      }
+    };
+
+    function renderTrackingOrder(orderKey) {
+      const data = TRACKING_ORDERS[orderKey] || TRACKING_ORDERS.ord1;
+      document.getElementById("track-car-title").textContent = data.title;
+      const badgeEl = document.getElementById("track-status-badge");
+      badgeEl.textContent = data.badge;
+      badgeEl.className = `text-xs font-bold px-2.5 py-0.5 rounded-full border ${data.badgeClass}`;
+      document.getElementById("track-service-desc").textContent = data.service;
+      document.getElementById("track-eta").textContent = data.eta;
+      document.getElementById("track-tech-note").textContent = `"${data.note}"`;
+
+      const steps = [
+        { num: 1, icon: "fa-clipboard-list", title: "Recepción & Check-in", desc: "Inventario visual y fotos de ingreso" },
+        { num: 2, icon: "fa-laptop-code", title: "Diagnóstico Escáner", desc: "Telemetría y presupuesto aprobado" },
+        { num: 3, icon: "fa-wrench", title: "En Reparación", desc: "Instalación de repuestos certificados" },
+        { num: 4, icon: "fa-flag-checkered", title: "Control & Entrega", desc: "Prueba de ruta y garantía escrita" }
+      ];
+
+      const grid = document.getElementById("track-steps-grid");
+      grid.innerHTML = steps.map(step => {
+        const done = step.num < data.currentStep;
+        const active = step.num === data.currentStep;
+        let cardStyle = "bg-slate-900/60 border-slate-800 text-slate-500";
+        let iconStyle = "bg-slate-800 text-slate-500";
+        let statusTag = "Pendiente";
+
+        if (done) {
+          cardStyle = "bg-slate-900 border-emerald-500/40 text-slate-200";
+          iconStyle = "bg-emerald-500/20 text-emerald-400";
+          statusTag = "Completado ✓";
+        } else if (active) {
+          cardStyle = "bg-sky-950/40 border-2 border-sky-500 text-white shadow-lg shadow-sky-500/10";
+          iconStyle = "bg-sky-500 text-slate-950";
+          statusTag = "En curso ahora";
+        }
+
+        return `
+          <div class="rounded-2xl border p-4 transition ${cardStyle}">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold ${iconStyle}">
+                <i class="fa-solid ${step.icon}"></i>
+              </div>
+              <span class="text-[11px] font-bold ${active ? 'text-sky-400' : done ? 'text-emerald-400' : 'text-slate-500'}">
+                ${statusTag}
+              </span>
+            </div>
+            <div class="font-display font-bold text-sm">${step.num}. ${step.title}</div>
+            <p class="text-xs text-slate-400 mt-1">${step.desc}</p>
+          </div>
+        `;
+      }).join("");
+
+      const waBtn = document.getElementById("track-wa-btn");
+      if (waBtn) {
+        waBtn.onclick = () => {
+          const msg = `Hola AutoTech Pro, consulto por el estado de mi vehículo *${data.title}* (${data.badge}).`;
+          window.open(`https://wa.me/${WORKSHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        };
+      }
+    }
+
+    function selectServiceAndScroll(systemName) {
+      document.querySelectorAll(".sys-btn").forEach(btn => {
+        if (btn.dataset.sys === systemName) {
+          btn.click();
+        }
+      });
+      document.getElementById("cotizador")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Inicializar panel de rastreo
+      renderTrackingOrder("ord1");
+
+      // Tabs de órdenes de rastreo
+      document.querySelectorAll(".order-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".order-tab").forEach(t => {
+            t.classList.remove("bg-sky-500", "text-slate-950", "font-bold", "shadow-lg");
+            t.classList.add("bg-slate-900", "border", "border-slate-700", "text-slate-300", "font-semibold");
+          });
+          tab.classList.remove("bg-slate-900", "border", "border-slate-700", "text-slate-300", "font-semibold");
+          tab.classList.add("bg-sky-500", "text-slate-950", "font-bold", "shadow-lg");
+          renderTrackingOrder(tab.dataset.order);
+        });
+      });
+
+      // Selector de sistema del vehículo
+      document.querySelectorAll(".sys-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sys-btn").forEach(b => {
+            b.classList.remove("border-2", "border-sky-500", "bg-sky-500/15");
+            b.classList.add("border", "border-slate-700", "bg-slate-900");
+          });
+          btn.classList.remove("border", "border-slate-700", "bg-slate-900");
+          btn.classList.add("border-2", "border-sky-500", "bg-sky-500/15");
+
+          quoteState.system = btn.dataset.sys;
+          quoteState.price = btn.dataset.price === "150" ? "A cotizar" : `Desde $${btn.dataset.price}`;
+          quoteState.time = btn.dataset.time;
+
+          document.getElementById("quote-price-output").textContent = quoteState.price;
+          document.getElementById("quote-time-output").textContent = quoteState.time;
+        });
+      });
+
+      // Selector de urgencia
+      document.querySelectorAll(".urg-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".urg-pill").forEach(p => {
+            p.classList.remove("border-2", "border-sky-500", "bg-sky-500", "text-slate-950", "font-bold");
+            p.classList.add("border", "border-slate-700", "bg-slate-900", "text-slate-300", "font-semibold");
+          });
+          pill.classList.remove("border", "border-slate-700", "bg-slate-900", "text-slate-300", "font-semibold");
+          pill.classList.add("border-2", "border-sky-500", "bg-sky-500", "text-slate-950", "font-bold");
+          quoteState.urgency = pill.dataset.urgency;
+        });
+      });
+
+      // Enviar cotización a WhatsApp
+      document.getElementById("quote-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const model = document.getElementById("car-model").value.trim() || "Vehículo por confirmar";
+        const year = document.getElementById("car-year").value.trim() || "";
+        const notes = document.getElementById("symptom-notes").value.trim();
+
+        let msg = `🔧 *SOLICITUD DE COTIZACIÓN — AUTOTECH PRO*\n\n`;
+        msg += `🚗 *Vehículo:* ${model} ${year}\n`;
+        msg += `⚙️ *Servicio:* ${quoteState.system}\n`;
+        msg += `⏱️ *Urgencia:* ${quoteState.urgency}\n`;
+        msg += `💵 *Referencia web:* ${quoteState.price} (${quoteState.time})\n`;
+        if (notes) {
+          msg += `📝 *Síntoma:* ${notes}\n`;
+        }
+        msg += `\n_(Cotización generada desde la demo de NovaClick Studio)_`;
+
+        window.open(`https://wa.me/${WORKSHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
+</body>
+</html>
