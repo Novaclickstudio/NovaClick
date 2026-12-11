@@ -57,7 +57,7 @@ const DEMOS_CATALOG = [
   }
 ];
 
-let currentRegion = "VE";
+let currentRegion = "ES";
 const novaHistory = [];
 let novaBusy = false;
 
@@ -300,4 +300,68 @@ document.addEventListener("DOMContentLoaded", () => {
     const niche = document.getElementById("lead-niche").value;
     const service = document.getElementById("lead-service").value;
     const region = document.getElementById("lead-region").value;
-    const msg =
+    const msg = `Hola NovaClick Studio, soy de "${business}" (${niche}). Quiero solicitar una demo gratuita de: ${service}.`;
+    window.open(buildWhatsAppUrl(region, msg), "_blank", "noopener,noreferrer");
+  });
+
+  document.querySelectorAll("[data-plan-cta]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const plan = btn.dataset.planCta;
+      const msg = `Hola NovaClick Studio, quiero activar el plan "${plan}" (${currentRegion}).`;
+      window.open(buildWhatsAppUrl(currentRegion, msg), "_blank", "noopener,noreferrer");
+    });
+  });
+
+  // Modal controls
+  document.getElementById("close-modal")?.addEventListener("click", () => {
+    document.getElementById("demo-modal")?.classList.remove("open");
+    const iframeEl = document.getElementById("demo-iframe");
+    if (iframeEl) iframeEl.src = "about:blank";
+  });
+  document.getElementById("view-desktop")?.addEventListener("click", () => {
+    document.getElementById("modal-frame-wrap")?.classList.remove("mobile-view");
+  });
+  document.getElementById("view-mobile")?.addEventListener("click", () => {
+    document.getElementById("modal-frame-wrap")?.classList.add("mobile-view");
+  });
+
+  // NOVA Chat controls
+  const chatBox = document.getElementById("nova-chat-box");
+  const nudge = document.getElementById("nova-nudge");
+
+  document.getElementById("nova-toggle-btn")?.addEventListener("click", () => {
+    chatBox?.classList.toggle("open");
+    if (nudge) nudge.style.display = "none";
+  });
+  nudge?.addEventListener("click", (e) => {
+    if (e.target.id === "close-nudge") {
+      nudge.style.display = "none";
+      return;
+    }
+    chatBox?.classList.add("open");
+    nudge.style.display = "none";
+  });
+  document.getElementById("nova-close-chat")?.addEventListener("click", () => {
+    chatBox?.classList.remove("open");
+  });
+  document.querySelectorAll("[data-chip]").forEach((chip) => {
+    chip.addEventListener("click", () => askNovaAI(chip.dataset.chip));
+  });
+  document.getElementById("nova-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("nova-input");
+    const val = input ? input.value.trim() : "";
+    if (!val) return;
+    input.value = "";
+    askNovaAI(val);
+  });
+
+  appendNovaMsg(
+    "¡Hola! Soy NOVA, el bot inteligente en vivo de NovaClick Studio. Cuéntame qué proyecto o negocio tienes en mente y te digo cómo convertir más clientes desde hoy. ¿Qué negocio tienes?",
+    "bot"
+  );
+
+  renderDemos("all");
+  setRegion("ES");
+});
