@@ -3,7 +3,7 @@ const AGENCY_CONFIG = {
   brandName: "NovaClick Studio",
   whatsapp: {
     ES: "34691854823",
-    VE: "584120000000"
+    VE: "34691854823" // Conectado temporalmente a tu WhatsApp activo hasta que tengas el chip VE
   },
   novaApiEndpoint: "/api/nova-chat",
   pricing: {
