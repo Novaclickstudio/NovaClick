@@ -111,6 +111,7 @@ const DEMOS_CATALOG = [
 ];
 
 let currentRegion = "ES";
+let countryConfirmedByUser = false;
 const novaHistory = [];
 let novaBusy = false;
 
@@ -139,12 +140,36 @@ function setRegion(region) {
   const regionSelect = document.getElementById("lead-region");
   if (regionSelect) regionSelect.value = region;
 
+  const swCurrency = document.getElementById("sw-currency");
+  if (swCurrency && (region === "VE" || region === "ES")) {
+    swCurrency.value = region;
+    swCurrency.dispatchEvent(new Event("change"));
+  }
+
   const defaultMsg = `Hola equipo de ${AGENCY_CONFIG.brandName} (${region}), quiero solicitar mi demo gratuita.`;
   document.querySelectorAll("[data-wa-direct]").forEach((el) => {
     el.setAttribute("href", buildWhatsAppUrl(region, defaultMsg));
   });
 
   updateROI();
+}
+
+function detectCountryInMessage(text) {
+  const q = (text || "").toLowerCase();
+  const veKeywords = ["venezuela", "caracas", "maracay", "valencia", "maracaibo", "barquisimeto", "mérida", "merida", "lechería", "lecheria", "puerto ordaz", "san cristóbal", "san cristobal", "bolivares", "bolívares", "pago movil", "pago móvil", "ve", "vzla"];
+  const esKeywords = ["españa", "espana", "europa", "madrid", "barcelona", "sevilla", "málaga", "malaga", "bilbao", "zaragoza", "alicante", "murcia", "granada", "euros", "bizum", "eu", "es"];
+
+  if (veKeywords.some((k) => new RegExp(`\\b${k}\\b`, "i").test(q))) {
+    countryConfirmedByUser = true;
+    setRegion("VE");
+    return "VE";
+  }
+  if (esKeywords.some((k) => new RegExp(`\\b${k}\\b`, "i").test(q))) {
+    countryConfirmedByUser = true;
+    setRegion("ES");
+    return "ES";
+  }
+  return null;
 }
 
 function renderDemos(filter = "all") {
@@ -445,6 +470,10 @@ function localNovaFallback(userText) {
   const q = (userText || "").toLowerCase();
   const isES = currentRegion === "ES";
 
+  if (!countryConfirmedByUser) {
+    return "¡Excelente! En **NovaClick Studio** diseñamos y desarrollamos desde webs de alta conversión hasta software empresarial y aplicaciones completas a medida.\n\nAntes de darte las cifras exactas, **¿desde qué país me escribes (Venezuela, España/Europa u otro)?** Así te preparo el presupuesto exacto en tu moneda.";
+  }
+
   if (q.includes("app") || q.includes("aplicacion") || q.includes("aplicación") || q.includes("software") || q.includes("sistema")) {
     return isES
       ? "¡Por supuesto! En NovaClick Studio diseñamos y construimos **aplicaciones completas y software a medida** para tu negocio. Podemos desarrollar tu propia **App Instalable en Android e iPhone** con tu marca (desde **540 €**) o una **Aplicación Completa con Panel Administrativo y Base de Datos en la nube** (desde **790 €**), pago único y sin comisiones. Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu móvil antes de invertir un centavo**. ¿Cómo se llama tu proyecto o negocio para empezar?"
@@ -452,169 +481,9 @@ function localNovaFallback(userText) {
   }
   if (q.includes("precio") || q.includes("cuesta") || q.includes("vale") || q.includes("tiempo")) {
     return isES
-      ? "En España tenemos **Web Express en 190 €** (entrega 48h), **Web + Catálogo WhatsApp en 290 €**, **Software a Medida desde 450 €** y **Aplicaciones Completas desde 540 €** (todo pago único). Primero ves tu prototipo funcionando en tu móvil antes de pagar. ¿Qué tipo de negocio o app tienes en mente?"
-      : "En Venezuela arrancamos en **$79 la Web Express**, **$139 con Catálogo WhatsApp** (0% comisiones), **Software a Medida desde $220** y **Aplicaciones Completas desde $260** (pago único). Primero ves tu prototipo funcionando en tu móvil antes de invertir. ¿Qué negocio o idea quieres lanzar?";
+      ? "Para **España / Europa** tenemos **Web Express en 190 €** (entrega 48h), **Web + Catálogo WhatsApp en 290 €**, **Software a Medida desde 450 €** y **Aplicaciones Completas desde 540 €** (todo pago único). Primero ves tu prototipo funcionando en tu móvil antes de pagar. ¿Qué tipo de negocio o app tienes en mente?"
+      : "Para **Venezuela** arrancamos en **$79 la Web Express**, **$139 con Catálogo WhatsApp** (0% comisiones), **Software a Medida desde $220** y **Aplicaciones Completas desde $260** (pago único). Primero ves tu prototipo funcionando en tu móvil antes de invertir. ¿Qué negocio o idea quieres lanzar?";
   }
-  if (q.includes("catalogo") || q.includes("tienda") || q.includes("restaurante") || q.includes("comida")) {
-    return "Con nuestra **App de Pedidos / Catálogo Interactivo a WhatsApp** tus clientes arman su carrito desde el celular y te llega el pedido calculado listo para cobrar, **sin pagar comisiones del 30%**. ¿Quieres que preparemos un prototipo con tu marca en 48h?";
-  }
-  return "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida, y **primero preparamos tu prototipo funcional para que lo pruebes en tu móvil antes de invertir un centavo**. ¿Cómo se llama tu negocio y qué deseas construir?";
-}
-
-async function askNovaAI(userText) {
-  if (novaBusy) return;
-  novaBusy = true;
-
-  const submitBtn = document.querySelector("#nova-form button[type='submit']");
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = "...";
-  }
-
-  appendNovaMsg(userText, "user");
-  novaHistory.push({ role: "user", text: userText });
-
-  const typing = document.createElement("div");
-  typing.className = "msg bot";
-  typing.textContent = "NOVA está diseñando la mejor solución para ti...";
-  const container = document.getElementById("nova-messages");
-  if (container) {
-    container.appendChild(typing);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  let replyText = "";
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    if (window.location.protocol === "file:") {
-      throw new Error("Local file mode");
-    }
-    const res = await fetch(AGENCY_CONFIG.novaApiEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        message: userText,
-        sessionId: getNovaSessionId(),
-        region: currentRegion,
-        history: novaHistory.slice(-8)
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.detalle || data.error || "API proxy unavailable");
-    }
-    replyText = data.reply || localNovaFallback(userText);
-  } catch (err) {
-    console.warn("NOVA usó respaldo local:", err.message);
-    replyText = localNovaFallback(userText);
-  } finally {
-    clearTimeout(timeoutId);
-    typing.remove();
-    novaBusy = false;
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Enviar";
-    }
-  }
-
-  novaHistory.push({ role: "model", text: replyText });
-  appendNovaMsg(replyText, "bot", true);
-}
-
-function openNovaWithContext(prefill) {
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-  if (chatBox) chatBox.classList.add("open");
-  if (nudge) nudge.style.display = "none";
-  if (prefill) askNovaAI(prefill);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".region-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setRegion(btn.dataset.region));
-  });
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderDemos(btn.dataset.filter);
-    });
-  });
-
-  document.getElementById("roi-leads")?.addEventListener("input", updateROI);
-  document.getElementById("roi-ticket")?.addEventListener("input", updateROI);
-
-  document.getElementById("quick-demo-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const business = document.getElementById("lead-business").value.trim();
-    const niche = document.getElementById("lead-niche").value;
-    const service = document.getElementById("lead-service").value;
-    const region = document.getElementById("lead-region").value;
-    const msg = `Hola NovaClick Studio, soy de "${business}" (${niche}). Quiero solicitar una demo gratuita de: ${service}.`;
-    window.open(buildWhatsAppUrl(region, msg), "_blank", "noopener,noreferrer");
-  });
-
-  document.querySelectorAll("[data-plan-cta]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const plan = btn.dataset.planCta;
-      const msg = `Hola NovaClick Studio, quiero activar el plan "${plan}" (${currentRegion}).`;
-      window.open(buildWhatsAppUrl(currentRegion, msg), "_blank", "noopener,noreferrer");
-    });
-  });
-
-  document.getElementById("close-modal")?.addEventListener("click", () => {
-    document.getElementById("demo-modal")?.classList.remove("open");
-    const iframeEl = document.getElementById("demo-iframe");
-    if (iframeEl) iframeEl.src = "about:blank";
-  });
-  document.getElementById("view-desktop")?.addEventListener("click", () => {
-    document.getElementById("modal-frame-wrap")?.classList.remove("mobile-view");
-  });
-  document.getElementById("view-mobile")?.addEventListener("click", () => {
-    document.getElementById("modal-frame-wrap")?.classList.add("mobile-view");
-  });
-
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-
-  document.getElementById("nova-toggle-btn")?.addEventListener("click", () => {
-    chatBox?.classList.toggle("open");
-    if (nudge) nudge.style.display = "none";
-  });
-  nudge?.addEventListener("click", (e) => {
-    if (e.target.id === "close-nudge") {
-      nudge.style.display = "none";
-      return;
-    }
-    chatBox?.classList.add("open");
-    nudge.style.display = "none";
-  });
-  document.getElementById("nova-close-chat")?.addEventListener("click", () => {
-    chatBox?.classList.remove("open");
-  });
-  document.querySelectorAll("[data-chip]").forEach((chip) => {
-    chip.addEventListener("click", () => askNovaAI(chip.dataset.chip));
-  });
-  document.getElementById("nova-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("nova-input");
-    const val = input ? input.value.trim() : "";
-    if (!val) return;
-    input.value = "";
-    askNovaAI(val);
-  });
-
-  appendNovaMsg(
-    "¡Hola! Soy **NOVA**, Arquitecto de Software y Apps en **NovaClick Studio**. Cuéntame qué aplicación, sistema o web quieres crear para tu negocio y te diseño la solución ideal. ¿Qué proyecto tienes en mente?",
-    "bot"
-  );
-
-  renderDemos("all");
-  setRegion("ES");
-  initSocialProofEngine();
-});
+  return isES
+    ? "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida (desde **190 €** hasta sistemas completos desde **540 €**), y **primero preparamos tu prototipo funcional para que lo pruebes en tu móvil antes de invertir un centavo**. ¿Cómo se llama tu negocio y qué deseas construir?"
+    : "Cada
