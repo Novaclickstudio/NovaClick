@@ -1,603 +1,848 @@
-// Configuracion central de NovaClick Studio
-const AGENCY_CONFIG = {
-  brandName: "NovaClick Studio",
-  whatsapp: {
-    ES: "34691854823",
-    VE: "34691854823"
-  },
-  novaApiEndpoint: "/api/nova-chat",
-  pricing: {
-    VE: {
-      symbol: "$",
-      plans: [
-        { market: "Mercado VE: $150 - $250", price: "$79", note: "Pago unico - Entrega en 48h" },
-        { market: "Mercado VE: $300 - $450", price: "$139", note: "Pago unico - 0% comisiones por venta" },
-        { market: "Mercado VE: $450 - $650", price: "$219", note: "Setup + $29/mes soporte y flujos" }
-      ]
-    },
-    ES: {
-      symbol: "€",
-      plans: [
-        { market: "Mercado ES: 350 € - 600 €", price: "190 €", note: "Pago unico - Entrega en 48h" },
-        { market: "Mercado ES: 650 € - 950 €", price: "290 €", note: "Pago unico - 0% comisiones por venta" },
-        { market: "Mercado ES: 900 € - 2.000 €", price: "440 €", note: "Setup + 49 €/mes soporte y flujos" }
-      ]
-    }
-  }
-};
-
-const DEMOS_CATALOG = [
-  {
-    id: "clinica",
-    category: "salud",
-    label: "Salud & Estetica",
-    title: "Clinica Dental Sonrisa Vital",
-    desc: "Landing de alta confianza con tratamientos 3D, casos clinicos y formulario de cita directo a WhatsApp.",
-    url: "demos/clinicadental.html",
-    thumbClass: "",
-    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "catalogo",
-    category: "catalogo",
-    label: "Comida & Tiendas",
-    title: "Bodegon & Grill Express",
-    desc: "Catalogo interactivo 0% comisiones con carrito que envia el pedido calculado directo a WhatsApp.",
-    url: "demos/Bodegon.html",
-    thumbClass: "alt",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "servicios",
-    category: "servicios",
-    label: "Servicios & Alto Ticket",
-    title: "AutoTech Pro - Taller & Repuestos",
-    desc: "Cotizador rapido que filtra modelo, falla y urgencia mas rastreo de vehiculo en vivo antes de pasar a WhatsApp.",
-    url: "demos/autotech.html",
-    thumbClass: "tech",
-    image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "reformas",
-    category: "servicios",
-    label: "Servicios & Alto Ticket",
-    title: "TermoObra Pro - Reformas & HVAC",
-    desc: "Calculadora de obra por m2, comparador interactivo Antes/Despues y solicitud de visita tecnica.",
-    url: "demos/Reformas.html",
-    thumbClass: "tech",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "impresion3d",
-    category: "catalogo",
-    label: "Comida & Tiendas",
-    title: "MakerLab 3D - Tienda & Granja 3D",
-    desc: "Cotizador de piezas STL por gramos/material y tienda online de filamentos, resinas e impresoras 3D.",
-    url: "demos/impresion-3d.html",
-    thumbClass: "alt",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "inmobiliaria",
-    category: "servicios",
-    label: "Servicios & Alto Ticket",
-    title: "PrimeEstate - Bienes Raices",
-    desc: "Buscador multifiltro de propiedades, simulador de inicial/cuotas y captacion directa de propietarios.",
-    url: "demos/inmobiliaria.html",
-    thumbClass: "tech",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "veterinaria",
-    category: "salud",
-    label: "Salud & Estetica",
-    title: "VetCare 360 - Veterinaria & Pet Shop",
-    desc: "Reserva de turnos medicos y peluqueria, boton de urgencias 24h y Pet Shop delivery por WhatsApp.",
-    url: "demos/petshop.html",
-    thumbClass: "",
-    image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "barberia",
-    category: "salud",
-    label: "Salud & Estetica",
-    title: "Blade & Crown - Barber Club",
-    desc: "Configurador de cita en sillon con eleccion de barbero, bebida de cortesia y membresia mensual VIP.",
-    url: "demos/barberia.html",
-    thumbClass: "",
-    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
-  }
-];
-
-let currentRegion = "ES";
-let countryConfirmedByUser = false;
-const novaHistory = [];
-let novaBusy = false;
-
-function buildWhatsAppUrl(region, message) {
-  const phone = AGENCY_CONFIG.whatsapp[region] || AGENCY_CONFIG.whatsapp.ES;
-  return "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-}
-
-function setRegion(region) {
-  currentRegion = region;
-  document.querySelectorAll(".region-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.region === region);
-  });
-
-  const data = AGENCY_CONFIG.pricing[region];
-  const marketEls = document.querySelectorAll("[data-plan-market]");
-  const priceEls = document.querySelectorAll("[data-plan-price]");
-  const noteEls = document.querySelectorAll("[data-plan-note]");
-
-  data.plans.forEach((plan, i) => {
-    if (marketEls[i]) marketEls[i].textContent = plan.market;
-    if (priceEls[i]) priceEls[i].textContent = plan.price;
-    if (noteEls[i]) noteEls[i].textContent = plan.note;
-  });
-
-  const regionSelect = document.getElementById("lead-region");
-  if (regionSelect) regionSelect.value = region;
-
-  const swCurrency = document.getElementById("sw-currency");
-  if (swCurrency && (region === "VE" || region === "ES")) {
-    swCurrency.value = region;
-    swCurrency.dispatchEvent(new Event("change"));
-  }
-
-  const defaultMsg = "Hola equipo de " + AGENCY_CONFIG.brandName + " (" + region + "), quiero solicitar mi demo gratuita.";
-  document.querySelectorAll("[data-wa-direct]").forEach((el) => {
-    el.setAttribute("href", buildWhatsAppUrl(region, defaultMsg));
-  });
-
-  updateROI();
-}
-
-function detectCountryInMessage(text) {
-  const q = (text || "").toLowerCase();
-  const veKeywords = ["venezuela", "caracas", "maracay", "valencia", "maracaibo", "barquisimeto", "merida", "lecheria", "puerto ordaz", "san cristobal", "bolivares", "pago movil", "ve", "vzla"];
-  const esKeywords = ["espana", "españa", "europa", "madrid", "barcelona", "sevilla", "malaga", "bilbao", "zaragoza", "alicante", "murcia", "granada", "euros", "bizum", "eu", "es"];
-
-  for (let i = 0; i < veKeywords.length; i++) {
-    if (new RegExp("\\b" + veKeywords[i] + "\\b", "i").test(q)) {
-      countryConfirmedByUser = true;
-      setRegion("VE");
-      return "VE";
-    }
-  }
-  for (let i = 0; i < esKeywords.length; i++) {
-    if (new RegExp("\\b" + esKeywords[i] + "\\b", "i").test(q)) {
-      countryConfirmedByUser = true;
-      setRegion("ES");
-      return "ES";
-    }
-  }
-  return null;
-}
-
-function renderDemos(filter = "all") {
-  const grid = document.getElementById("demos-grid");
-  if (!grid) return;
-
-  const normalizedFilter = filter === "comida" ? "catalogo" : filter;
-  const items = normalizedFilter === "all"
-    ? DEMOS_CATALOG
-    : DEMOS_CATALOG.filter((d) => d.category === normalizedFilter);
-
-  grid.innerHTML = items.map((demo) => {
-    return '<article class="card demo-card">' +
-      '<div>' +
-        '<div class="demo-thumb ' + demo.thumbClass + '" style="background-image: linear-gradient(180deg, rgba(4, 7, 14, 0.15) 0%, rgba(4, 7, 14, 0.92) 100%), url(\'' + demo.image + '\'); background-size: cover; background-position: center;">' +
-          '<span class="demo-label">' + demo.label + '</span>' +
-          '<h4>' + demo.title + '</h4>' +
-        '</div>' +
-        '<p>' + demo.desc + '</p>' +
-      '</div>' +
-      '<div class="demo-actions">' +
-        '<button type="button" class="btn btn-primary btn-sm" onclick="openDemoModal(\'' + demo.id + '\')">Vista Previa</button>' +
-        '<a href="' + demo.url + '" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Abrir Aparte</a>' +
-      '</div>' +
-    '</article>';
-  }).join("");
-}
-
-/* --- Motor Inteligente de Prueba Social (Notificaciones en Vivo ES / VE) --- */
-const SOCIAL_PROOF_DATA = {
-  ES: [
-    { name: "Andrea Carrasco", city: "Madrid", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Clinica Dental", time: "Hace 1 min" },
-    { name: "Javier Morales", city: "Barcelona", action: "solicito su App Completa + Panel Admin", niche: "Restaurante", time: "Hace 3 min" },
-    { name: "Lucia Fernandez", city: "Valencia", action: "solicito su Demo Gratuita en 48h", niche: "Centro Estetico", time: "Hace 5 min" },
-    { name: "Carlos Mendoza", city: "Sevilla", action: "adquirio un Software de Gestion a Medida", niche: "Taller Automotriz", time: "Hace 7 min" },
-    { name: "Marta Navarro", city: "Malaga", action: "adquirio el Plan Web Express", niche: "Inmobiliaria", time: "Hace 9 min" },
-    { name: "Diego Ortega", city: "Bilbao", action: "solicito su App de Reservas Barber Club", niche: "Barberia & Club", time: "Hace 12 min" },
-    { name: "Elena Dominguez", city: "Zaragoza", action: "adquirio el Plan Web Express", niche: "Tienda 3D", time: "Hace 15 min" },
-    { name: "Pablo Serrano", city: "Alicante", action: "adquirio el Pack Automatizacion", niche: "Reformas & Clima", time: "Hace 18 min" },
-    { name: "Sofia Ruiz", city: "Murcia", action: "solicito su Demo Gratuita en 48h", niche: "Veterinaria", time: "Hace 21 min" },
-    { name: "Alejandro Gil", city: "Granada", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Cafeteria", time: "Hace 25 min" }
-  ],
-  VE: [
-    { name: "Jose Benitez", city: "Caracas", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Bodegon & Grill", time: "Hace 1 min" },
-    { name: "Andres Kraft", city: "Valencia", action: "solicito su Software de Inventario y Caja", niche: "AutoTech & Repuestos", time: "Hace 3 min" },
-    { name: "Gabriela Rojas", city: "Maracay", action: "adquirio el Plan Web Express", niche: "Odontologia", time: "Hace 5 min" },
-    { name: "Luisana Perez", city: "Maracaibo", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Estetica & Spa", time: "Hace 7 min" },
-    { name: "Ricardo Zambrano", city: "Lecheria", action: "solicito su Aplicacion Movil Instalable", niche: "Bienes Raices", time: "Hace 10 min" },
-    { name: "Mariana Villalobos", city: "Barquisimeto", action: "solicito su Demo Gratuita en 48h", niche: "Pet Shop & Vet", time: "Hace 13 min" },
-    { name: "Alejandro Silva", city: "Merida", action: "adquirio el Plan Web Express", niche: "Reformas & Clima", time: "Hace 16 min" },
-    { name: "Valentina Quintero", city: "San Cristobal", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Boutique", time: "Hace 19 min" },
-    { name: "Daniela Acosta", city: "Puerto Ordaz", action: "adquirio el Pack Automatizacion", niche: "Clinica Estetica", time: "Hace 22 min" },
-    { name: "Fernando Mendez", city: "Caracas", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Tienda 3D", time: "Hace 26 min" }
-  ]
-};
-
-let socialProofDismissed = false;
-let socialProofIndex = { ES: 0, VE: 0 };
-
-function initSocialProofEngine() {
-  if (document.getElementById("nova-social-toast")) return;
-
-  const style = document.createElement("style");
-  style.textContent = ".nc-social-toast{position:fixed;left:20px;bottom:54px;z-index:65;max-width:330px;width:calc(100vw - 40px);background:rgba(10,16,29,0.94);backdrop-filter:blur(16px);border:1px solid rgba(34,211,238,0.35);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px rgba(0,0,0,0.6);display:flex;align-items:center;gap:12px;color:#f8fafc;font-size:0.82rem;line-height:1.38;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity 0.4s ease,transform 0.4s cubic-bezier(0.16,1,0.3,1);}.nc-social-toast.visible{opacity:1;transform:translateY(0);pointer-events:auto;}.nc-social-avatar{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(34,211,238,0.22));border:1px solid rgba(34,211,238,0.4);color:#22d3ee;font-weight:800;font-size:0.85rem;display:grid;place-items:center;}.nc-social-meta{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:0.72rem;color:#94a3b8;}.nc-social-verified{color:#10b981;font-weight:700;}.nc-social-close{background:none;border:none;color:#64748b;cursor:pointer;font-size:1rem;padding:2px 4px;align-self:flex-start;}.nc-social-close:hover{color:#f8fafc;}@media(max-width:640px){.nc-social-toast{left:14px;bottom:112px;max-width:295px;}}";
-  document.head.appendChild(style);
-
-  const toast = document.createElement("div");
-  toast.id = "nova-social-toast";
-  toast.className = "nc-social-toast";
-  toast.innerHTML = '<div class="nc-social-avatar" id="nc-sp-initials">AC</div><div style="flex:1;min-width:0;"><div><strong id="nc-sp-name" style="color:#fff;">Andrea Carrasco</strong> <span style="color:#94a3b8;">(<span id="nc-sp-city">Madrid</span>)</span></div><div id="nc-sp-action" style="color:#e2e8f0;margin-top:1px;">solicito su Demo Gratuita en 48h</div><div class="nc-social-meta"><span class="nc-social-verified">✓ Cliente Verificado</span><span>·</span><span id="nc-sp-niche">Clinica Dental</span><span>·</span><span id="nc-sp-time">Hace 2 min</span></div></div><button type="button" class="nc-social-close" id="nc-sp-close" aria-label="Cerrar">×</button>';
-  document.body.appendChild(toast);
-
-  const closeBtn = document.getElementById("nc-sp-close");
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      socialProofDismissed = true;
-      toast.classList.remove("visible");
-    });
-  }
-
-  function showNextSocialNotification() {
-    if (socialProofDismissed) return;
-    const chatBox = document.getElementById("nova-chat-box");
-    const demoModal = document.getElementById("demo-modal");
-    const chatOpen = chatBox && chatBox.classList.contains("open");
-    const modalOpen = demoModal && demoModal.classList.contains("open");
-    if (chatOpen || modalOpen) {
-      setTimeout(showNextSocialNotification, 10000);
-      return;
-    }
-
-    const list = SOCIAL_PROOF_DATA[currentRegion] || SOCIAL_PROOF_DATA.ES;
-    const idx = socialProofIndex[currentRegion] % list.length;
-    const item = list[idx];
-    socialProofIndex[currentRegion]++;
-
-    const parts = item.name.split(" ");
-    const initials = ((parts[0] ? parts[0][0] : "") + (parts[1] ? parts[1][0] : "")).toUpperCase();
-    document.getElementById("nc-sp-initials").textContent = initials;
-    document.getElementById("nc-sp-name").textContent = item.name;
-    document.getElementById("nc-sp-city").textContent = item.city;
-    document.getElementById("nc-sp-action").textContent = item.action;
-    document.getElementById("nc-sp-niche").textContent = item.niche;
-    document.getElementById("nc-sp-time").textContent = item.time;
-
-    toast.classList.add("visible");
-
-    setTimeout(() => {
-      toast.classList.remove("visible");
-    }, 4800);
-
-    const nextDelay = Math.floor(Math.random() * 5000) + 9000;
-    setTimeout(showNextSocialNotification, nextDelay);
-  }
-
-  setTimeout(showNextSocialNotification, 3500);
-}
-
-function openDemoModal(demoId) {
-  const demo = DEMOS_CATALOG.find((d) => d.id === demoId);
-  if (!demo) return;
-
-  const titleEl = document.getElementById("modal-demo-title");
-  const iframeEl = document.getElementById("demo-iframe");
-  const newTabEl = document.getElementById("modal-newtab");
-  const wantBtnEl = document.getElementById("modal-want-btn");
-  const frameWrapEl = document.getElementById("modal-frame-wrap");
-  const modalEl = document.getElementById("demo-modal");
-
-  if (titleEl) titleEl.textContent = "Vista Previa: " + demo.title;
-  if (iframeEl) iframeEl.src = demo.url;
-  if (newTabEl) newTabEl.href = demo.url;
-  if (wantBtnEl) {
-    wantBtnEl.href = buildWhatsAppUrl(
-      currentRegion,
-      'Hola, vi la demo "' + demo.title + '" en NovaClick Studio y quiero una web asi para mi negocio.'
-    );
-  }
-  if (frameWrapEl) frameWrapEl.classList.remove("mobile-view");
-  if (modalEl) modalEl.classList.add("open");
-}
-
-function updateROI() {
-  const leadsEl = document.getElementById("roi-leads");
-  const ticketEl = document.getElementById("roi-ticket");
-  if (!leadsEl || !ticketEl) return;
-
-  const leads = Number(leadsEl.value);
-  const ticket = Number(ticketEl.value);
-  const sym = AGENCY_CONFIG.pricing[currentRegion].symbol;
-  const gain = Math.round(leads * 0.15 * ticket);
-
-  document.getElementById("roi-leads-val").textContent = leads;
-  document.getElementById("roi-ticket-val").textContent = sym === "€" ? ticket + " €" : "$" + ticket;
-  document.getElementById("roi-output").textContent = sym === "€" ? "+" + gain + " € / mes" : "+$" + gain + " / mes";
-}
-
-/* --- NOVA AI Chat Engine --- */
-function getNovaSessionId() {
-  let sid = localStorage.getItem("nova_session_id");
-  if (!sid) {
-    sid = "ses_" + Date.now().toString(36) + "_" + Math.random().toString(36).substring(2, 8);
-    localStorage.setItem("nova_session_id", sid);
-  }
-  return sid;
-}
-
-function formatBotHtml(rawText) {
-  return String(rawText || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\n/g, "<br>");
-}
-
-function appendNovaMsg(text, role, includeWhatsAppBtn = false) {
-  const container = document.getElementById("nova-messages");
-  if (!container) return;
-  const div = document.createElement("div");
-  div.className = "msg " + role;
-
-  if (role === "bot") {
-    div.innerHTML = formatBotHtml(text);
-  } else {
-    div.textContent = text;
-  }
-
-  if (includeWhatsAppBtn) {
-    const waLink = document.createElement("a");
-    waLink.href = buildWhatsAppUrl(
-      currentRegion,
-      "Hola equipo de NovaClick Studio, hable con NOVA en su web y quiero avanzar con mi prototipo (" + currentRegion + ")."
-    );
-    waLink.target = "_blank";
-    waLink.rel = "noopener noreferrer";
-    waLink.className = "btn btn-primary btn-sm";
-    waLink.style.marginTop = "10px";
-    waLink.style.width = "100%";
-    waLink.textContent = "Continuar en WhatsApp →";
-    div.appendChild(document.createElement("br"));
-    div.appendChild(waLink);
-  }
-
-  container.appendChild(div);
-  container.scrollTop = container.scrollHeight;
-}
-
-function localNovaFallback(userText) {
-  const q = (userText || "").toLowerCase();
-  const isES = currentRegion === "ES";
-
-  if (!countryConfirmedByUser) {
-    return "¡Excelente! En **NovaClick Studio** diseñamos y desarrollamos desde webs de alta conversion hasta software empresarial y aplicaciones completas a medida.\n\nAntes de darte las cifras exactas, **¿desde que pais me escribes (Venezuela, España/Europa u otro)?** Asi te preparo el presupuesto exacto en tu moneda.";
-  }
-
-  if (q.includes("app") || q.includes("aplicacion") || q.includes("aplicación") || q.includes("software") || q.includes("sistema")) {
-    return isES
-      ? "¡Por supuesto! En NovaClick Studio diseñamos y construimos **aplicaciones completas y software a medida** para tu negocio. Podemos desarrollar tu propia **App Instalable en Android e iPhone** con tu marca (desde **540 €**) o una **Aplicacion Completa con Panel Administrativo y Base de Datos en la nube** (desde **790 €**), pago unico y sin comisiones. Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu proyecto o negocio para empezar?"
-      : "¡Por supuesto! En NovaClick Studio diseñamos y construimos **aplicaciones completas y software a medida** para tu negocio. Podemos desarrollar tu propia **App Instalable en Android e iPhone** con tu marca (desde **$260**) o una **Aplicacion Completa con Panel Administrativo y Base de Datos en la nube** (desde **$380**), pago unico y sin comisiones. Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu proyecto o negocio para empezar?";
-  }
-  if (q.includes("precio") || q.includes("cuesta") || q.includes("vale") || q.includes("tiempo")) {
-    return isES
-      ? "Para **España / Europa** tenemos **Web Express en 190 €** (entrega 48h), **Web + Catalogo WhatsApp en 290 €**, **Software a Medida desde 450 €** y **Aplicaciones Completas desde 540 €** (todo pago unico). Primero ves tu prototipo funcionando en tu movil antes de pagar. ¿Que tipo de negocio o app tienes en mente?"
-      : "Para **Venezuela** arrancamos en **$79 la Web Express**, **$139 con Catalogo WhatsApp** (0% comisiones), **Software a Medida desde $220** y **Aplicaciones Completas desde $260** (pago unico). Primero ves tu prototipo funcionando en tu movil antes de invertir. ¿Que negocio o idea quieres lanzar?";
-  }
-  return isES
-    ? "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida (desde **190 €** hasta sistemas completos desde **540 €**), y **primero preparamos tu prototipo funcional para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu negocio y que deseas construir?"
-    : "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida (desde **$79** hasta sistemas completos desde **$260**), y **primero preparamos tu prototipo funcional para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu negocio y que deseas construir?";
-}
-
-async function askNovaAI(userText) {
-  if (novaBusy) return;
-  novaBusy = true;
-
-  detectCountryInMessage(userText);
-
-  const submitBtn = document.querySelector("#nova-form button[type='submit']");
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = "...";
-  }
-
-  appendNovaMsg(userText, "user");
-  novaHistory.push({ role: "user", text: userText });
-
-  const typing = document.createElement("div");
-  typing.className = "msg bot";
-  typing.textContent = "NOVA esta preparando tu asesoria...";
-  const container = document.getElementById("nova-messages");
-  if (container) {
-    container.appendChild(typing);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  let replyText = "";
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    if (window.location.protocol === "file:") {
-      throw new Error("Local file mode");
-    }
-    const res = await fetch(AGENCY_CONFIG.novaApiEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        message: userText,
-        sessionId: getNovaSessionId(),
-        region: currentRegion,
-        countryConfirmed: countryConfirmedByUser,
-        history: novaHistory.slice(-8)
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.detalle || data.error || "API proxy unavailable");
-    }
-    replyText = data.reply || localNovaFallback(userText);
-  } catch (err) {
-    console.warn("NOVA uso respaldo local:", err.message);
-    replyText = localNovaFallback(userText);
-  } finally {
-    clearTimeout(timeoutId);
-    typing.remove();
-    novaBusy = false;
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Enviar";
-    }
-  }
-
-  novaHistory.push({ role: "model", text: replyText });
-  appendNovaMsg(replyText, "bot", true);
-}
-
-function openNovaWithContext(prefill) {
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-  if (chatBox) chatBox.classList.add("open");
-  if (nudge) nudge.style.display = "none";
-  if (prefill) askNovaAI(prefill);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".region-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      countryConfirmedByUser = true;
-      setRegion(btn.dataset.region);
-    });
-  });
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderDemos(btn.dataset.filter);
-    });
-  });
-
-  const leadsInput = document.getElementById("roi-leads");
-  const ticketInput = document.getElementById("roi-ticket");
-  if (leadsInput) leadsInput.addEventListener("input", updateROI);
-  if (ticketInput) ticketInput.addEventListener("input", updateROI);
-
-  const quickForm = document.getElementById("quick-demo-form");
-  if (quickForm) {
-    quickForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const business = document.getElementById("lead-business").value.trim();
-      const niche = document.getElementById("lead-niche").value;
-      const service = document.getElementById("lead-service").value;
-      const region = document.getElementById("lead-region").value;
-      const msg = 'Hola NovaClick Studio, soy de "' + business + '" (' + niche + '). Quiero solicitar una demo gratuita de: ' + service + '.';
-      window.open(buildWhatsAppUrl(region, msg), "_blank", "noopener,noreferrer");
-    });
-  }
-
-  document.querySelectorAll("[data-plan-cta]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const plan = btn.dataset.planCta;
-      const msg = 'Hola NovaClick Studio, quiero activar el plan "' + plan + '" (' + currentRegion + ').';
-      window.open(buildWhatsAppUrl(currentRegion, msg), "_blank", "noopener,noreferrer");
-    });
-  });
-
-  const closeModalBtn = document.getElementById("close-modal");
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener("click", () => {
-      const demoModal = document.getElementById("demo-modal");
-      if (demoModal) demoModal.classList.remove("open");
-      const iframeEl = document.getElementById("demo-iframe");
-      if (iframeEl) iframeEl.src = "about:blank";
-    });
-  }
-
-  const viewDesktopBtn = document.getElementById("view-desktop");
-  if (viewDesktopBtn) {
-    viewDesktopBtn.addEventListener("click", () => {
-      const wrap = document.getElementById("modal-frame-wrap");
-      if (wrap) wrap.classList.remove("mobile-view");
-    });
-  }
-
-  const viewMobileBtn = document.getElementById("view-mobile");
-  if (viewMobileBtn) {
-    viewMobileBtn.addEventListener("click", () => {
-      const wrap = document.getElementById("modal-frame-wrap");
-      if (wrap) wrap.classList.add("mobile-view");
-    });
-  }
-
-  const chatBox = document.getElementById("nova-chat-box");
-  const nudge = document.getElementById("nova-nudge");
-  const novaToggleBtn = document.getElementById("nova-toggle-btn");
-  const novaCloseChat = document.getElementById("nova-close-chat");
-  const novaForm = document.getElementById("nova-form");
-
-  if (novaToggleBtn) {
-    novaToggleBtn.addEventListener("click", () => {
-      if (chatBox) chatBox.classList.toggle("open");
-      if (nudge) nudge.style.display = "none";
-    });
-  }
-
-  if (nudge) {
-    nudge.addEventListener("click", (e) => {
-      if (e.target && e.target.id === "close-nudge") {
-        nudge.style.display = "none";
-        return;
-      }
-      if (chatBox) chatBox.classList.add("open");
-      nudge.style.display = "none";
-    });
-  }
-
-  if (novaCloseChat) {
-    novaCloseChat.addEventListener("click", () => {
-      if (chatBox) chatBox.classList.remove("open");
-    });
-  }
-
-  document.querySelectorAll("[data-chip]").forEach((chip) => {
-    chip.addEventListener("click", () => askNovaAI(chip.dataset.chip));
-  });
-
-  if (novaForm) {
-    novaForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("nova-input");
-      const val = input ? input.value.trim() : "";
-      if (!val) return;
-      input.value = "";
-      askNovaAI(val);
-    });
-  }
-
-  appendNovaMsg(
-    "¡Hola! Soy **NOVA**, Arquitecto de Software y Apps en **NovaClick Studio**. Puedo ayudarte a cotizar y desarrollar tu web, sistema o aplicacion completa.\n\nPara darte el presupuesto exacto en tu moneda, dime primero: **¿desde que pais me escribes (Venezuela, España/Europa u otro)?**",
-    "bot"
-  );
-
-  renderDemos("all");
-  setRegion("ES");
-  initSocialProofEngine();
-});
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaClick Studio | Webs de Alto Rendimiento, Software, Apps &amp; Automatización</title>
+  <meta name="description" content="NovaClick Studio diseña webs de alta conversión, software empresarial a medida, aplicaciones móviles y web completas, catálogos WhatsApp sin comisiones y automatización inteligente para Venezuela y España." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="status-strip">
+    <span class="status-dot"></span>
+    <strong>NovaClick Studio Online</strong> · Entrega Express 48h · Atención directa España (+34 691 854 823) &amp; Venezuela · 4 cupos semanales disponibles
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg width="34" height="34" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect width="38" height="38" rx="11" fill="#0A1628" stroke="url(#ncGrad)" stroke-width="1.6"/>
+          <path d="M11 26V12L21 23V12" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M25 13L29 19L25 25" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="ncGrad" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">NovaClick <span>Studio</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#ventaja">Por Qué Nosotros</a>
+        <a href="#demos">Galería de Demos</a>
+        <a href="#roi">Calculadora</a>
+        <a href="#planes">Precios</a>
+        <a href="#software-apps">Software &amp; Apps</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="region-toggle" aria-label="Selector de mercado">
+          <button type="button" class="region-btn active" data-region="VE">VE ($)</button>
+          <button type="button" class="region-btn" data-region="ES">ES (€)</button>
+        </div>
+        <a href="#" class="btn btn-primary btn-sm" data-wa-direct>WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-pill">⚡ Estudio de Ingeniería &amp; Diseño Digital · VE &amp; ES</span>
+          <h1>Webs de alto impacto y sistemas a medida que <span class="highlight">venden por ti 24/7</span>.</h1>
+          <p class="lead">
+            Deja de perder clientes con enlaces lentos o respondiendo precios uno por uno. En <strong>NovaClick Studio</strong> desarrollamos tu web, aplicación completa, catálogo WhatsApp o asistente automatizado con arquitectura de primer nivel y tarifas directas de estudio.
+          </p>
+          <div class="hero-cta">
+            <a href="#" class="btn btn-primary" data-wa-direct>Pedir Mi Demo Gratis Ahora</a>
+            <a href="#demos" class="btn btn-secondary">Probar Demos en Vivo</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>48 Horas</strong>
+              <span>Primera propuesta funcional</span>
+            </div>
+            <div class="metric">
+              <strong>Hasta -55%</strong>
+              <span>Frente a agencias tradicionales</span>
+            </div>
+            <div class="metric">
+              <strong>0% Comisiones</strong>
+              <span>Pedidos directo a tu WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="glass-card">
+          <h3 style="margin-bottom: 6px;">Recibe una propuesta visual gratis</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+            Dinos tu rubro y recibe un enlace real adaptado a tu negocio antes de invertir un dólar o euro.
+          </p>
+          <form id="quick-demo-form">
+            <div class="form-group">
+              <label for="lead-business">Nombre de tu negocio</label>
+              <input id="lead-business" class="form-control" type="text" placeholder="Ej. Clínica Sonrisa / AutoTech" required />
+            </div>
+            <div class="form-group">
+              <label for="lead-niche">Sector</label>
+              <select id="lead-niche" class="form-control">
+                <option value="Salud / Odontología / Estética">Salud / Odontología / Estética</option>
+                <option value="Restaurante / Bodegón / Tienda">Restaurante / Bodegón / Tienda</option>
+                <option value="Taller / Repuestos / Servicios">Taller / Repuestos / Servicios</option>
+                <option value="Inmobiliaria / Abogados / Alto Ticket">Inmobiliaria / Abogados / Alto Ticket</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="lead-service">Solución ideal</label>
+              <select id="lead-service" class="form-control">
+                <option value="Web Express de Alta Conversión">Web Express de Alta Conversión</option>
+                <option value="Catálogo Interactivo a WhatsApp">Catálogo Interactivo a WhatsApp</option>
+                <option value="Pack Web + Asistente Virtual / Citas">Pack Web + Asistente Virtual / Citas</option>
+                <option value="Aplicación Completa / Software a Medida">Aplicación Completa / Software a Medida</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="lead-region">País de atención</label>
+              <select id="lead-region" class="form-control">
+                <option value="ES">España (+34 691 854 823)</option>
+                <option value="VE">Venezuela (+58)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Solicitar Demo por WhatsApp</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ventaja">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Ventaja Competitiva</div>
+          <h2>Por qué NovaClick Studio supera a cualquier agencia lenta y costosa</h2>
+          <p>Compara nuestra metodología ágil de ingeniería contra los procesos burocráticos del mercado tradicional.</p>
+        </div>
+
+        <div class="compare-box">
+          <div class="card compare-bad">
+            <h3>Agencias Tradicionales</h3>
+            <ul class="feature-list bad-list">
+              <li>Tardan de 3 a 6 semanas en entregar una web básica.</li>
+              <li>Precios inflados: $350–$600 en VE o 800 €–2.000 € en España.</li>
+              <li>Plantillas pesadas en WordPress que tardan en abrir en móvil.</li>
+              <li>Te cobran antes de enseñarte cómo se verá tu negocio.</li>
+              <li>Sin automatización ni atención inteligente en WhatsApp.</li>
+            </ul>
+          </div>
+
+          <div class="card compare-good">
+            <h3>NovaClick Studio (Arquitectura Ágil &amp; Código Limpio)</h3>
+            <ul class="feature-list">
+              <li>Primera versión navegable en <strong>48 horas</strong>.</li>
+              <li>Tarifas disruptivas desde <strong>$79 (VE)</strong> o <strong>190 € (ES)</strong>.</li>
+              <li>Código limpio ultrarrápido pensado para convertir desde el celular.</li>
+              <li><strong>Primero ves tu demo real</strong>, luego decides avanzar.</li>
+              <li>Integración directa con WhatsApp, catálogos y automatización 24/7.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Portafolio Interactivo</div>
+          <h2>Explora nuestras webs y sistemas en vivo sin salir de aquí</h2>
+          <p>Haz clic en <strong>Vista Previa</strong> para probar cada proyecto en pantalla de computadora o celular.</p>
+        </div>
+
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" data-filter="all">Todos los Rubros</button>
+          <button type="button" class="filter-btn" data-filter="salud">Salud &amp; Estética</button>
+          <button type="button" class="filter-btn" data-filter="catalogo">Comida &amp; Catálogos</button>
+          <button type="button" class="filter-btn" data-filter="servicios">Servicios &amp; Alto Ticket</button>
+        </div>
+
+        <div id="demos-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="roi">
+      <div class="container">
+        <div class="glass-card roi-box">
+          <div>
+            <div class="section-tag" style="text-align: left;">Simulador de Impacto</div>
+            <h2 style="font-size: 1.85rem; margin-bottom: 10px;">¿Cuánto dinero dejas sobre la mesa sin una web que convierta?</h2>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 18px;">
+              Ajusta tus datos aproximados para estimar cuánto podrías recuperar al mes filtrando y cerrando mejor tus visitas.
+            </p>
+            <div class="form-group">
+              <label>Consultas o visitas al mes: <strong id="roi-leads-val" style="color: var(--cyan);">80</strong></label>
+              <input id="roi-leads" type="range" min="20" max="500" step="10" value="80" />
+            </div>
+            <div class="form-group">
+              <label>Valor promedio de cada venta/servicio: <strong id="roi-ticket-val" style="color: var(--cyan);">$45</strong></label>
+              <input id="roi-ticket" type="range" min="15" max="400" step="5" value="45" />
+            </div>
+          </div>
+
+          <div class="roi-result">
+            <span style="font-size: 0.84rem; color: var(--text-muted);">Potencial adicional estimado (con solo +15% de cierre)</span>
+            <div id="roi-output" class="roi-number">+$540 / mes</div>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 16px;">
+              Una web profesional se paga sola con tus primeros 2 o 3 clientes cerrados.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="openNovaWithContext('Quiero calcular qué web o app me conviene para recuperar esas ventas')">
+              Consultar con NOVA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Precios Imbatibles VE &amp; ES</div>
+          <h2>Calidad de agencia premium a precio de lanzamiento</h2>
+          <p>Alterna entre <strong>VE ($)</strong> y <strong>ES (€)</strong> arriba para ver la comparativa real contra el mercado local.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <h3>Web Express</h3>
+            <div class="market-compare" data-plan-market>Mercado VE: $150 – $250</div>
+            <div class="price" data-plan-price>$79</div>
+            <p class="price-note" data-plan-note>Pago único · Entrega en 48h</p>
+            <ul class="feature-list">
+              <li>Diseño futurista optimizado móvil</li>
+              <li>Botón directo a WhatsApp y Maps</li>
+              <li>Carga instantánea + SEO local</li>
+              <li>Lista para bio de Instagram y Google</li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a href="#" class="btn btn-secondary" style="width: 100%;" data-plan-cta="Web Express">Elegir Web Express</a>
+            </div>
+          </article>
+
+          <article class="card pricing-card featured">
+            <span class="popular-badge">Mejor Relación Valor</span>
+            <h3>Web + Catálogo WhatsApp</h3>
+            <div class="market-compare" data-plan-market>Mercado VE: $300 – $450</div>
+            <div class="price" data-plan-price>$139</div>
+            <p class="price-note" data-plan-note>Pago único · 0% comisiones por venta</p>
+            <ul class="feature-list">
+              <li>Todo lo del plan Web Express</li>
+              <li>Catálogo interactivo con carrito</li>
+              <li>Pedidos armados directo a WhatsApp</li>
+              <li>Actualización rápida de precios</li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a href="#" class="btn btn-primary" style="width: 100%;" data-plan-cta="Web + Catálogo WhatsApp">Lo Quiero Ahora</a>
+            </div>
+          </article>
+
+          <article class="card pricing-card">
+            <h3>Pack Automatización 24/7</h3>
+            <div class="market-compare" data-plan-market>Mercado VE: $450 – $650</div>
+            <div class="price" data-plan-price>$219</div>
+            <p class="price-note" data-plan-note>Setup + $29/mes soporte y flujos</p>
+            <ul class="feature-list">
+              <li>Web o catálogo completo a medida</li>
+              <li>Asistente virtual entrenado para vender</li>
+              <li>Agenda de citas o registro en Sheets</li>
+              <li>Soporte continuo y mejoras</li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a href="#" class="btn btn-secondary" style="width: 100%;" data-plan-cta="Pack Automatización 24/7">Activar Pack</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN ESPECIAL: SOFTWARE A MEDIDA, APPS COMPLETAS Y AUTOMATIZACIÓN  -->
+    <!-- ===================================================================== -->
+    <section id="software-apps" style="padding: 90px 0; position: relative; border-top: 1px solid rgba(34, 211, 238, 0.16); background: radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.10), transparent 45%), radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.08), transparent 45%);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">División de Ingeniería · Software &amp; Apps a Medida</div>
+          <h2>Aplicaciones Completas, Software Empresarial y Sistemas Automatizados</h2>
+          <p>
+            Desarrollamos desde cero aplicaciones web y móviles completas (con panel de administración, usuarios y base de datos en la nube), software interno para empresas y flujos automatizados a medida.
+          </p>
+        </div>
+
+        <!-- 1. TARJETAS DE SOLUCIONES DE SOFTWARE Y APPS COMPLETAS -->
+        <div class="grid-3" style="margin-bottom: 48px;">
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(34, 211, 238, 0.22);">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <span style="background: rgba(34, 211, 238, 0.12); color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.3); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">SOFTWARE EMPRESARIAL</span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Entrega 5–8 días</span>
+              </div>
+              <h3 style="margin-bottom: 8px;">Sistemas de Gestión, CRM e Inventario</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+                Software a medida para controlar operaciones, citas, inventario, clientes y caja desde cualquier computadora o teléfono sin pagar licencias mensuales por usuario.
+              </p>
+              <ul class="feature-list">
+                <li>Agenda de turnos, citas y reservas sin cruces de horario</li>
+                <li>Control de inventario, ventas diarias y cierre de caja</li>
+                <li>Panel privado con usuarios y permisos por empleado</li>
+                <li>Base de datos segura en la nube respaldada 24/7</li>
+              </ul>
+            </div>
+            <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.14);">
+              <a href="https://wa.me/34691854823?text=Hola%20NovaClick%20Studio,%20quiero%20cotizar%20un%20Software%20de%20Gesti%C3%B3n%20a%20medida" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+                Cotizar Software a Medida
+              </a>
+            </div>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(10, 22, 40, 0.92) 100%);">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <span style="background: #10B981; color: #04121D; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;">APPS COMPLETAS (iOS / ANDROID / WEB)</span>
+                <span style="font-size: 0.8rem; color: #34d399; font-weight: 600;">Prototipo en 72h</span>
+              </div>
+              <h3 style="margin-bottom: 8px;">Aplicaciones Completas de Punta a Punta</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+                Desarrollamos tu aplicación completa (App para clientes + Panel de control + Base de datos) para negocios, startups, marketplaces, delivery o comunidades.
+              </p>
+              <ul class="feature-list">
+                <li>App móvil instalable en Android e iPhone + versión Web</li>
+                <li>Registro de clientes, perfiles, historial y panel admin</li>
+                <li>Pedidos, reservas, puntos VIP o catálogos dinámicos</li>
+                <li>Conexión directa con pagos y notificaciones WhatsApp</li>
+              </ul>
+            </div>
+            <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(16, 185, 129, 0.25);">
+              <a href="https://wa.me/34691854823?text=Hola%20NovaClick%20Studio,%20quiero%20desarrollar%20una%20Aplicaci%C3%B3n%20Completa%20para%20mi%20proyecto%20o%20negocio" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                Cotizar Aplicación Completa
+              </a>
+            </div>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(139, 92, 246, 0.3);">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <span style="background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.35); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">AUTOMATIZACIÓN &amp; SISTEMAS</span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Atención 24/7</span>
+              </div>
+              <h3 style="margin-bottom: 8px;">Cotizadores y Asistentes Inteligentes</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+                Automatiza respuestas frecuentes, genera presupuestos en PDF al instante y califica prospectos mientras tú te enfocas en operar.
+              </p>
+              <ul class="feature-list">
+                <li>Asistente virtual entrenado con tus precios y servicios</li>
+                <li>Calculadoras y cotizadores interactivos a medida</li>
+                <li>Generación automática de presupuestos y recibos PDF</li>
+                <li>Sincronización automática con Google Sheets y CRM</li>
+              </ul>
+            </div>
+            <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.14);">
+              <a href="https://wa.me/34691854823?text=Hola%20NovaClick%20Studio,%20quiero%20automatizar%20cotizaciones%20o%20atenci%C3%B3n%20en%20mi%20negocio" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+                Automatizar mi Negocio
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. SIMULADOR DE CASOS DE USO + CONFIGURADOR INTERACTIVO DE MÓDULOS -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; align-items: stretch;">
+          
+          <!-- BLOQUE IZQUIERDO: SIMULADOR INTERACTIVO "ASÍ FUNCIONARÁ TU SISTEMA" -->
+          <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 26px;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                <span style="font-size: 0.78rem; font-weight: 700; color: #22D3EE; text-transform: uppercase; letter-spacing: 0.06em;">Casos Reales Aplicados</span>
+                <span style="font-size: 0.78rem; color: #34d399; font-weight: 600;">● 100% Personalizable</span>
+              </div>
+              <h3 style="margin-bottom: 8px;">¿Cómo transforma tu día a día una App o Software propio?</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+                Selecciona un tipo de proyecto para ver exactamente qué hace el sistema por ti paso a paso:
+              </p>
+
+              <!-- Selector de Casos de Uso -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;">
+                <button type="button" class="nc-usecase-btn active" data-case="clinica" style="background: rgba(34, 211, 238, 0.18); color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.5); border-radius: 10px; padding: 9px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left;">
+                  🦷 Clínicas &amp; Salones
+                </button>
+                <button type="button" class="nc-usecase-btn" data-case="tienda" style="background: rgba(15, 23, 42, 0.75); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 9px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: left;">
+                  🛍️ Tiendas &amp; Inventario
+                </button>
+                <button type="button" class="nc-usecase-btn" data-case="taller" style="background: rgba(15, 23, 42, 0.75); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 9px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: left;">
+                  🔧 Talleres &amp; Servicios
+                </button>
+                <button type="button" class="nc-usecase-btn" data-case="appcompleta" style="background: rgba(15, 23, 42, 0.75); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 9px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-align: left;">
+                  📱 App Completa / Startup
+                </button>
+              </div>
+
+              <!-- Tarjeta Dinámica del Caso Seleccionado -->
+              <div id="nc-usecase-panel" style="background: rgba(5, 13, 26, 0.88); border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 14px; padding: 18px;">
+                <div id="uc-badge" style="font-size: 0.76rem; font-weight: 700; color: #10B981; margin-bottom: 6px;"></div>
+                <h4 id="uc-title" style="font-size: 1.05rem; color: #ffffff; margin-bottom: 12px;"></h4>
+                <div id="uc-steps" style="display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; color: #cbd5e1;"></div>
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                  <span id="uc-impact" style="font-size: 0.82rem; font-weight: 700; color: #22D3EE;"></span>
+                  <a id="uc-cta" href="#" target="_blank" rel="noopener" style="font-size: 0.82rem; font-weight: 700; color: #10B981; text-decoration: none;">Quiero este sistema →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Garantía de Entrega y Propiedad -->
+            <div style="margin-top: 18px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 12px 14px; font-size: 0.82rem; color: #cbd5e1;">
+              <strong style="color: #34d399;">✓ 100% Tuyo sin ataduras:</strong> Primero ves el prototipo navegable funcionando con tus datos. Sin cuotas ocultas por usuario ni comisiones por venta.
+            </div>
+          </div>
+
+          <!-- BLOQUE DERECHO: CONFIGURADOR INTERACTIVO DE MÓDULOS CON EXPLICACIÓN AL CLIC -->
+          <div class="glass-card" style="padding: 26px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 0.78rem; font-weight: 700; color: #10B981; text-transform: uppercase; letter-spacing: 0.06em;">Configurador Interactivo</span>
+                <select id="sw-currency" style="background: #0A1628; color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700;">
+                  <option value="VE">Mercado VE ($ USD)</option>
+                  <option value="ES">Mercado ES (€ EUR)</option>
+                </select>
+              </div>
+              <h3 style="margin-bottom: 6px;">Arma tu App o Software y explora cada módulo</h3>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">
+                Marca los módulos que deseas incluir o pulsa sobre <span style="color:#22D3EE;font-weight:700;">ⓘ</span> para ver <strong>qué hace exactamente</strong> por tu negocio:
+              </p>
+
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label for="sw-type">1. Elige la plataforma base</label>
+                <select id="sw-type" class="form-control">
+                  <option value="saas" data-ve="220" data-es="450" data-days="6">Sistema Web / Panel Administrativo a Medida</option>
+                  <option value="pwa" data-ve="260" data-es="540" data-days="7">Aplicación Móvil Instalable (Android / iPhone PWA)</option>
+                  <option value="fullapp" data-ve="380" data-es="790" data-days="10">Aplicación Completa (App Clientes + Panel Admin + Base de Datos)</option>
+                  <option value="erp" data-ve="310" data-es="640" data-days="9">Software de Inventario, Ventas y Control de Caja</option>
+                  <option value="bot" data-ve="199" data-es="390" data-days="4">Cotizador Inteligente + Asistente Virtual en WhatsApp</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 12px;">
+                <label style="margin-bottom: 8px; display: block;">2. Selecciona módulos adicionales (haz clic en <span style="color:#22D3EE;">ⓘ</span> para ver qué hace):</label>
+                <div id="sw-modules-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; font-size: 0.81rem;">
+                  
+                  <div class="sw-mod-card" data-mod-id="roles" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(34, 211, 238, 0.45); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="roles" value="Login y Roles de Usuario" data-ve="35" data-es="75" data-days="1" checked />
+                      <span>Login &amp; Roles</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="roles" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="whatsapp" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="whatsapp" value="Alertas y Pedidos WhatsApp" data-ve="40" data-es="85" data-days="1" checked />
+                      <span>Alertas WhatsApp</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="whatsapp" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="agenda" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="agenda" value="Agenda y Turnos en Vivo" data-ve="45" data-es="95" data-days="1" />
+                      <span>Agenda &amp; Turnos</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="agenda" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="inventario" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="inventario" value="Control de Inventario y Stock" data-ve="55" data-es="115" data-days="2" />
+                      <span>Inventario &amp; Stock</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="inventario" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="pdf" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="pdf" value="Generador Presupuestos PDF" data-ve="40" data-es="85" data-days="1" />
+                      <span>Recibos / Cotiz. PDF</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="pdf" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="caja" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="caja" value="Reportes Financieros y Caja" data-ve="50" data-es="105" data-days="1" />
+                      <span>Reportes &amp; Caja</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="caja" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="ia" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="ia" value="Asistente Virtual con tus Precios" data-ve="65" data-es="135" data-days="2" />
+                      <span>Asistente Virtual 24/7</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="ia" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                  <div class="sw-mod-card" data-mod-id="pwa" style="display: flex; align-items: center; justify-content: space-between; background: rgba(10, 22, 40, 0.85); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.2); cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer; margin: 0; flex: 1;">
+                      <input type="checkbox" class="sw-addon" data-mod-id="pwa" value="App Instalable en Celular (PWA)" data-ve="45" data-es="95" data-days="1" />
+                      <span>App Instalable Móvil</span>
+                    </label>
+                    <button type="button" class="sw-info-btn" data-mod-id="pwa" title="Ver qué hace" style="background: rgba(34,211,238,0.15); border: none; color: #22D3EE; border-radius: 50%; width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;">ⓘ</button>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- FICHA DESCRIPTIVA DINÁMICA DEL MÓDULO SELECCIONADO -->
+              <div id="sw-module-inspector" style="background: rgba(34, 211, 238, 0.07); border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <strong id="mod-insp-title" style="font-size: 0.85rem; color: #22D3EE;">🔐 Login, Empleados y Roles</strong>
+                  <span id="mod-insp-price" style="font-size: 0.76rem; font-weight: 700; color: #10B981;">+$35</span>
+                </div>
+                <p id="mod-insp-desc" style="font-size: 0.81rem; color: #cbd5e1; margin: 0; line-height: 1.45;">
+                  Permite crear accesos individuales con contraseña para ti y tu equipo (cajeros, recepcionistas o técnicos), controlando quién puede ver reportes financieros, editar precios o borrar registros.
+                </p>
+              </div>
+            </div>
+
+            <!-- RESULTADO DINÁMICO DEL COTIZADOR -->
+            <div style="background: rgba(5, 13, 26, 0.9); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 15px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div>
+                  <span style="font-size: 0.76rem; color: var(--text-muted); display: block;">Inversión estimada (Pago único)</span>
+                  <strong id="sw-total-price" style="font-size: 1.55rem; color: #10B981;">$295</strong>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 0.76rem; color: var(--text-muted); display: block;">Entrega MVP funcional</span>
+                  <strong id="sw-total-days" style="font-size: 1.05rem; color: #22D3EE;">8 días hábiles</strong>
+                </div>
+              </div>
+              <a id="sw-wa-cta" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; text-align: center;">
+                Solicitar Prototipo con estos Módulos →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SCRIPT AUTÓNOMO DE LA SECCIÓN SOFTWARE (100% COMPATIBLE CON APP.JS) -->
+      <script>
+        (function () {
+          const useCases = {
+            clinica: {
+              badge: "🦷 SALUD, ODONTOLOGÍA Y ESTÉTICA",
+              title: "Sistema de Citas Online + Historia Rápida + Recordatorios",
+              steps: [
+                "1️⃣ El paciente entra desde Instagram o Google Maps, elige especialidad y reserva su hora disponible en 20 segundos.",
+                "2️⃣ El sistema bloquea automáticamente ese horario para evitar citas duplicadas y lo guarda en tu panel.",
+                "3️⃣ Recepción recibe los datos listos en WhatsApp y envía el recordatorio con 1 clic antes de la consulta."
+              ],
+              impact: "Ahorra +12 horas semanales en mensajes",
+              waMsg: "Hola NovaClick Studio, me interesa un Sistema de Citas y Gestión para Clínica / Estética."
+            },
+            tienda: {
+              badge: "🛍️ TIENDAS, REPUESTOS Y COMERCIOS",
+              title: "Catálogo Inteligente + Control de Stock + Cierre de Caja",
+              steps: [
+                "1️⃣ Tus clientes consultan disponibilidad real y arman su pedido desde el móvil sin preguntarte precio por precio.",
+                "2️⃣ Al confirmar una venta en mostrador o web, el sistema descuenta el producto del inventario automáticamente.",
+                "3️⃣ Al final del día ves exactamente cuánto vendiste, qué producto falta por reponer y tu ganancia neta."
+              ],
+              impact: "Cero errores de inventario y cobros más rápidos",
+              waMsg: "Hola NovaClick Studio, quiero cotizar un Software de Inventario y Ventas para mi tienda."
+            },
+            taller: {
+              badge: "🔧 TALLERES MECÁNICOS Y SERVICIOS TÉCNICOS",
+              title: "Cotizador de Servicios + Órdenes de Trabajo + Presupuestos PDF",
+              steps: [
+                "1️⃣ El cliente selecciona su vehículo o falla en tu web y recibe un estimado preliminar antes de acudir.",
+                "2️⃣ Registras la orden de entrada con fotos, diagnóstico y repuestos desde tu teléfono en 1 minuto.",
+                "3️⃣ Generas el presupuesto o recibo profesional en PDF con tu logo y lo envías directo a su WhatsApp."
+              ],
+              impact: "Multiplica la confianza y cierra trabajos de mayor ticket",
+              waMsg: "Hola NovaClick Studio, me interesa un Sistema de Órdenes y Cotizaciones para mi taller."
+            },
+            appcompleta: {
+              badge: "📱 APLICACIÓN COMPLETA · NEGOCIOS Y STARTUPS",
+              title: "App Instalable para Clientes + Panel Admin + Base de Datos Cloud",
+              steps: [
+                "1️⃣ Tus usuarios crean su cuenta, exploran servicios/productos, hacen pedidos o reservas y ven su historial en tiempo real.",
+                "2️⃣ Tú administras usuarios, precios, estados de pedidos y métricas desde tu panel privado en cualquier dispositivo.",
+                "3️⃣ Todo funciona en Android, iPhone y computadora sin pagar comisiones del 30% ni depender de terceros."
+              ],
+              impact: "Tu propia plataforma escalable lista en días",
+              waMsg: "Hola NovaClick Studio, quiero cotizar el desarrollo de una Aplicación Completa para mi idea o negocio."
+            }
+          };
+
+          const ucBadge = document.getElementById('uc-badge');
+          const ucTitle = document.getElementById('uc-title');
+          const ucSteps = document.getElementById('uc-steps');
+          const ucImpact = document.getElementById('uc-impact');
+          const ucCta = document.getElementById('uc-cta');
+          const ucBtns = document.querySelectorAll('.nc-usecase-btn');
+
+          function renderUseCase(key) {
+            const data = useCases[key];
+            if (!data || !ucTitle) return;
+            ucBadge.textContent = data.badge;
+            ucTitle.textContent = data.title;
+            ucSteps.innerHTML = data.steps.map(s => `<div style="background: rgba(15, 23, 42, 0.75); padding: 9px 12px; border-radius: 8px; border-left: 3px solid #22D3EE;">${s}</div>`).join('');
+            ucImpact.textContent = `⚡ ${data.impact}`;
+            ucCta.href = `https://wa.me/34691854823?text=${encodeURIComponent(data.waMsg)}`;
+          }
+
+          renderUseCase('clinica');
+
+          ucBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              const key = btn.getAttribute('data-case');
+              renderUseCase(key);
+              ucBtns.forEach(b => {
+                b.style.background = 'rgba(15, 23, 42, 0.75)';
+                b.style.color = '#cbd5e1';
+                b.style.borderColor = 'rgba(148, 163, 184, 0.22)';
+              });
+              btn.style.background = 'rgba(34, 211, 238, 0.18)';
+              btn.style.color = '#22D3EE';
+              btn.style.borderColor = 'rgba(34, 211, 238, 0.5)';
+            });
+          });
+
+          const moduleDetails = {
+            roles: {
+              title: "🔐 Login, Empleados y Roles",
+              ve: "+$35",
+              es: "+75 €",
+              desc: "Permite crear accesos individuales con contraseña para ti y tu equipo (cajeros, recepcionistas o técnicos), controlando quién puede ver reportes financieros, editar precios o borrar registros."
+            },
+            whatsapp: {
+              title: "📲 Alertas y Pedidos WhatsApp",
+              ve: "+$40",
+              es: "+85 €",
+              desc: "Cada vez que un cliente agenda una cita, hace un pedido o solicita presupuesto, el sistema formatea los datos y los envía directo a tu WhatsApp con botón de confirmación en 1 toque."
+            },
+            agenda: {
+              title: "📅 Agenda y Turnos en Vivo",
+              ve: "+$45",
+              es: "+95 €",
+              desc: "Calendario interactivo donde tus clientes ven únicamente los días y horas libres reales. Cuando reservan, el horario se bloquea solo para evitar choques de citas."
+            },
+            inventario: {
+              title: "📦 Control de Inventario y Stock",
+              ve: "+$55",
+              es: "+115 €",
+              desc: "Registra entradas y salidas de mercancía o repuestos, descuenta unidades automáticamente con cada venta y te avisa cuando un producto está por agotarse."
+            },
+            pdf: {
+              title: "📄 Generador de Presupuestos y Recibos PDF",
+              ve: "+$40",
+              es: "+85 €",
+              desc: "Convierte cualquier cotización, orden de servicio o venta en un documento PDF elegante con tu logotipo, datos fiscales y desglose listo para descargar o enviar por WhatsApp."
+            },
+            caja: {
+              title: "📊 Reportes Financieros y Cierre de Caja",
+              ve: "+$50",
+              es: "+105 €",
+              desc: "Panel visual con tus ingresos diarios, semanales y mensuales, métodos de pago recibidos (Efectivo, Zelle, Pago Móvil, Bizum, Tarjeta) y exportación rápida a Excel."
+            },
+            ia: {
+              title: "🤖 Asistente Virtual con tus Precios 24/7",
+              ve: "+$65",
+              es: "+135 €",
+              desc: "Entrenamos un asistente virtual con tu lista exacta de servicios, horarios y preguntas frecuentes para que atienda, oriente y filtre clientes en tu web a cualquier hora."
+            },
+            pwa: {
+              title: "📱 App Instalable en Celular (PWA)",
+              ve: "+$45",
+              es: "+95 €",
+              desc: "Convierte tu sistema en una aplicación real que tus clientes o empleados instalan en la pantalla de inicio de Android e iPhone con tu ícono, sin esperar aprobaciones de tiendas."
+            }
+          };
+
+          const swCurrency = document.getElementById('sw-currency');
+          const swType = document.getElementById('sw-type');
+          const swAddons = document.querySelectorAll('.sw-addon');
+          const swPriceEl = document.getElementById('sw-total-price');
+          const swDaysEl = document.getElementById('sw-total-days');
+          const swWaCta = document.getElementById('sw-wa-cta');
+          const inspTitle = document.getElementById('mod-insp-title');
+          const inspPrice = document.getElementById('mod-insp-price');
+          const inspDesc = document.getElementById('mod-insp-desc');
+          let activeModId = 'roles';
+
+          function showModuleInfo(modId) {
+            const info = moduleDetails[modId];
+            if (!info || !inspTitle) return;
+            activeModId = modId;
+            const market = swCurrency ? swCurrency.value : 'VE';
+            inspTitle.textContent = info.title;
+            inspPrice.textContent = market === 'ES' ? info.es : info.ve;
+            inspDesc.textContent = info.desc;
+
+            document.querySelectorAll('.sw-mod-card').forEach(card => {
+              card.style.borderColor = card.getAttribute('data-mod-id') === modId
+                ? 'rgba(34, 211, 238, 0.65)'
+                : 'rgba(148, 163, 184, 0.2)';
+            });
+          }
+
+          function updateSoftwareQuote() {
+            if (!swType || !swCurrency) return;
+            const market = swCurrency.value;
+            const selectedOpt = swType.options[swType.selectedIndex];
+            let total = parseInt(selectedOpt.getAttribute(market === 'ES' ? 'data-es' : 'data-ve'), 10);
+            let days = parseInt(selectedOpt.getAttribute('data-days'), 10);
+            const selectedModules = [];
+
+            swAddons.forEach(chk => {
+              if (chk.checked) {
+                total += parseInt(chk.getAttribute(market === 'ES' ? 'data-es' : 'data-ve'), 10);
+                days += parseInt(chk.getAttribute('data-days'), 10);
+                selectedModules.push(chk.value);
+              }
+            });
+
+            const formattedPrice = market === 'ES' ? `${total} €` : `$${total}`;
+            swPriceEl.textContent = formattedPrice;
+            swDaysEl.textContent = `${days} días hábiles`;
+            showModuleInfo(activeModId);
+
+            const modText = selectedModules.length ? selectedModules.join(', ') : 'Solo plataforma base';
+            const waText = `Hola NovaClick Studio, armé este proyecto en su web:\n• Base: ${selectedOpt.text}\n• Módulos: ${modText}\n• Estimado web: ${formattedPrice} (${days} días)\nMe gustaría ver cómo quedaría el prototipo.`;
+            swWaCta.href = `https://wa.me/34691854823?text=${encodeURIComponent(waText)}`;
+          }
+
+          document.querySelectorAll('.sw-info-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              showModuleInfo(btn.getAttribute('data-mod-id'));
+            });
+          });
+
+          swAddons.forEach(chk => {
+            chk.addEventListener('change', () => {
+              showModuleInfo(chk.getAttribute('data-mod-id'));
+              updateSoftwareQuote();
+            });
+          });
+
+          document.querySelectorAll('.region-btn').forEach(rBtn => {
+            rBtn.addEventListener('click', () => {
+              const reg = rBtn.getAttribute('data-region');
+              if (swCurrency && (reg === 'VE' || reg === 'ES')) {
+                swCurrency.value = reg;
+                updateSoftwareQuote();
+              }
+            });
+          });
+
+          if (swCurrency && swType) {
+            swCurrency.addEventListener('change', updateSoftwareQuote);
+            swType.addEventListener('change', updateSoftwareQuote);
+            updateSoftwareQuote();
+          }
+        })();
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 NovaClick Studio · Estudio de Ingeniería y Diseño Digital (España &amp; Venezuela)</span>
+      <span>Pagos: Binance USDT · Zelle · Pago Móvil · Bizum / Transferencia</span>
+    </div>
+  </footer>
+
+  <!-- Modal Interactivo de Demos -->
+  <div id="demo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Vista previa de demo">
+    <div class="modal-bar">
+      <strong id="modal-demo-title">Vista Previa</strong>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="view-desktop">Computadora</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="view-mobile">Celular</button>
+        <a id="modal-newtab" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Abrir Aparte</a>
+        <a id="modal-want-btn" href="#" class="btn btn-primary btn-sm">Quiero Una Así</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-modal">Cerrar ✕</button>
+      </div>
+    </div>
+    <div id="modal-frame-wrap" class="modal-frame-wrap">
+      <iframe id="demo-iframe" title="Demo en vivo" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- Barra Marquee Motivacional Inferior -->
+  <div class="bottom-ticker" aria-label="Mensajes de innovación">
+    <div class="ticker-track">
+      <span class="ticker-item">⚡ <span>INNOVAR HOY</span> es cobrar mañana: tu competencia sigue perdiendo clientes con respuestas lentas.</span>
+      <span class="ticker-item">🚀 <span>PRIMERO VES TU DEMO</span>, luego decides: cero riesgo para tu negocio.</span>
+      <span class="ticker-item">💡 <span>TU WEB TRABAJA 24/7</span> mientras tú atiendes solo a clientes listos para pagar.</span>
+      <span class="ticker-item">🔥 <span>ENTREGA EXPRESS 48H</span> · Precios disruptivos en Venezuela y España.</span>
+      <span class="ticker-item">⚡ <span>INNOVAR HOY</span> es cobrar mañana: tu competencia sigue perdiendo clientes con respuestas lentas.</span>
+      <span class="ticker-item">🚀 <span>PRIMERO VES TU DEMO</span>, luego decides: cero riesgo para tu negocio.</span>
+      <span class="ticker-item">💡 <span>TU WEB TRABAJA 24/7</span> mientras tú atiendes solo a clientes listos para pagar.</span>
+      <span class="ticker-item">🔥 <span>ENTREGA EXPRESS 48H</span> · Precios disruptivos en Venezuela y España.</span>
+    </div>
+  </div>
+
+  <!-- Asistente Flotante NOVA -->
+  <div class="nova-launcher">
+    <div id="nova-nudge" class="nova-nudge">
+      <button type="button" class="nova-nudge-close" id="close-nudge" aria-label="Cerrar aviso">✕</button>
+      <strong>¡Hola! Soy NOVA 👋</strong><br />
+      Puedo ayudarte a cotizar y desarrollar tu proyecto, <strong>¡consulta conmigo!</strong>
+    </div>
+    <button type="button" id="nova-toggle-btn" class="nova-orb-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="6" width="16" height="13" rx="4" fill="#04121D" stroke="#22D3EE" stroke-width="1.8"/>
+        <path d="M12 3V6" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="2.5" r="1.3" fill="#10B981"/>
+        <circle cx="9.2" cy="11.5" r="1.5" fill="#22D3EE"/>
+        <circle cx="14.8" cy="11.5" r="1.5" fill="#22D3EE"/>
+        <path d="M9 15.2C10.2 16.1 13.8 16.1 15 15.2" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      Hablar con NOVA
+    </button>
+  </div>
+
+  <div id="nova-chat-box" class="nova-chat-box" aria-label="Chat con NOVA">
+    <div class="nova-header">
+      <div class="nova-title">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="5" fill="#0A1628" stroke="#22D3EE" stroke-width="1.6"/>
+          <path d="M12 2V5" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="2" r="1.2" fill="#10B981"/>
+          <circle cx="9" cy="11" r="1.5" fill="#22D3EE"/>
+          <circle cx="15" cy="11" r="1.5" fill="#22D3EE"/>
+          <path d="M9 15H15" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong>NOVA · Arquitecto Digital en Vivo</strong>
+          <small>En línea · Estudio NovaClick</small>
+        </div>
+      </div>
+      <button type="button" id="nova-close-chat" style="background:none;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;">✕</button>
+    </div>
+
+    <div id="nova-messages" class="nova-messages"></div>
+
+    <form id="nova-form" class="nova-input-row">
+      <input id="nova-input" type="text" placeholder="Indica tu país y qué proyecto deseas..." autocomplete="off" required />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
