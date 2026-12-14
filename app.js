@@ -3,7 +3,8 @@ const AGENCY_CONFIG = {
   brandName: "NovaClick Studio",
   whatsapp: {
     ES: "34691854823",
-    VE: "34691854823"
+    VE: "34691854823",
+    INTL: "34691854823"
   },
   novaApiEndpoint: "/api/nova-chat",
   pricing: {
@@ -13,6 +14,14 @@ const AGENCY_CONFIG = {
         { market: "Mercado VE: $150 - $250", price: "$79", note: "Pago unico - Entrega en 48h" },
         { market: "Mercado VE: $300 - $450", price: "$139", note: "Pago unico - 0% comisiones por venta" },
         { market: "Mercado VE: $450 - $650", price: "$219", note: "Setup + $29/mes soporte y flujos" }
+      ]
+    },
+    INTL: {
+      symbol: "$",
+      plans: [
+        { market: "Mercado Internacional: $250 - $400", price: "$129", note: "Pago unico - Entrega en 48h" },
+        { market: "Mercado Internacional: $450 - $700", price: "$219", note: "Pago unico - 0% comisiones por venta" },
+        { market: "Mercado Internacional: $700 - $1.200", price: "$329", note: "Setup + $39/mes soporte y flujos" }
       ]
     },
     ES: {
@@ -111,6 +120,7 @@ const DEMOS_CATALOG = [
 
 let currentRegion = "ES";
 let countryConfirmedByUser = false;
+let detectedCountryName = "";
 const novaHistory = [];
 let novaBusy = false;
 
@@ -125,7 +135,7 @@ function setRegion(region) {
     btn.classList.toggle("active", btn.dataset.region === region);
   });
 
-  const data = AGENCY_CONFIG.pricing[region];
+  const data = AGENCY_CONFIG.pricing[region] || AGENCY_CONFIG.pricing.INTL;
   const marketEls = document.querySelectorAll("[data-plan-market]");
   const priceEls = document.querySelectorAll("[data-plan-price]");
   const noteEls = document.querySelectorAll("[data-plan-note]");
@@ -137,15 +147,18 @@ function setRegion(region) {
   });
 
   const regionSelect = document.getElementById("lead-region");
-  if (regionSelect) regionSelect.value = region;
+  if (regionSelect && (region === "ES" || region === "VE")) {
+    regionSelect.value = region;
+  }
 
   const swCurrency = document.getElementById("sw-currency");
-  if (swCurrency && (region === "VE" || region === "ES")) {
-    swCurrency.value = region;
+  if (swCurrency) {
+    swCurrency.value = region === "ES" ? "ES" : "VE";
     swCurrency.dispatchEvent(new Event("change"));
   }
 
-  const defaultMsg = "Hola equipo de " + AGENCY_CONFIG.brandName + " (" + region + "), quiero solicitar mi demo gratuita.";
+  const tag = detectedCountryName || region;
+  const defaultMsg = "Hola equipo de " + AGENCY_CONFIG.brandName + " (" + tag + "), quiero solicitar mi demo gratuita.";
   document.querySelectorAll("[data-wa-direct]").forEach((el) => {
     el.setAttribute("href", buildWhatsAppUrl(region, defaultMsg));
   });
@@ -155,12 +168,54 @@ function setRegion(region) {
 
 function detectCountryInMessage(text) {
   const q = (text || "").toLowerCase();
-  const veKeywords = ["venezuela", "caracas", "maracay", "valencia", "maracaibo", "barquisimeto", "merida", "lecheria", "puerto ordaz", "san cristobal", "bolivares", "pago movil", "ve", "vzla"];
-  const esKeywords = ["espana", "españa", "europa", "madrid", "barcelona", "sevilla", "malaga", "bilbao", "zaragoza", "alicante", "murcia", "granada", "euros", "bizum", "eu", "es"];
+  const veKeywords = ["venezuela", "caracas", "maracay", "valencia", "maracaibo", "barquisimeto", "merida", "lecheria", "puerto ordaz", "san cristobal", "bolivares", "pago movil", "vzla"];
+  const esKeywords = ["espana", "españa", "europa", "madrid", "barcelona", "sevilla", "malaga", "bilbao", "zaragoza", "alicante", "murcia", "granada", "euros", "bizum"];
+  const intlCountries = [
+    { key: "colombia", label: "Colombia" },
+    { key: "bogota", label: "Colombia" },
+    { key: "medellin", label: "Colombia" },
+    { key: "cali", label: "Colombia" },
+    { key: "barranquilla", label: "Colombia" },
+    { key: "cartagena", label: "Colombia" },
+    { key: "bucaramanga", label: "Colombia" },
+    { key: "mexico", label: "Mexico" },
+    { key: "méxico", label: "Mexico" },
+    { key: "cdmx", label: "Mexico" },
+    { key: "guadalajara", label: "Mexico" },
+    { key: "monterrey", label: "Mexico" },
+    { key: "chile", label: "Chile" },
+    { key: "santiago", label: "Chile" },
+    { key: "peru", label: "Peru" },
+    { key: "perú", label: "Peru" },
+    { key: "lima", label: "Peru" },
+    { key: "argentina", label: "Argentina" },
+    { key: "buenos aires", label: "Argentina" },
+    { key: "ecuador", label: "Ecuador" },
+    { key: "quito", label: "Ecuador" },
+    { key: "guayaquil", label: "Ecuador" },
+    { key: "panama", label: "Panama" },
+    { key: "panamá", label: "Panama" },
+    { key: "costa rica", label: "Costa Rica" },
+    { key: "republica dominicana", label: "Republica Dominicana" },
+    { key: "dominicana", label: "Republica Dominicana" },
+    { key: "estados unidos", label: "EE. UU." },
+    { key: "usa", label: "EE. UU." },
+    { key: "miami", label: "EE. UU." },
+    { key: "uruguay", label: "Uruguay" },
+    { key: "paraguay", label: "Paraguay" },
+    { key: "bolivia", label: "Bolivia" },
+    { key: "guatemala", label: "Guatemala" },
+    { key: "honduras", label: "Honduras" },
+    { key: "el salvador", label: "El Salvador" },
+    { key: "nicaragua", label: "Nicaragua" },
+    { key: "dolares", label: "Internacional" },
+    { key: "usd", label: "Internacional" }
+  ];
 
   for (let i = 0; i < veKeywords.length; i++) {
     if (new RegExp("\\b" + veKeywords[i] + "\\b", "i").test(q)) {
       countryConfirmedByUser = true;
+      detectedCountryName = "Venezuela";
       setRegion("VE");
       return "VE";
     }
@@ -168,8 +223,17 @@ function detectCountryInMessage(text) {
   for (let i = 0; i < esKeywords.length; i++) {
     if (new RegExp("\\b" + esKeywords[i] + "\\b", "i").test(q)) {
       countryConfirmedByUser = true;
+      detectedCountryName = "España";
       setRegion("ES");
       return "ES";
+    }
+  }
+  for (let i = 0; i < intlCountries.length; i++) {
+    if (new RegExp("\\b" + intlCountries[i].key + "\\b", "i").test(q)) {
+      countryConfirmedByUser = true;
+      detectedCountryName = intlCountries[i].label;
+      setRegion("INTL");
+      return "INTL";
     }
   }
   return null;
@@ -201,7 +265,7 @@ function renderDemos(filter = "all") {
   }).join("");
 }
 
-/* --- Motor Inteligente de Prueba Social (Notificaciones en Vivo ES / VE) --- */
+/* --- Motor Inteligente de Prueba Social (Notificaciones en Vivo ES / VE / INTL) --- */
 const SOCIAL_PROOF_DATA = {
   ES: [
     { name: "Andrea Carrasco", city: "Madrid", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Clinica Dental", time: "Hace 1 min" },
@@ -209,28 +273,25 @@ const SOCIAL_PROOF_DATA = {
     { name: "Lucia Fernandez", city: "Valencia", action: "solicito su Demo Gratuita en 48h", niche: "Centro Estetico", time: "Hace 5 min" },
     { name: "Carlos Mendoza", city: "Sevilla", action: "adquirio un Software de Gestion a Medida", niche: "Taller Automotriz", time: "Hace 7 min" },
     { name: "Marta Navarro", city: "Malaga", action: "adquirio el Plan Web Express", niche: "Inmobiliaria", time: "Hace 9 min" },
-    { name: "Diego Ortega", city: "Bilbao", action: "solicito su App de Reservas Barber Club", niche: "Barberia & Club", time: "Hace 12 min" },
-    { name: "Elena Dominguez", city: "Zaragoza", action: "adquirio el Plan Web Express", niche: "Tienda 3D", time: "Hace 15 min" },
-    { name: "Pablo Serrano", city: "Alicante", action: "adquirio el Pack Automatizacion", niche: "Reformas & Clima", time: "Hace 18 min" },
-    { name: "Sofia Ruiz", city: "Murcia", action: "solicito su Demo Gratuita en 48h", niche: "Veterinaria", time: "Hace 21 min" },
-    { name: "Alejandro Gil", city: "Granada", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Cafeteria", time: "Hace 25 min" }
+    { name: "Diego Ortega", city: "Bilbao", action: "solicito su App de Reservas Barber Club", niche: "Barberia & Club", time: "Hace 12 min" }
   ],
   VE: [
     { name: "Jose Benitez", city: "Caracas", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Bodegon & Grill", time: "Hace 1 min" },
     { name: "Andres Kraft", city: "Valencia", action: "solicito su Software de Inventario y Caja", niche: "AutoTech & Repuestos", time: "Hace 3 min" },
     { name: "Gabriela Rojas", city: "Maracay", action: "adquirio el Plan Web Express", niche: "Odontologia", time: "Hace 5 min" },
     { name: "Luisana Perez", city: "Maracaibo", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Estetica & Spa", time: "Hace 7 min" },
-    { name: "Ricardo Zambrano", city: "Lecheria", action: "solicito su Aplicacion Movil Instalable", niche: "Bienes Raices", time: "Hace 10 min" },
-    { name: "Mariana Villalobos", city: "Barquisimeto", action: "solicito su Demo Gratuita en 48h", niche: "Pet Shop & Vet", time: "Hace 13 min" },
-    { name: "Alejandro Silva", city: "Merida", action: "adquirio el Plan Web Express", niche: "Reformas & Clima", time: "Hace 16 min" },
-    { name: "Valentina Quintero", city: "San Cristobal", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Boutique", time: "Hace 19 min" },
-    { name: "Daniela Acosta", city: "Puerto Ordaz", action: "adquirio el Pack Automatizacion", niche: "Clinica Estetica", time: "Hace 22 min" },
-    { name: "Fernando Mendez", city: "Caracas", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Tienda 3D", time: "Hace 26 min" }
+    { name: "Ricardo Zambrano", city: "Lecheria", action: "solicito su Aplicacion Movil Instalable", niche: "Bienes Raices", time: "Hace 10 min" }
+  ],
+  INTL: [
+    { name: "Camila Restrepo", city: "Bogota, CO", action: "solicito su App de Reservas en USD", niche: "Barber Club", time: "Hace 1 min" },
+    { name: "Mateo Salazar", city: "Medellin, CO", action: "adquirio el Plan Web + Catalogo WhatsApp", niche: "Restaurante", time: "Hace 4 min" },
+    { name: "Valeria Gomez", city: "Cali, CO", action: "solicito su Software de Citas a Medida", niche: "Clinica Estetica", time: "Hace 7 min" },
+    { name: "Sebastian Torres", city: "CDMX, MX", action: "solicito su Aplicacion Completa + Cloud", niche: "E-Commerce", time: "Hace 11 min" }
   ]
 };
 
 let socialProofDismissed = false;
-let socialProofIndex = { ES: 0, VE: 0 };
+let socialProofIndex = { ES: 0, VE: 0, INTL: 0 };
 
 function initSocialProofEngine() {
   if (document.getElementById("nova-social-toast")) return;
@@ -264,7 +325,7 @@ function initSocialProofEngine() {
       return;
     }
 
-    const list = SOCIAL_PROOF_DATA[currentRegion] || SOCIAL_PROOF_DATA.ES;
+    const list = SOCIAL_PROOF_DATA[currentRegion] || SOCIAL_PROOF_DATA.INTL;
     const idx = socialProofIndex[currentRegion] % list.length;
     const item = list[idx];
     socialProofIndex[currentRegion]++;
@@ -322,7 +383,7 @@ function updateROI() {
 
   const leads = Number(leadsEl.value);
   const ticket = Number(ticketEl.value);
-  const sym = AGENCY_CONFIG.pricing[currentRegion].symbol;
+  const sym = (AGENCY_CONFIG.pricing[currentRegion] || AGENCY_CONFIG.pricing.INTL).symbol;
   const gain = Math.round(leads * 0.15 * ticket);
 
   document.getElementById("roi-leads-val").textContent = leads;
@@ -362,10 +423,11 @@ function appendNovaMsg(text, role, includeWhatsAppBtn = false) {
   }
 
   if (includeWhatsAppBtn) {
+    const tag = detectedCountryName || currentRegion;
     const waLink = document.createElement("a");
     waLink.href = buildWhatsAppUrl(
       currentRegion,
-      "Hola equipo de NovaClick Studio, hable con NOVA en su web y quiero avanzar con mi prototipo (" + currentRegion + ")."
+      "Hola equipo de NovaClick Studio, hable con NOVA en su web (" + tag + ") y quiero avanzar con mi prototipo."
     );
     waLink.target = "_blank";
     waLink.rel = "noopener noreferrer";
@@ -383,25 +445,24 @@ function appendNovaMsg(text, role, includeWhatsAppBtn = false) {
 
 function localNovaFallback(userText) {
   const q = (userText || "").toLowerCase();
-  const isES = currentRegion === "ES";
 
   if (!countryConfirmedByUser) {
-    return "¡Excelente! En **NovaClick Studio** diseñamos y desarrollamos desde webs de alta conversion hasta software empresarial y aplicaciones completas a medida.\n\nAntes de darte las cifras exactas, **¿desde que pais me escribes (Venezuela, España/Europa u otro)?** Asi te preparo el presupuesto exacto en tu moneda.";
+    return "¡Excelente! En **NovaClick Studio** diseñamos y desarrollamos desde webs de alta conversion hasta software empresarial y aplicaciones completas a medida.\n\nAntes de darte las cifras exactas, **¿desde que pais me escribes (Venezuela, Colombia, España u otro)?** Asi te preparo el presupuesto exacto en tu moneda.";
   }
 
-  if (q.includes("app") || q.includes("aplicacion") || q.includes("aplicación") || q.includes("software") || q.includes("sistema")) {
-    return isES
-      ? "¡Por supuesto! En NovaClick Studio diseñamos y construimos **aplicaciones completas y software a medida** para tu negocio. Podemos desarrollar tu propia **App Instalable en Android e iPhone** con tu marca (desde **540 €**) o una **Aplicacion Completa con Panel Administrativo y Base de Datos en la nube** (desde **790 €**), pago unico y sin comisiones. Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu proyecto o negocio para empezar?"
-      : "¡Por supuesto! En NovaClick Studio diseñamos y construimos **aplicaciones completas y software a medida** para tu negocio. Podemos desarrollar tu propia **App Instalable en Android e iPhone** con tu marca (desde **$260**) o una **Aplicacion Completa con Panel Administrativo y Base de Datos en la nube** (desde **$380**), pago unico y sin comisiones. Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu proyecto o negocio para empezar?";
+  if (currentRegion === "INTL") {
+    const label = detectedCountryName || "tu pais";
+    if (q.includes("app") || q.includes("aplicacion") || q.includes("aplicación") || q.includes("software") || q.includes("sistema")) {
+      return "¡Por supuesto! Para **" + label + "** diseñamos y construimos **aplicaciones completas y software a medida en dolares USD**: tu propia **App Instalable en Android e iPhone** con tu marca desde **$390 USD** o una **Aplicacion Completa con Panel Administrativo y Base de Datos Cloud** desde **$580 USD** (pago unico y sin comisiones). Lo mejor: **primero diseñamos tu prototipo funcional en 72 horas para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu proyecto para empezar?";
+    }
+    return "Para **" + label + "** manejamos presupuestos internacionales en **Dolares USD**: **Web Express en $129 USD** (48h), **Web + Catalogo WhatsApp en $219 USD**, **Software a Medida desde $340 USD** y **Aplicaciones Completas desde $390 USD** (pago unico). **Primero ves tu prototipo funcional en tu movil antes de invertir un centavo**. ¿Como se llama tu negocio y que deseas construir?";
   }
-  if (q.includes("precio") || q.includes("cuesta") || q.includes("vale") || q.includes("tiempo")) {
-    return isES
-      ? "Para **España / Europa** tenemos **Web Express en 190 €** (entrega 48h), **Web + Catalogo WhatsApp en 290 €**, **Software a Medida desde 450 €** y **Aplicaciones Completas desde 540 €** (todo pago unico). Primero ves tu prototipo funcionando en tu movil antes de pagar. ¿Que tipo de negocio o app tienes en mente?"
-      : "Para **Venezuela** arrancamos en **$79 la Web Express**, **$139 con Catalogo WhatsApp** (0% comisiones), **Software a Medida desde $220** y **Aplicaciones Completas desde $260** (pago unico). Primero ves tu prototipo funcionando en tu movil antes de invertir. ¿Que negocio o idea quieres lanzar?";
+
+  if (currentRegion === "VE") {
+    return "Para **Venezuela** arrancamos en **$79 USD la Web Express**, **$139 USD con Catalogo WhatsApp** (0% comisiones), **Software a Medida desde $220 USD** y **Aplicaciones Completas desde $260 USD** (pago unico). **Primero ves tu prototipo funcionando en tu movil antes de invertir**. ¿Como se llama tu negocio y que quieres construir?";
   }
-  return isES
-    ? "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida (desde **190 €** hasta sistemas completos desde **540 €**), y **primero preparamos tu prototipo funcional para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu negocio y que deseas construir?"
-    : "Cada cliente que escribe fuera de horario y no puede reservar o comprar al instante es un ingreso que se lleva tu competencia. En **NovaClick Studio** diseñamos webs, software y aplicaciones completas a medida (desde **$79** hasta sistemas completos desde **$260**), y **primero preparamos tu prototipo funcional para que lo pruebes en tu movil antes de invertir un centavo**. ¿Como se llama tu negocio y que deseas construir?";
+
+  return "Para **España / Europa** tenemos **Web Express en 190 €** (entrega 48h), **Web + Catalogo WhatsApp en 290 €**, **Software a Medida desde 450 €** y **Aplicaciones Completas desde 540 €** (todo pago unico). **Primero ves tu prototipo funcionando en tu movil antes de pagar**. ¿Como se llama tu negocio y que deseas construir?";
 }
 
 async function askNovaAI(userText) {
@@ -421,7 +482,7 @@ async function askNovaAI(userText) {
 
   const typing = document.createElement("div");
   typing.className = "msg bot";
-  typing.textContent = "NOVA esta preparando tu asesoria...";
+  typing.textContent = "NOVA esta preparando tu presupuesto...";
   const container = document.getElementById("nova-messages");
   if (container) {
     container.appendChild(typing);
@@ -445,6 +506,7 @@ async function askNovaAI(userText) {
         sessionId: getNovaSessionId(),
         region: currentRegion,
         countryConfirmed: countryConfirmedByUser,
+        detectedCountryName: detectedCountryName,
         history: novaHistory.slice(-8)
       })
     });
@@ -482,6 +544,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".region-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       countryConfirmedByUser = true;
+      detectedCountryName = btn.dataset.region === "VE" ? "Venezuela" : "España";
       setRegion(btn.dataset.region);
     });
   });
@@ -516,7 +579,8 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       const plan = btn.dataset.planCta;
-      const msg = 'Hola NovaClick Studio, quiero activar el plan "' + plan + '" (' + currentRegion + ').';
+      const tag = detectedCountryName || currentRegion;
+      const msg = 'Hola NovaClick Studio, quiero activar el plan "' + plan + '" (' + tag + ').';
       window.open(buildWhatsAppUrl(currentRegion, msg), "_blank", "noopener,noreferrer");
     });
   });
@@ -593,7 +657,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   appendNovaMsg(
-    "¡Hola! Soy **NOVA**, Arquitecto de Software y Apps en **NovaClick Studio**. Puedo ayudarte a cotizar y desarrollar tu web, sistema o aplicacion completa.\n\nPara darte el presupuesto exacto en tu moneda, dime primero: **¿desde que pais me escribes (Venezuela, España/Europa u otro)?**",
+    "¡Hola! Soy **NOVA**, Arquitecto de Software y Apps en **NovaClick Studio**. Puedo ayudarte a cotizar y desarrollar tu web, sistema o aplicacion completa.\n\nPara darte el presupuesto exacto en tu moneda, dime primero: **¿desde que pais me escribes (Venezuela, Colombia, España u otro)?**",
     "bot"
   );
 
